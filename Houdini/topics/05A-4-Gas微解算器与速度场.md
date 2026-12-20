@@ -1,51 +1,166 @@
-[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01A-Houdini快捷键速查.md)
 
 # Gas 微解算器与速度场
 
-[Gas Analysis](#s-c2de2a77b) · [Gas Axis Force](#s-b5c60a16d) · [Gas Blend Density](#s-20b92499e) · [Gas Blur](#s-e0a9ac84f) · [Gas Buoyancy](#s-e4a8acde3) · [Gas Calculate](#s-579dc83af) · [Gas Curve Force](#s-f0207788a) · [Gas Damp](#s-314e0bffb) · [Gas Dissipate](#s-70ba98cbf) · [Gas Disturb](#s-c22fdc35a) · [Gas Fetch Fields to Embed](#s-9dd531783) · [Gas Field VOP](#s-70e6ef9f9) · [Gas Field Wrangle](#s-02d3f1c46) · [Gas Linear Combination](#s-ef83f2bc7) · [Gas Match Field](#s-adc3f0e0d) · [Gas Reduce](#s-1a1b7a064) · [Gas Shred](#s-fc18960d3) · [Gas Target Force](#s-967029e0f) · [Gas Turbulence](#s-5d78735f3) · [Gas Velocity Scale](#s-107463154) · [Gas Wind](#s-7d988bb25)
+系统梳理 Houdini DOP 中的 Gas 系列微解算器，涵盖场构建与数学运算、VOP/VEX 自定义编程、基础动力学与消散控制，以及 `Gas Axis Force`、`Gas Disturb`、`Gas Turbulence` 和 `Gas Velocity Scale` 的源码级参数与实战技巧。
+
+[一、场构建、运算与自定义编程](#s-field-ops) · [二、基础力场、引导与消散](#s-basic-forces) · [三、轴向力场：Gas Axis Force](#s-b5c60a16d) · [四、扰乱与湍流微解算器](#s-disturb-turbulence) · [五、速度场缩放：Gas Velocity Scale](#s-107463154)
+
+---
+
+<a name="s-field-ops"></a>
+
+## 一、场构建、运算与自定义编程
+
+### 1. 场创建、获取与混合处理
+
+<a name="s-adc3f0e0d"></a>
+
+- **`Gas Match Field`**：参考已有场的大小与体素尺寸创建新的空白场，功能类似 SOP 中的 [VDB](../节点与术语速查.md#p-17addc7130)。关键参数 **`Rank`** 用于决定新建场的数据类型（标量或向量）。
+
+<a name="s-9dd531783"></a>
+
+- **`Gas Fetch Fields to Embed`**：用于获取将流体对象 A 嵌入另一个流体对象 B 时所需的场。进入节点内部可知，默认可获取的 5 个核心场为 `density`、`temperature`、`vel`、`heat`、`surface`。
+
+<a name="s-20b92499e"></a>
+
+- **`Gas Blend Density`**：将密度场（`density`）混合到目标场中。它通过模糊混合过程，使效果更像是密度场向目标场锐化过渡，而非纯粹的线性插值。
+
+<a name="s-e0a9ac84f"></a>
+
+- **`Gas Blur`**：对指定场数据进行模糊与平滑处理。
+
+### 2. 场分析与代数运算
 
 <a name="s-c2de2a77b"></a>
 
-## Gas Analysis
+- **`Gas Analysis`**：基于源场（**Source Field**）执行梯度、长度、散度等分析计算，并输出到目标场（**Dest Field**）。
 
-<a name="s-4cf1b54b0"></a>
+<a name="s-579dc83af"></a>
 
-### Tips
+- **`Gas Calculate`**：依据两个场的数据执行逐体素算术或逻辑运算。
 
-- 基于源场（<strong>Source Field</strong>）分析计算出目标场（<strong>Dest Field</strong>）
+<a name="s-ef83f2bc7"></a>
+
+- **`Gas Linear Combination`**：将多个场或属性按权重线性组合在一起的微解算器。
+
+<a name="s-1a1b7a064"></a>
+
+### 3. Gas Reduce（场归约求最值）
+
+将单个场的数据归约为一个常数（如求某场的最大值、最小值或平均值），常用于为下游扰乱或重映射节点提供动态范围边界。
+
+> [!IMPORTANT]
+> **`Gas Reduce`** 应尽量放在依赖其结果的其他微解算器之前执行。
+
+| 参数 / 操作项 | 说明 |
+| --- | --- |
+| **`Reduction`** | 指定归约运算方式（最大值、最小值等） |
+| **`Source`** | 填入需要求解的源场名称（如 `density`） |
+| **`Dest Option`** | 指定结果存储位置与数据名，格式为 `存储位置/存储名`（如 `density/max` 表示存到 `density` 场下的 `max` 数据项） |
+| **表达式引用** | 计算结果可在 Geometry Spreadsheet 中查看；拖拽引用时需**选中左侧 `Options` 列表中的 `max` 行直接拖出**，不要拖 `density` 根节点 |
+
+| `Gas Reduce` 核心参数设置 | 从 Geometry Spreadsheet 拖拽 `max` 值 |
+| :---: | :---: |
+| ![Gas Reduce 参数设置](../../media/d6f0ddb9b1c9c6.png) | ![Geometry Spreadsheet 拖拽 max 值](../../media/979401dd61520d.png) |
+
+### 4. 自定义场编程（VOP 与 VEX）
+
+<a name="s-70e6ef9f9"></a>
+
+- **`Gas Field VOP`**：DOP 内部针对体积场的 VOP 可视化编程节点。
+
+<a name="s-02d3f1c46"></a>
+
+- **`Gas Field Wrangle`**：DOP 内部针对体积场的 VEX 脚本编程节点。
+
+---
+
+<a name="s-basic-forces"></a>
+
+## 二、基础力场、引导与消散
+
+### 1. 浮力、阻尼与消散
+
+<a name="s-e4a8acde3"></a>
+
+- **`Gas Buoyancy`**：计算浮力（默认基于 `temperature` 温度场），并将加速度结果更新到速度场（`vel`）中。
+
+<a name="s-314e0bffb"></a>
+
+- **`Gas Damp`**：将速度场乘以 `0` 到 `1` 之间的系数，抑制并减慢流体运动速度，使模拟更快趋于静止。
+
+<a name="s-70ba98cbf"></a>
+
+- **`Gas Dissipate`**：用于控制烟雾消散的微解算器。[Pyro Solver Sparse](05A-5-Pyro源、栅格化与后处理.md#s-3bb56bde6) 与 [Pyro Solver SOP](../节点与术语速查.md#p-cf980cbb43) 自带的消散控制（**Dissipation**）已能满足绝大多数生产需求，且二者底层直接用 VEX/OpenCL 实现该逻辑而未调用 `Gas Dissipate`。实际制作中推荐直接通过解算器自带的 **Dissipation** 参数调试，更为直观高效。
+
+### 2. 路径与目标引导
+
+<a name="s-f0207788a"></a>
+
+- **`Gas Curve Force`**：沿曲线方向推送烟雾、将烟雾拉向曲线或使其绕曲线旋转。调试时建议先单独测试一个方向，再调节另外两项。详见 [SideFX · Gas Curve Force](https://www.sidefx.com/docs/houdini/nodes/dop/gascurveforce.html)。
+
+<a name="s-967029e0f"></a>
+
+- **`Gas Target Force`**：通过构建引导烟雾朝向目标形状的力场，对烟雾施加与密度（`density`）成比例的力，使烟雾向目标形状汇聚变形。
+
+<a name="s-7d988bb25"></a>
+
+### 3. Gas Wind（风场驱动与空间遮罩）
+
+#### 关键参数
+
+| 参数 | 说明 |
+| --- | --- |
+| **`Turn Speed`** | 流体运动方向转向风向的速率 |
+| **`Join Speed`** | 流体速度大小匹配风速的速率 |
+
+#### 常用设置：为风力限定空间高度范围
+
+进入 `Gas Wind` 内部 VOP 模块，接入位置分解与 `fit` 节点（将 `Y` 坐标从 `(2, 5)` 映射到 `(0, 1)`），再乘以风力权重。这样即可实现仅让高度大于 `2` 的体素受风影响，并在 `2–5` 米区间形成平滑过渡。
+
+| 进入 `Gas Wind` 内部 VOP | 接入 `fit` 节点限定 `(2, 5) → (0, 1)` 高度范围 |
+| :---: | :---: |
+| ![Gas Wind 内部 VOP 结构](../../media/3bb2bb4886165b.png) | ![Gas Wind 高度范围 fit 映射](../../media/d1de08f6a68ddb.png) |
 
 ---
 
 <a name="s-b5c60a16d"></a>
 
-## Gas Axis Force
+## 三、轴向力场：Gas Axis Force 深度解析
 
-### Tips
+### 1. 核心力场与 `Apply As` 模式
 
-- 气体轴向力，功能类似与[POP Axis Force](../节点与术语速查.md#p-9b5afe93e3)。但是径向上的吸力和斥力运作原理稍有不同。
-- <strong>Suction Force</strong>径向力（向心离心）；<strong>Axis Force</strong>轴向力（上下）；<strong>Oribt Force</strong>切向力（切线方向）。
-- <strong>Suction Force</strong>径向力使用散度<em>f@divergence</em>控制运动是向心还是离心。
-- <strong>Axis Force</strong>轴向力和<strong>Oribt Force</strong>切向力通过驱动速度场来达到目的，和<strong>Suction Force</strong>径向力在本质上就不同
-- <strong>Apply as</strong>提供了三种模式，前两种模式类似于[POP Wind](../节点与术语速查.md#p-e39ca29b19)，设定一个目标速度，然后驱动烟雾想着目标速度靠近，这样可以限制烟雾速度的上限；第三种模式类似于[POP Force](../节点与术语速查.md#p-1411815dee)，是加一个加速度，是的烟雾速度越来越快。
+`Gas Axis Force` 功能类似 [POP Axis Force](../节点与术语速查.md#p-9b5afe93e3)，但在径向吸力/斥力的实现原理上有所不同。**`Global Strength`** 可统一缩放以下三种力的强度：
 
-<a name="s-34b6cec30"></a>
+| 力场类型 | 作用方向 | 底层驱动机制 | 受全局 Mask 影响 |
+| --- | --- | --- | --- |
+| **`Suction Force`（径向力）** | 向心吸力 / 离心斥力 | 修改散度场 `f@divergence`（正值吸力，负值斥力，本质不同于另外两项） | 否 |
+| **`Axis Force`（轴向力）** | 沿轴线方向（上下推进） | 直接驱动速度场 `v@vel` | 是 |
+| **`Orbit Force`（切向力）** | 绕轴切线方向（旋转） | 直接驱动速度场 `v@vel` | 是 |
 
-### 重要参数解析
+**`Apply As`** 提供三种速度应用模式：
 
-- <strong>Suction Force</strong>径向力的<strong>Strength</strong>为负离心，为正向心。
-- <strong>Axis Force</strong>轴向力和<strong>Oribt Force</strong>切向力的强度值<strong>Strength</strong>原则上不接受负值，因此它无法帮我们实现倒着旋转或者向下运动的烟雾，就算强制解锁该参数的下限也无法获得相反的效果（原因在代码里），想要实现倒着旋转或者向下运动，可以使用下述三种方法之一：
-  1. <strong>Speed Range</strong>的上限值修改为负。最推荐的做法。
-  2. <strong>Strength Along Axis</strong>的左端<strong>Value</strong>修改为-1。
-  3. <strong>Strength Away from Axis</strong>的左端<strong>Value</strong>修改为-1。
-  - 注意事项：法2和法3都是将<strong>Strength</strong>修改为负值，根据代码逻辑，如果想要同时实现倒着旋转和向下运动，不能对<strong>Axis Force</strong>轴向力和<strong>Oribt Force</strong>切向力都使用法2或法3，我们必须对其中一种力使用法1。
-- 在不动<strong>Speed Along Axis</strong>的情况下，<strong>Speed Range</strong>只有上限值有用，对下限值的调节不会改变结果。
-- <strong>Global Strength</strong>用于统一缩放三种力的强度。
+| 模式 | 对应 POP 逻辑 | 底层行为与稳定性 |
+| --- | --- | --- |
+| **`Directional Drag`** | 类似 [POP Wind](../节点与术语速查.md#p-e39ca29b19) | 将传入速度拆分为轴向和径向分量后分别向目标速度驱动；较稳定，不会超过目标速度 |
+| **`Full Drag`** | 类似 [POP Wind](../节点与术语速查.md#p-e39ca29b19) | 将轴向与径向目标速度加权平均为完整目标矢量 `goalv` 后整体驱动；较稳定，不会超过目标速度 |
+| **`Force`** | 类似 [POP Force](../节点与术语速查.md#p-1411815dee) | 直接将强度与速度乘入各向分量作为加速度持续累加；不加控制时容易产生极高速度 |
 
-<a name="s-a10a4e1cf"></a>
+### 2. 反向运动与常见参数坑
 
-### 结合参数面板和代码进行的解析：
+- **未修改 `Speed Along Axis` 时**：`Speed Range` 只有上限值生效，调整下限值不会改变任何结果（原因见下方代码解析）。
+- **实现倒转或向下运动**：`Axis Force` 和 `Orbit Force` 的 `Strength` 原则上不接受负值；即使强行解锁参数下限设为负值，在代码中仍会被 `if (strength > 0)` 跳过，无法反向。实现反向运动有以下三种方法：
+  1. 将 **`Speed Range`** 的上限值设为负数（**最推荐**）。
+  2. 将 **`Strength Along Axis`** 曲线左端 `Value` 改为 `-1`。
+  3. 将 **`Strength Away from Axis`** 曲线左端 `Value` 改为 `-1`。
 
-- 全部代码：
+> [!WARNING]
+> 法 2 和法 3 本质上都是把 `Strength` 变为负值。若需要**同时**实现「倒着旋转 + 向下运动」，切勿对 `Axis Force` 和 `Orbit Force` 都使用法 2 或法 3——否则两者强度均 `<= 0`，代码将跳过整个力场应用分支。必须对其中至少一种力使用法 1（负的 `Speed Range`）。
+
+### 3. 源码与参数面板逐段解析
+
+#### 阶段 1：定义圆柱轴向与半径
 
 ```c
 // Starting point of the axis.
@@ -58,7 +173,15 @@ float L = length(dir);
 dir = normalize(dir);
 // Radius of influence of the axis.
 float R = ch("radius");
+```
 
+![定义圆柱起点、终点与影响半径的参数面板](../../media/e510796d43c70a.png)
+
+*定义圆柱起止点与影响半径，计算三个基础量：归一化轴向向量 `dir`、圆柱长度 `L` 与影响半径 `R`*
+
+#### 阶段 2：判断体素是否在圆柱内并计算切向
+
+```c
 // Figure out where we are along and away from the axis.
 vector pos = v@P - v0;
 float x_alongn = dot(pos, dir);
@@ -72,7 +195,18 @@ if(x_alongn < 0 || x_alongn > 1 || x_awayn > 1)
     return;
 // Vector in the radial (orbital) direction.
 vector rad = normalize(cross(dir, pos));
+```
 
+计算当前体素在圆柱中的归一化位置，凡在圆柱外的体素直接 `return` 跳过：
+
+- `x_alongn`：轴向位置比例（`0` 为底面，`1` 为顶面，`< 0` 或 `> 1` 在圆柱外）。
+- `x_away`：体素到中心轴的径向实际距离。
+- `x_awayn`：径向距离比例（`0` 在中心轴上，`1` 在圆柱侧面上，`> 1` 在圆柱外）。
+- `rad`：归一化后的切向（旋转）方向向量。
+
+#### 阶段 3：计算全局密度遮罩 `maskval`
+
+```c
 // Get the global strength multiplier from the mask.
 float maskval = 1;
 if(chi("mask_enable"))
@@ -84,7 +218,15 @@ if(chi("mask_enable"))
         maskval = chramp("mask_ramp", maskval);
     }
 }
+```
 
+![全局 Mask 参数面板](../../media/902c72d2886c93.png)
+
+*基于 `f@density` 范围先 `fit` 再经 `chramp` 生成遮罩 `maskval`。例如将 **Mask Range** 设为 `5–20`，则 `density <= 5` 的体素 `maskval = 0`，`density >= 20` 的体素 `maskval = 1`*
+
+#### 阶段 4：计算径向吸力/斥力（Suction Force）
+
+```c
 // Suction force.
 float s_strength = ch("suction_strength");
 if(s_strength != 0)
@@ -93,13 +235,35 @@ if(s_strength != 0)
                  * chramp("suction_ramp", x_alongn)
                  * fit(x_away, 0, ch("suction_thickness"), 1, 0);
 }
+```
 
+![Suction Force 参数面板](../../media/d7ebf3a6d55407.png)
+
+*通过修改散度场 `f@divergence` 实现吸引或排斥（`divergence > 0` 向外排斥，`divergence < 0` 向内吸引）*
+
+- 径向力**不受遮罩 `maskval` 影响**；**`Strength`** 为正表示吸力，为负表示斥力，为 `0` 不生效。
+- **`Pump Thickness`**：控制径向衰减厚度（越靠近中心轴越强，线性衰减到该距离为 `0`；默认 `0.5` 表示 `0.5` m 开外不再受径向力影响）。
+- **`Suction Along Axis`**：根据 `x_alongn` 映射轴向强度系数（默认恒为 `1`；改为左 `0` 右 `1` 线性 Ramp 可实现底弱顶强的渐变）。
+
+#### 阶段 5：初始化轴向与切向强度及速度
+
+```c
 // Axis and orbit forces remain. First determine directional strengths and speeds.
 float axis_strength = ch("axis_strength") * maskval;
 float orbit_strength = ch("orbit_strength") * maskval;
 float axis_speed = 0;
 float orbit_speed = 0;
+```
 
+| `Axis Strength` 参数面板 | `Orbit Strength` 参数面板 |
+| :---: | :---: |
+| ![Axis Strength 参数面板](../../media/981802a9a11e92.png) | ![Orbit Strength 参数面板](../../media/c783b3f8368455.png) |
+
+初始化 `axis_strength`、`orbit_strength`、`axis_speed` 与 `orbit_speed`，二者强度均乘以遮罩 `maskval`。强度越高，该方向上的速度分量权重越大。
+
+#### 阶段 6：计算轴向力（Axis Force）
+
+```c
 // Axis force.
 if(axis_strength > 0)
 {
@@ -108,7 +272,18 @@ if(axis_strength > 0)
     axis_strength *= chramp("axis_strengthalong", x_alongn)
                    * chramp("axis_strengthaway", x_awayn);
 }
+```
 
+![Axis Force 参数面板](../../media/cb8b77c8b0eb4f.png)
+
+*`Axis Force` 核心参数与 Ramp 曲线配置*
+
+- **`axis_speed`**：基于 `x_alongn` 映射轴向速度。由于 **`Speed Along Axis`** 默认恒输出 `1`，所有体素都会直接取 **`Speed Range`** 的上限值（因此默认 Ramp 下调节下限无效）；将 Ramp 改为左 `0` 右 `1` 可产生沿轴向的渐变速度。
+- **`axis_strength`**：受轴向 **`Strength Along Axis`**（默认恒 `1`）与径向 **`Strength Away from Axis`**（默认左 `1` 右 `0` 线性衰减）共同调制，因此在中心轴上强度最高、越向外越弱。
+
+#### 阶段 7：计算切向旋转力（Orbit Force）
+
+```c
 // Orbit force.
 if(orbit_strength > 0)
 {
@@ -129,7 +304,23 @@ if(orbit_strength > 0)
         orbit_speed *= x_away;
     }
 }
+```
 
+![Orbit Force 参数面板](../../media/b3914614178fe1.png)
+
+*`Orbit Force` 参数面板，结构与 `Axis Force` 基本一致，额外提供径向速度衰减控制*
+
+`orbit_speed` 与 `orbit_strength` 的映射规律同 `Axis Force`（默认 Ramp 下仅 **`Speed Range`** 上限生效）。多出的 **`Speed Falloff`** 用于控制切向速度随径向距离 `x_away` 的衰减方式：
+
+| `Speed Falloff` 选项 | 行为说明 |
+| --- | --- |
+| **`Scale by Inverse Distance`** | 随径向距离 `x_away` 增大而衰减（越往外转速越慢） |
+| **`Constant`**（默认） | 恒定不衰减，此时行为与 `Axis Force` 相同 |
+| **`Scale by Distance`** | 随径向距离 `x_away` 增大而增强（越往外转速越快） |
+
+#### 阶段 8：将力应用到速度场 `v@vel`
+
+```c
 // Apply the axis and orbit forces (assuming we need to).
 if(axis_strength > 0 || orbit_strength > 0)
 {
@@ -162,457 +353,116 @@ if(axis_strength > 0 || orbit_strength > 0)
                + (orbit_strength * orbit_speed * @TimeInc) * rad;
     }
 }
-
 ```
 
-- 代码块1：
+![Apply As 应用模式参数面板](../../media/4fb08809f49e8e.png)
 
-  ```c
-  // Starting point of the axis.
-  vector v0 = chv("start");
-  vector v1 = chv("end");
-  // Direction of the vector (to be normalized later);
-  vector dir = v1 - v0;
-  // Length of the line.
-  float L = length(dir);
-  dir = normalize(dir);
-  // Radius of influence of the axis.
-  float R = ch("radius");
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/e510796d43c70a.png)
-  - start是圆柱的底部，end是圆柱的顶部，主要计算了三个量：
-    - dir 沿圆柱的方向向量（均一化过）。
-    - L 圆柱的高度（长度）。
-    - R 圆柱的半径。
-- 代码块2：
-
-  ```c
-  // Figure out where we are along and away from the axis.
-  vector pos = v@P - v0;
-  float x_alongn = dot(pos, dir);
-  float x_away = sqrt(length2(pos) - x_alongn * x_alongn);
-  // Normalize these quantities against the provided limits.
-  x_alongn /= L;
-  float x_awayn = x_away / R;
-  // If we are outside the cylinder of influence, don't apply any
-  // forces.
-  if(x_alongn < 0 || x_alongn > 1 || x_awayn > 1)
-    return;
-  // Vector in the radial (orbital) direction.
-  vector rad = normalize(cross(dir, pos));
-  ```
-  - 通过计算比对体素在圆柱中的位置比例，排除所有圆柱外的体素，直接return，如此这些外面的体素就不再受该节点的影响。
-  - 主要计算了四个关键量：
-    - alongn 当前体素在圆柱轴向上的位置比例。用于衡量体素靠近圆柱的底部还是顶部，等于0相当于在底面上，等于1相当于在顶面上，小于0或大于1都代表在圆柱外。
-    - x_away 当前体素在圆柱径向上的长度。用于表示体素到圆柱中心轴的距离，这个是长度。
-    - x_awayn 当前体素在圆柱径向上的位置比例。用于衡量体素距离圆柱中心轴的远近，等于0相当于在圆柱中心轴上，等于1相当于在圆柱侧表面上，大于1代表在圆柱外。
-    - rad 切向（均一化过）。
-- 代码块3：
-
-  ```c
-  // Get the global strength multiplier from the mask.
-  float maskval = 1;
-  if(chi("mask_enable"))
-  {
-    maskval = fit(@density, ch("mask_rangemin"),
-                            ch("mask_rangemax"), 0, 1);
-    if(chi("mask_remap"))
-    {
-        maskval = chramp("mask_ramp", maskval);
-    }
-  }
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/902c72d2886c93.png)
-  - 基于<em>f@density</em>的范围生成一个遮罩maskval，先fit再ramp。假设只设置<strong>Mask Range</strong>的范围为5-20，则表达的最终意思为：density≤5的体素maskval为0，density≥20的体素maskval为1。
-- 代码块4：
-
-  ```c
-  // Suction force.
-  float s_strength = ch("suction_strength");
-  if(s_strength != 0)
-  {
-    @divergence -= s_strength
-                 * chramp("suction_ramp", x_alongn)
-                 * fit(x_away, 0, ch("suction_thickness"), 1, 0);
-  }
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/d7ebf3a6d55407.png)
-  - 用于设置径向力的大小，使用散度<em>f@divergence</em>实现对烟雾的吸引或排斥。基本原理为：divergence&gt;0向外排斥，divergence&lt;小于0向内吸引。最终输出结果有如下几点特性：
-    - 径向力不受遮罩maskval影响。
-    - <strong>Strength</strong>为正代表吸力，为负代表斥力，为0则不受影响。
-    - <strong>Pump Thickness</strong> 在径向范围上，越靠近圆柱中心轴，径向力强度越高，向外径向力越来越弱（线性变化），默认值0.5代表0.5米开外的体素径向力为0，不再受其影响。
-    - <strong>Suction Along Axis</strong> 在轴向范围上，基于体素在轴向上的位置比例x_alongn,映射出一个强度因数。默认该ramp会将所有长度比例映射为1来输出，相当于不干扰径向力的强度值。我们可以将其调整为左0右1的线性ramp，这样圆柱底部到顶部的体素将会获得一个0-1的渐变强度因数。
-- 代码块5：
-
-  ```c
-  // Axis and orbit forces remain. First determine directional strengths and speeds.
-  float axis_strength = ch("axis_strength") * maskval;
-  float orbit_strength = ch("orbit_strength") * maskval;
-  float axis_speed = 0;
-  float orbit_speed = 0;
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/981802a9a11e92.png) ![结合参数面板和代码进行的解析：](../../media/c783b3f8368455.png)
-  - 初始化轴向力强度、轴向速度、切向力强度、切向速度。且轴向力强度和切向力强度会受到遮罩maskval的影响。
-  - 强度越高，该方向上的速度分量越高。
-- 代码块6：
-
-  ```c
-  // Axis force.
-  if(axis_strength > 0)
-  {
-    axis_speed = fit(chramp("axis_speedalong", x_alongn), 0, 1,
-                     ch("axis_speedrangemin"), ch("axis_speedrangemax"));
-    axis_strength *= chramp("axis_strengthalong", x_alongn)
-                   * chramp("axis_strengthaway", x_awayn);
-  }
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/cb8b77c8b0eb4f.png)
-  - 主要输出两个值：
-    - axis_speed 轴向速度。基于轴向的位置比例x_alongn来映射轴向速度，因为<strong>Speed Along Axis</strong>默认输出为1，所以所有体素都将获得<strong>Speed Range</strong>的上限值。我们可以将其调整为左0右1的线性ramp，这样轴向速度将在轴向上获得最小值到最大值的渐变。
-    - axis_strength 轴向强度。基于轴向的位置比例x_alongn和径向位置比例x_awayn两个方向来映射轴向强度。同样因为<strong>Strength Along Axis</strong>默认输出为1，因此轴向上强度没有变化，但是<strong>Strength Away from Axis</strong>使用的是左1右0的线性ramp，因此轴向强度在径向上将由内向外越来越弱，中心轴上强度值最高。
-  - 最终结果有如下特性：
-    - 默认值默认ramp下，<strong>Speed Range</strong>的下限值没有作用，只有上限值能够生效。因为<strong>Speed Along Axis</strong>默认输出为1，所有体素的轴向位置比例x_alongn都被映射为1，然后再被映射为<strong>Speed Range</strong>的上限值。所以想要调节速度，直接调节<strong>Speed Range</strong>的第二个参数值即可。
-    - 想要在轴向上区分出速度差或强度差，只需要改变<strong>Speed Along Axis</strong>和<strong>Strength Along Axis</strong>的ramp曲线即可，左0右1的线性ramp代表：底部速度强度低，顶部速度强度高。
-- 代码块7：
-
-  ```c
-  // Orbit force.
-  if(orbit_strength > 0)
-  {
-    orbit_speed = fit(chramp("orbit_speedalong", x_alongn), 0, 1,
-                      ch("orbit_speedrangemin"), ch("orbit_speedrangemax"));
-    orbit_strength *= chramp("orbit_strengthalong", x_alongn)
-                    * chramp("orbit_strengthaway", x_awayn);
-    // Adjust speed by the falloff.
-    int sp_falloff = chi("orbit_speedfalloff");
-    // Scale by inverse distance...
-    if(sp_falloff == 0)
-    {
-        orbit_speed /= x_away + ch("regularization");
-    }
-    // Scale by distance...
-    else if(sp_falloff == 2)
-    {
-        orbit_speed *= x_away;
-    }
-  }
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/b3914614178fe1.png)
-  - 大部分参数及解读都和<strong>Axis Force</strong>一样，多出来的<strong>Speed Falloff</strong>用于控制在径向上是否对速度进行衰减，衰减的方式有三种：
-    - <strong>Scale by Invert Distance</strong> 基于径向距离x_away由内向外衰减，越往外速度越小。
-    - <strong>Constant</strong> 不衰减（默认值）。启用此选项后，参数就和<strong>Axis Force</strong>完全一样了，相当于不使用这个衰减功能。
-    - <strong>Scale by Distance</strong> 基于径向距离x_away由外向内衰减，越往外速度越大。
-  - 主要输出两个值：
-    - orbit_speed 切向速度。基于轴向的位置比例x_alongn来映射切向速度，因为<strong>Speed Along Axis</strong>默认输出为1，所以所有体素都将获得<strong>Speed Range</strong>的上限值。我们可以将其调整为左0右1的线性ramp，这样切向速度将在轴向上获得最小值到最大值的渐变。
-    - orbit_strength 切向强度。基于轴向的位置比例x_alongn和径向位置比例x_awayn两个方向来映射切向强度。同样因为<strong>Strength Along Axis</strong>默认输出为1，因此轴向上强度没有变化，但是<strong>Strength Away from Axis</strong>使用的是左1右0的线性ramp，因此切向强度在径向上将由内向外越来越弱，中心轴上强度值最高。
-  - 最终结果有如下特性：
-    - 默认值默认ramp下，<strong>Speed Range</strong>的下限值没有作用，只有上限值能够生效。因为<strong>Speed Along Axis</strong>默认输出为1，所有体素的轴向位置比例x_alongn都被映射为1，然后再被映射为<strong>Speed Range</strong>的上限值。所以想要调节速度，直接调节<strong>Speed Range</strong>的第二个参数值即可。
-    - 想要在轴向上区分出速度差或强度差，只需要改变<strong>Speed Along Axis</strong>和<strong>Strength Along Axis</strong>的ramp曲线即可，左0右1的线性ramp代表：底部速度强度低，顶部速度强度高。
-- 代码块8：
-
-  ```c
-  // Apply the axis and orbit forces (assuming we need to).
-  if(axis_strength > 0 || orbit_strength > 0)
-  {
-    int applyas = chi("applyas");
-    // Apply as directional drag...
-    if(applyas == 0)
-    {
-        // Find the directional speeds for the velocity.
-        float dir_speed = dot(v@vel, dir);
-        float rad_speed = dot(v@vel, rad);
-        // Adjust them...
-        v@vel += (1 - exp(-axis_strength * @TimeInc)) * (axis_speed - dir_speed) * dir
-               + (1 - exp(-orbit_strength * @TimeInc)) * (orbit_speed - rad_speed) * rad;
-    }
-    // Apply as full drag...
-    else if(applyas == 1)
-    {
-        // Assemble the full goal velocity. Note that we need to take their average,
-        // weighted by speed.
-        float strength = axis_strength + orbit_strength;
-        vector goalv = axis_speed * (axis_strength / strength) * dir
-                     + orbit_speed * (orbit_strength / strength) * rad;
-        // Drive towards the goal velocity.
-        v@vel += (1 - exp(-strength * @TimeInc)) * (goalv - v@vel);
-    }
-    // Apply as a simple force...
-    else
-    {
-        v@vel += (axis_strength * axis_speed * @TimeInc) * dir
-               + (orbit_strength * orbit_speed * @TimeInc) * rad;
-    }
-  }
-  ```
-
-  ![结合参数面板和代码进行的解析：](../../media/4fb08809f49e8e.png)
-  - 最后这部分代码用于将所有的强度速度应用到体素的速度场上。一共有三种应用模式，具体的代码就不详细解读了（算法稍显复杂，但还是能读懂）。这里直接引用官方对这三种模式的概述：
-    - <strong>Directional Drag</strong> 将传入速度矢量拆分为轴向和径向的分量，然后独立修改各部分。
-    - <strong>Full Drag</strong> 组装完整的速度矢量，然后驱动速度场。
-    - <strong>Force</strong> 直接将强度、速度乘入各向分量。
-  - <strong>Directional Drag</strong>和<strong>Full Drag</strong>在活动圆柱中定义目标速度场，然后将体素的速度值朝此目标速度驱动，这两个模式较稳定，不会超过目标速度。<strong>Force</strong>模式不断增加速度，如果不加以控制，可能会产生非常高的速度。
+*根据 `applyas` 模式选择：前两种模式通过指数阻尼系数朝目标速度收敛，稳定性高；`Force` 模式直接叠加加速度*
 
 ---
 
-<a name="s-20b92499e"></a>
+<a name="s-disturb-turbulence"></a>
 
-## Gas Blend Density
-
-### Tips
-
-- 该节点将密度场混合到目标场中。它试图模糊行为，使其看起来更像密度场锐化为目标场，而不是纯粹的线性插值。
-
----
-
-<a name="s-e0a9ac84f"></a>
-
-## Gas Blur
-
-### Tips
-
-- 模糊平滑场数据。
-
----
-
-<a name="s-e4a8acde3"></a>
-
-## Gas Buoyancy
-
-### Tips
-
-- 计算浮力（默认基于温度场），并将结果更新到速度场中。
-
----
-
-<a name="s-579dc83af"></a>
-
-## Gas Calculate
-
-### Tips
-
-- 依据两个场的数据进行计算。
-
----
-
-<a name="s-f0207788a"></a>
-
-## Gas Curve Force
-
-沿曲线方向推送烟雾、把烟雾拉向曲线或让它绕曲线旋转。先单独测试一个方向，再调另外两项。详见 [SideFX · Gas Curve Force](https://www.sidefx.com/docs/houdini/nodes/dop/gascurveforce.html)。
-
----
-
-<a name="s-314e0bffb"></a>
-
-## Gas Damp
-
-### Tips
-
-- 该节点将速度场缩放0到1之间的数字，从而减慢模拟中的运动速度，使得运动更快趋于静止。
-
----
-
-<a name="s-70ba98cbf"></a>
-
-## Gas Dissipate
-
-### Tips
-
-- 用于控制烟雾消散的微解算器.
-- [Pyro Solver Sparse](05A-5-Pyro源、栅格化与后处理.md#s-3bb56bde6)和[Pyro Solver SOP](../节点与术语速查.md#p-cf980cbb43)上自带的消散控制(Dissipation)已经能满足绝大多数的使用情况了,而且这二者在底层框架上也没有选择使用[Gas Dissipate](#s-70ba98cbf)这个微解算器,而是选择用VEX和CL手写该功能,可见其复杂性不高.所以参数调试我们借助[Pyro Solver Sparse](05A-5-Pyro源、栅格化与后处理.md#s-3bb56bde6)和[Pyro Solver SOP](../节点与术语速查.md#p-cf980cbb43)上自带的消散控制(Dissipation)来理解,这样会更直观,更加符合实际工作情况.
-
----
+## 四、扰乱与湍流微解算器
 
 <a name="s-c22fdc35a"></a>
 
-## Gas Disturb
+### 1. Gas Disturb（细节扰乱）
 
-### Tips
+用于制作细微的边缘与内部扰乱效果，通过修改速度场（`vel`）驱动烟雾产生碎裂纹理。
 
-- 一般用来制作细微的扰乱效果.通过修改速度场来驱动烟雾运动.
+#### 核心参数与模式
 
-### 重要参数解析
+- **`Strength`**：整体控制扰乱强度。
+- **`Threshold Range`**：控制扰乱的作用范围（默认参考 `Bindings` 中的 **`Threshold Field = density`**）。将 `density` 的 `(0.05, 0)` 映射到强度系数 `(0, 1)` 再与 `Strength` 相乘：默认参数下 `density >= 0.05` 区域不扰乱，`density <= 0` 区域达到最大扰乱强度（如 `25`），因此扰乱主要集中在烟雾边缘。
+- **噪波模式（`Mode`）**：
+  - **`Continuous`**：为每个体素分配随机向量，由 **`Reference Scale`** 控制强度。
+  - **`Block-Based`**：使用分区方块噪波（生产常用，更易掌控），由 **`Base Block Size`** 控制方块大小，其余参数控制噪波形态。
 
-- <strong>Strength</strong> 整体控制扰乱的强度.
-- <strong>Threshold Range</strong> 控制扰乱的范围,决定哪里扰乱亦或哪里不扰乱,默认是基于density(<strong>Bindings</strong>选项卡下的<strong>Threshold Field</strong>参数默认为density)的值,它会将density(0.05,0)的范围映射到扰乱强度系数为(0,1)的范围,然后该系数会和<strong>Strength</strong>相乘得到最终的扰乱强度.在默认数值下,该参数可以如此理解:density≥0.05的区域,扰乱强度为0,也就是不扰乱;density≤0的区域,扰乱强度为25,也就是扰乱最强.如此一来,相当于扰乱主要发生在烟雾边缘位置.
-- 用于扰乱的噪波有两种生成模式<strong>Mode</strong>:<strong>Continuous</strong>和<strong>Block-Based</strong>
-  - <strong>Continuous</strong>模式会让每个体素都分配到一个随机向量.
-    - ![重要参数解析](../../media/63a38e9451a6ba.png)
-    - <strong>Reference Scale</strong> 扰乱的强度.
-  - <strong>Block-Based</strong>模式使用分区噪波的形式(常用模式,更容易掌控).
-    - ![重要参数解析](../../media/f659d8034667f2.png)
-    - <strong>Base Block Size</strong> 控制分区方块的大小.
-    - 剩下几个参数主要控制噪波形态.
-- <strong>Control</strong>选项卡下的功能类似与<strong>Settings</strong>选项卡,相当于提供了额外的控制扰乱范围的方式,其映射结果也会和<strong>Strength</strong>相乘.这里主要说下和<strong>Settings</strong>选项卡的几点不同以及一些其他注意事项:
-  - <strong>Control Field</strong>只接受标量场.常用speed场,但是该场并不默认计算,需要勾选[Pyro Solver Sparse](05A-5-Pyro源、栅格化与后处理.md#s-3bb56bde6)节点的<strong>Simulation</strong>选项卡下的<strong>Calculate Speed Field</strong>参数才能让解算器帮我们生成.不过这样也并不太好,因为它会额外创建一个speed场出来,这些数据会额外占用我们的内存.比较推荐的做法是我们自己去[Gas Disturb](#s-c22fdc35a)的内部将speed场手动计算出来,具体操作分三步:
-    1. 右键[Gas Disturb](#s-c22fdc35a)选择允许编辑节点内部,双击进入节点内部,继续双击VEX节点,找到用于导入control属性的<strong>Bind</strong>节点,在其后面插入一个<strong>length</strong>节点.
-       - ![重要参数解析](../../media/a96ffa8c9ce106.png)
-    2. 修改该<strong>Bind</strong>节点的输入属性类型<strong>Type</strong>为<strong>Vector</strong>.
-       - ![重要参数解析](../../media/18c6a893e0a9e9.png)
-    3. 在外部节点[Gas Disturb](#s-c22fdc35a)的<strong>Control Field</strong>中填入vel,并调节一个合适的range范围.
-       - ![重要参数解析](../../media/cca7216385d4f3.png)
-         - 上图参数的意思就是:将速度在(0,20)之间的体素,扰乱强度系数映射为(0,1).这个系数也会和<strong>Settings</strong>选项卡中的<strong>Strength</strong>相乘.如果对映射结果不满意,还可以启用<strong>Remap Control Field</strong>,对(0,1)的范围二次映射.
-- <strong>Visualization</strong>可视化选项卡,可用于可视化当前节点所生成的扰乱范围及扰乱强度.
-- <strong>Bindings</strong>选项卡为我们展示了该节点运行时会使用到的场.
-  - <strong>Disturb Field</strong>是其计算并且最终会输出的场.
-  - <strong>Threshold Field</strong>是<strong>Settings</strong>在计算时参考的场.
-  - <strong>Visualization Field</strong>是用于可视化的场.
-  - <strong>Stencil Field</strong>决定了整个节点作用的范围.默认是active,我们也可以修改成自己想要的范围,甚至使用自定义的场.
-- <strong>Rotational Force</strong>官方文档说的是:启用后,会随机旋转力的方向.但是我感觉不勾选更随机,勾选后反而更整齐划一.具体可以结合可视化自行查看(主要修改红框内的参数即可,特别是第三个红框:该选项主要用来观察Force).
-  - ![重要参数解析](../../media/5fc781ec9c9c1a.png)
+| `Continuous` 连续噪波模式 | `Block-Based` 分区方块模式 |
+| :---: | :---: |
+| ![Continuous 连续噪波模式参数](../../media/63a38e9451a6ba.png) | ![Block-Based 分区方块模式参数](../../media/f659d8034667f2.png) |
 
-<a name="s-ab0e73bfd"></a>
+- **`Bindings` 选项卡**：定义节点运行时读写的场：
 
-### 常用流程及设置
+| 绑定项 | 作用说明 |
+| --- | --- |
+| **`Disturb Field`** | 计算并最终输出修改的场（通常为 `vel`） |
+| **`Threshold Field`** | `Settings` 计算范围遮罩时参考的场（默认 `density`） |
+| **`Visualization Field`** | 用于可视化显示的场 |
+| **`Stencil Field`** | 决定节点生效的体素区域（默认 `active`，可改为自定义场） |
 
-- 情况一:对密度大的地方进行扰乱
-  1. 在[Gas Disturb](#s-c22fdc35a)之前接入[Gas Reduce](#s-1a1b7a064),用于计算density的最大值,如何得到并使用最大值,参考[Gas Reduce](#s-1a1b7a064)的节点解析;
-     - ![常用流程及设置](../../media/f105e5f1e5e11a.png)
-  2. 将几何电子表中的最大值拖拽到<strong>Control Range</strong>的右边界框中,并外套一层max函数,填入一个合适的左边界.
-     - ![常用流程及设置](../../media/157637cbc6043c.png)
-       - 紫色框为左边界,红下划线是被拖拽进来的最大值,绿下划线是max函数.因为density的最大值也有可能小于我们的左边界值嘛,这样就能保证永远是一个正映射,而不会出现倒影射的情况.
-       - 上图中整个参数的意思就是,将density在20以上的体素,扰乱强度系数映射到(0,1).也就是说只扰乱密度大于20的体素,并且20到最大值之间有一个线性过度.
-- 情况二:对烟雾边缘进行扰乱.这个实际就是默认参数,默认range范围想要实现的效果.个人生产中调调整体强度即可.
-- 情况三:对速度较快的烟雾进行扰乱.参考<strong>Control</strong>选项卡部分的功能讲解.
-- 情况四:对温度较高的区域进行扰乱.可以参考情况三,也可以修改<strong>Bindings</strong>选项卡下的<strong>Threshold Field</strong>为temperature,然后在<strong>Settings</strong>选项卡中进行扰乱范围的调试.
+- **`Visualization` 与 `Rotational Force`**：`Visualization` 选项卡可直观预览扰乱范围与受力强度（主要调节红框内选项，尤其是 Force 观察项）。官方文档称勾选 **`Rotational Force`** 会随机旋转力的方向，但实测不勾选时反而更随机，勾选后方向更整齐，建议结合可视化自行对比。
 
----
+![Visualization 可视化与 Rotational Force 观察设置](../../media/5fc781ec9c9c1a.png)
 
-<a name="s-9dd531783"></a>
+*结合 `Visualization` 红框选项观察扰乱力场分布，对比 `Rotational Force` 开关差异*
 
-## Gas Fetch Fields to Embed
+#### `Control` 选项卡优化：免建 `speed` 场直接用 `vel` 驱动
 
-### Tips
+**`Control`** 选项卡提供与 `Settings` 类似的二次范围控制，其映射系数同样与 `Strength` 相乘。由于 **`Control Field`** 仅接受标量场，若直接使用 `speed` 场需在 [Pyro Solver Sparse](05A-5-Pyro源、栅格化与后处理.md#s-3bb56bde6) 的 `Simulation` 选项卡勾选 **`Calculate Speed Field`**，但这会额外生成 `speed` 场占用内存。推荐直接在 `Gas Disturb` 内部手算速度长度：
 
-- 用于获取将一个流体对象A嵌入到另一个流体对象B中所需要的场。进入节点内部，可以得知它能够获取的场有五个density、temperature、vel、heat、surface。
+1. 右键 `Gas Disturb` 选择 **Allow Editing of Contents**，双击进入节点内部及 VEX 模块，在导入 `control` 属性的 **`Bind`** 节点后插入 **`Length`** 节点。
+2. 将该 **`Bind`** 节点的输入类型 **`Type`** 改为 **`Vector`**。
+3. 回到外部面板，将 **`Control Field`** 设为 `vel` 并设置 `Control Range`（如 `(0, 20)` 映射到 `(0, 1)`）；如需进一步微调曲线，可开启 **`Remap Control Field`**。
 
----
+| 1. 内部 `Bind` 后插入 `Length` | 2. 修改 `Bind` 类型为 `Vector` | 3. 外部填写 `vel` 与映射范围 |
+| :---: | :---: | :---: |
+| ![在 Bind 后插入 Length 节点](../../media/a96ffa8c9ce106.png) | ![修改 Bind 节点 Type 为 Vector](../../media/18c6a893e0a9e9.png) | ![外部 Control Field 填写 vel 与 Range](../../media/cca7216385d4f3.png) |
 
-<a name="s-70e6ef9f9"></a>
+#### 四种常见实战配置
 
-## Gas Field VOP
+- **情况一：对高密度区域进行扰乱**
+  1. 在 `Gas Disturb` 之前接入 [Gas Reduce](#s-1a1b7a064) 求取 `density` 最大值。
+  2. 将 Geometry Spreadsheet 中的最大值拖入 **`Control Range`** 右边界，并外套 `max()` 函数配合合适的左边界（如 `20`），避免 `density` 最大值低于左边界时出现反向映射。下图设置意为仅扰乱 `density > 20` 的体素，并在 `20` 到最大值之间线性过渡。
 
-### Tips
+| 1. 前置接入 `Gas Reduce` | 2. 右边界拖拽最大值并套用 `max()` |
+| :---: | :---: |
+| ![Gas Disturb 前接入 Gas Reduce](../../media/f105e5f1e5e11a.png) | ![Control Range 右边界套用 max 函数](../../media/157637cbc6043c.png) |
 
-- DOP内部针对体积场的VOP节点。
-
----
-
-<a name="s-02d3f1c46"></a>
-
-## Gas Field Wrangle
-
-### Tips
-
-- DOP内部针对体积场的VEX节点。
-
----
-
-<a name="s-ef83f2bc7"></a>
-
-## Gas Linear Combination
-
-### Tips
-
-- 将多个场或属性组合在一起的微求解器。
-
----
-
-<a name="s-adc3f0e0d"></a>
-
-## Gas Match Field
-
-### Tips
-
-- 该节点可以参考已有场的大小、体素尺寸，来创建一个新的场。类似于SOP中[VDB](../节点与术语速查.md#p-17addc7130)的功能，也就说用来新建一个空白场。
-
-### 重要参数解析
-
-- <strong>Rank</strong>决定场数据的类型（标量还是向量）。
-
----
-
-<a name="s-1a1b7a064"></a>
-
-## Gas Reduce
-
-### Tips
-
-- 将一个场的数据简化为单个常数的微求解器,简而言之就是可以求某个场的最大值或最小值这些.
-- 需要注意:该微解算器应尽量放在其它微解算器之前.
-
-### 重要参数解析
-
-- <strong>Reduction</strong>决定求最大值还是最小值亦或其它值.
-- <strong>Source</strong>填入需要求解的场名.
-- <strong>Dest Option</strong>决定求解出来的值存到哪里和叫什么名字,有一个固定格式:存储位置/存储名.好比:density/max,意思就是将求解结果存到density场的名下,数据名max.
-- 主要设置参数如下:
-  - ![重要参数解析](../../media/d6f0ddb9b1c9c6.png)
-- 相应的求解结果可在Geometry Spreadsheet面板下查看.该列表的值还可直接被拖拽出去当作参数的表达式使用(注意选中左列表中的Options中的max去拖,不要选中density去拖).
-  - ![重要参数解析](../../media/979401dd61520d.png)
-
----
-
-<a name="s-fc18960d3"></a>
-
-## Gas Shred
-
-### Tips
-
-- 仅在旧版解算器上被使用过,新版的shred功能已在底层被[Gas Disturb](#s-c22fdc35a)替代,只不过明面上还是叫shredding功能.
-
----
-
-<a name="s-967029e0f"></a>
-
-## Gas Target Force
-
-### Tips
-
-- 该节点通过构建一个引导烟雾朝向目标形状的力场，对烟雾施加与密度成比例的力，使得烟雾趋向于该目标形状运动。
-
----
+- **情况二：对烟雾边缘进行扰乱**：直接使用默认参数与默认 `Threshold Range` 即可，生产中按需调节 **`Strength`**。
+- **情况三：对高速烟雾进行扰乱**：按上文 **`Control` 选项卡**技巧将 `vel` 转为标量速率并映射范围。
+- **情况四：对高温区域进行扰乱**：可参考情况三将 `Control Field` 设为 `temperature`，或将 `Bindings` 中的 **`Threshold Field`** 改为 `temperature` 后在 `Settings` 中调节范围。
 
 <a name="s-5d78735f3"></a>
 
-## Gas Turbulence
+### 2. Gas Turbulence（大尺度湍流）
 
-### Tips
+一般用于制作较大尺度的涡流与湍流扰乱效果。大部分选项卡与基础逻辑均可参考 [Gas Disturb](#s-c22fdc35a)，以下为特有参数与差异点：
 
-- 一般用来制作比较大的扰乱效果.
-- 大部分的选项卡及其参数均可参考[Gas Disturb](#s-c22fdc35a),参数解析里面主要说了下一些不同及需要注意的点.
+| 参数 | 说明 |
+| --- | --- |
+| **`Threshold Range`** | 控制湍流作用范围（范围映射逻辑同 [Gas Disturb](#s-c22fdc35a)） |
+| **`Scale`** | 控制湍流的整体强度 |
+| **`Swirl Size`** | 控制噪波空间尺度/频率（`频率 = 1 / Swirl Size`） |
+| **`Pulse Length`** | 控制噪波随时间变化的速度（值越大，变化越慢） |
+| **`Seed`** | **并非随机种子**，而是控制噪波的空间偏移 |
+| **`Control Influence`** | `Control` 选项卡对整体湍流的贡献权重（默认 `0.5` 表示贡献一半影响，`0` 表示不使用 `Control Field`） |
+| **`Control Min` / `Control Max`** | 对应 `Gas Disturb` 中拆分出来的 `Control Range` 上下限，用法一致 |
 
-### 重要参数解析
+<a name="s-fc18960d3"></a>
 
-- <strong>Threshold Range</strong>：<strong>湍流Turbulence#^3e2366|Threshold Range</strong>
-- <strong>Scale</strong>：控制湍流的整体强度.
-- <strong>Swirl Size</strong>：控制噪波的频率,FQ=1/<strong>Swirl Size</strong>.
-- <strong>Pulse Length</strong>：控制噪波变化的速度,值越大,速度越慢.
-- <strong>Seed</strong>：并不是噪波的种子,而是控制了噪波的偏移.
-- 稍不同于[Gas Disturb](#s-c22fdc35a),[Gas Turbulence](#s-5d78735f3)的<strong>Control</strong>选项卡提供了一些额外的控制功能.<strong>Control Influence</strong>可以决定该部分(选项卡)功能对整体湍流的贡献,默认0.5就是只会贡献一半的影响,0则代表不使用Control Field去影响湍流.
-- <strong>Control Min</strong>和<strong>Control Max</strong>就是[Gas Disturb](#s-c22fdc35a)的<strong>Control Range</strong>被拆分开了.用法还是一样的.
+### 3. Gas Shred（旧版撕裂微解算器）
+
+仅在旧版（Legacy）Pyro 解算器中使用。新版解算器中的 **Shredding** 功能已在底层由 [Gas Disturb](#s-c22fdc35a) 替代，UI 界面上仍沿用 `Shredding` 命名。
 
 ---
 
 <a name="s-107463154"></a>
 
-## Gas Velocity Scale
+## 五、速度场缩放：Gas Velocity Scale 深度解析
 
-### Tips
+### 1. 核心作用与常见误区
 
-- 根据流体的当前速度或控制场来缩放流体速度，减慢或加快仿真运动。官方文档说这个节点是用来缩放流体速度的，这个说法比较含糊，很容易让人觉得就是加速或减速整体的模拟，实际上它不是对整体流体统一加速或减速，而是针对不同体素，不同烟雾，施加不一样的速度缩放，有可能有的烟雾加速，有的烟雾减速。实现烟雾运动膨胀不一致的效果。
-- 下图左侧没有使用Gas Velocity Scale的Pyro模拟，右侧使用了。
-  - [![Tips](../../media/f2eb18bc5492a8.jpg)](../../media/f2eb18bc5492a8.mp4) · [查看 MP4 · 2.3 MB](../../media/f2eb18bc5492a8.mp4)
+官方说明为“根据流体当前速度或控制场缩放流体速度，减慢或加快仿真运动”，但这**并非**对整团流体统一变速，而是**按体素独立缩放速度**：不同区域可以有的加速、有的减速，从而做出烟雾膨胀与运动节奏错落有致的层次效果。
 
-### 结合参数面板和代码进行的解析：
+| 未使用（左）vs 使用 `Gas Velocity Scale`（右）（[查看 MP4 · 2.3 MB](../../media/f2eb18bc5492a8.mp4)） |
+| :---: |
+| [![未使用与使用 Gas Velocity Scale 的 Pyro 对比](../../media/f2eb18bc5492a8.jpg)](../../media/f2eb18bc5492a8.mp4) |
 
-- 全部代码：
+### 2. 源码与参数面板逐段解析
+
+#### 阶段 1：将阈值场标量化
 
 ```c
 // Use Vector of Scalar field
@@ -621,12 +471,34 @@ float threshold = length(v@thresholdfield);
 #else
 float threshold = f@thresholdfield;
 #endif
+```
 
+![Threshold Field 标量化参数](../../media/7cbe915b5476be.png)
+
+*若 `Threshold Field` 为向量场（如默认 `vel`），通过 `length()` 转为标量速率 `speed`；若为标量场则直接读取*
+
+#### 阶段 2：范围外体素提前退出
+
+```c
 // Deactive scale outside threshold range.
 if ((!chi("scalebelowmin") && threshold < chf("infthresholdmin")) ||
     (!chi("scaleabovemax") && threshold > chf("infthresholdmax")))
     return;
+```
 
+![Apply Scale Below/Above Threshold 参数](../../media/067922787a752d.png)
+
+*满足以下任一条件直接 `return`，体素保持原速不变*
+
+- 未勾选 **`Apply Scale Below Threshold Min`**，且 `threshold < Threshold Range Min`。
+- 未勾选 **`Apply Scale Above Threshold Max`**，且 `threshold > Threshold Range Max`。
+
+> [!NOTE]
+> 默认两个开关均为勾选状态，不会提前退出；若取消勾选，只有落在 `Threshold Range` 内的体素会被缩放（官方建议此时确保 `speed` 在设定范围内）。
+
+#### 阶段 3：三次映射计算缩放因子 `scale`
+
+```c
 float scale = 1;
 
 // Fit Scale
@@ -637,7 +509,20 @@ if (chi("remapscale"))
     scale = chramp("scaleramp",scale);
 
 scale = fit(scale,0,1,chf("scalemin"),chf("scalemax"));
+```
 
+![Threshold Range 与 Scale Range 参数面板](../../media/dd8e6735395a67.png)
+
+*按四步生成缩放因子 `scale`（此时尚未应用到速度场）*
+
+1. 初始化 `scale = 1`。
+2. 将 `threshold` 从 `Threshold Range` 映射到 `0..1`（默认下 `speed <= 0` 为 `0`，`speed >= 25` 为 `1`）。
+3. 若勾选 **`Remap Scale Range`**，使用 Ramp 对 `0..1` 曲线重映射。
+4. 将 `scale` 从 `0..1` 映射到 `Scale Min..Scale Max`（如设为 `0.5..2`，即可让慢的区域更慢、快的区域更快）。
+
+#### 阶段 4：控制场幂次调制并写入 `v@vel`
+
+```c
 // Control Field
 float control = 1;
 if (chi("usecontrol"))
@@ -652,106 +537,36 @@ scale = pow(scale, timestep * control);
 v@vel *= scale;
 ```
 
-- 分块解释1：
-  - ![结合参数面板和代码进行的解析：](../../media/7cbe915b5476be.png)
+![Control Field 与 Time Scale 参数面板](../../media/3bf4e67c37337e.png)
 
-  ```c
-  // Use Vector of Scalar field
-  #if `ch('vectorthreshold')` == 1
-  float threshold = length(v@thresholdfield);
-  #else
-  float threshold = f@thresholdfield;
-  #endif
-  ```
-  - 这部分的代码的意思是：如果<strong>Threshold Field</strong>填入的是一个向量场，则将其数据转化为标量；填入的是标量场，则不处理。最终阈值threshold一定是一个标量，好比vel一定会被转化为speed（为了解释方便后续将直接使用默认参数，也就是vel、speed来说明，且这里的threshold其实就是speed）。
-- 分块解释2：
-  - ![结合参数面板和代码进行的解析：](../../media/067922787a752d.png)
+*类似 [Gas Disturb](#s-c22fdc35a) 的控制场机制：映射得到 `control`（默认参考 `temperature`）并结合时间步长 `timestep`，以 `scale` 为底进行幂运算放大或缩小，最终写回 `v@vel`*
 
-  ```c
-  // Deactive scale outside threshold range.
-  if ((!chi("scalebelowmin") && threshold < chf("infthresholdmin")) ||
-    (!chi("scaleabovemax") && threshold > chf("infthresholdmax")))
-    return;
-  ```
-  - 这部分的意思很关键：下面两种情况满足其一都会直接退出return，不执行后续功能，分别是：
-    1. 不启用<strong>Apply Scale Below Threshold Min</strong>，并且threshold小于<strong>Threshold Range</strong>的下限。
-    2. 不启用<strong>Apply Scale Below Threshold Max</strong>，并且threshold大于<strong>Threshold Range</strong>的上限。
-  - 一般情况下这两个勾都会勾上，也就是!chi("scalebelowmin")和!chi("scaleabovemax")都是不成立的，也就不会直接return，会继续执行后续操作。
-  - 在去勾的情况下，!chi("scalebelowmin")和!chi("scaleabovemax")成立，则会对比threshold和range的上下限，threshold不在范围内的体素也会直接return。应用到speed上就是：过快的或过慢的烟雾都将直接return，不执行后续，还是按其原本的速度运动，如此一来就只有中间速度的烟雾会受到影响。为了避免这种情况，官方建议我们在去勾的情况下应保证speed在range范围内，这样才能对烟雾正确产生作用。
-  - 不过我们一般都是选择勾选的，所以都不会直接return，我们主要关注其后续的操作。
-- 分块解释3：
-  - ![结合参数面板和代码进行的解析：](../../media/dd8e6735395a67.png)
+### 3. 优化建议与扩展技巧
 
-  ```c
-  float scale = 1;
+1. **Ramp 输出超出 `0..1` 的硬编码限制**：第 3 次映射 `fit(scale, 0, 1, ...)` 默认假设上游 Ramp 输出在 `0..1` 之间。若 Ramp 曲线输出了 `0..1` 以外的值（如 `0..10` 或 `5..20`），需要手动修改节点内部 VEX 代码。
 
-  // Fit Scale
-  scale = fit(threshold,chf("infthresholdmin"),chf("infthresholdmax"),0,1);
+![第 3 次映射硬编码假设 Ramp 输出范围为 0 到 1](../../media/3725df8980dfd9.png)
 
-  // Remap Scale
-  if (chi("remapscale"))
-    scale = chramp("scaleramp",scale);
+*`fit(scale, 0, 1, ...)` 仅以 `0..1` 作为输入区间*
 
-  scale = fit(scale,0,1,chf("scalemin"),chf("scalemax"));
-  ```
-  - 这部分用于完成对数据的缩放，具体分四步：
-    1. 创建一个用于缩放的缩放因子scale，初始化为1。
-    2. 将threshold从range的范围映射到0-1。默认参数的意思就是：speed≤0的体素缩放因子为0，speed≥25的体素缩放因子为1。
-    3. 若勾选**Remap Scale Range**，则使用ramp重映射scale的范围，默认的ramp图相当于不作改变，我们可以调整ramp曲线，重映射范围。
-    4. 第三次映射，我们将scale从0-1映射到0.5-2（默认参数为1，这里为了凸显差别，我们修改了scale的上下限）。修改后的参数意思为：speed≤0的体素缩放因子为0.5，speed≥25的体素缩放因子为2。也就是让速度慢的速度更慢，而速度快的也会更快。
-  - 当然这时，缩放因子scale还没有被运用到原数据上。
+2. **修改目标场（不止速度场）**：通过查看节点内部可知，`v@vel` 绑定自 **`Bindings`** 下的 **`Velocity Field`**。如果修改内部代码，即可将这种按体素重映射缩放的逻辑应用到任意其他场。
 
-- 分块解释4：
-  - ![结合参数面板和代码进行的解析：](../../media/3bf4e67c37337e.png)
+![Bindings 选项卡中的 Velocity Field](../../media/e81d5fe6a52d83.png)
 
-  ```c
-  // Control Field
-  float control = 1;
-  if (chi("usecontrol"))
-  {
-    control = fit(f@controlfield,chf("controlrangemin"),chf("controlrangemax"),0,1);
-    if (chi("remapcontrol"))
-        control = chramp("controlramp",control);
-  }
+*外部 `Bindings` 选项卡指定目标场名称*
 
-  float timestep = @TimeInc * 24 * chf("timescale");
-  scale = pow(scale, timestep * control);
-  v@vel *= scale;
-  ```
-  - 这部分功能类似于[Gas Disturb](#s-c22fdc35a)的控制场，相当于在基础功能上在多添加一次效果调整，且该段代码末尾才将整个调整，整个影响，所有功能应用到速度vel上。
-  - 默认参数的意思大概为：新建一个控制因子control，赋值为1；使用temperature场作为控制场，temperature≤0的体素控制因子为0，temperature≥1的体素控制因子为1；使用ramp重映射控制因子control的范围；调整时间缩放（默认不缩放）；然后以缩放因子scale为底，控制因子control为幂，指数倍的放大或缩小scale的值（这样做的结果就是：温度较低的或较高的将获得更强烈的效果）；最终速度场vel将按照体素自身的缩放因子放大或缩小一定的值。
-- 整个参数面板和整段代码有几个需要注意和优化的点：
-  - 下图这里是scale第三次映射，但它默认接受的映射范围是0-1，也就是只考虑上游ramp映射的0-1的范围，但是我们可能ramp出0-1范围以外的结果，可能是0-10，也可能是5-20等等。我的理解是：官方希望我们在ramp这里只作一些贝塞尔曲线这样的工作。当然我们也是可以手动修正这段代码的，使得结果更加程序化。
-    - ![结合参数面板和代码进行的解析：](../../media/3725df8980dfd9.png)
-  - 下图这里可以看出，该节点默认希望我们修改速度场，但其实我们能够控制改变的不止速度，我们可以修改成任意我们想要改变的场名，只不过需要修改内部代码。
-    - ![结合参数面板和代码进行的解析：](../../media/e81d5fe6a52d83.png)
-    - 通过窥见节点内部（如下二图），我们可以知道，v@vel来自于<strong>Bindings</strong>下的<strong>Velocity Field</strong>。
-      - ![结合参数面板和代码进行的解析：](../../media/c67133be268995.png) ![结合参数面板和代码进行的解析：](../../media/23d3aeb269ff67.png)
-  - 该节点还提供自动计算当前帧速度场最大最小值的功能，只不过在使用该功能时需要注意，尽量在禁用该节点的情况下使用自动计算，因为这样可以避免最值受到其自身功能的影响。
-    - ![结合参数面板和代码进行的解析：](../../media/76c82303d742e9.png)
+| 内部字段绑定 1 | 内部字段绑定 2 |
+| :---: | :---: |
+| ![内部 Velocity Field 绑定来源 1](../../media/c67133be268995.png) | ![内部 Velocity Field 绑定来源 2](../../media/23d3aeb269ff67.png) |
+
+3. **自动计算当前帧最值时先禁用节点**：节点提供自动估算当前帧速度场最大/最小值的功能；点击计算前建议先**禁用（Bypass）当前节点**，避免测得的最值受到节点自身缩放结果的影响。
+
+![自动计算当前帧速度场最大最小值按钮](../../media/76c82303d742e9.png)
+
+*建议先禁用节点再自动测算速度最值*
+
+返回主章：[Pyro烟火与微解算器深度指南](../05A-Pyro烟火与微解算器深度指南.md)
 
 ---
 
-<a name="s-7d988bb25"></a>
-
-## Gas Wind
-
-### Tips
-
-### 重要参数解析
-
-- <strong>Turn Speed</strong>流体方向转向风向的速率.
-- <strong>Join Speed</strong>流体速度匹配风速的速率.
-
-### 常用流程及设置
-
-- 情况一:给风力设置一个影响范围.
-  1. 进入[Gas Wind](#s-7d988bb25)的内部VOP模块,接入下图三个节点,并将fit设置为:从(2,5)映射到(0,1).这样就能实现只让位置高于2的体素烟雾受到风力的影响,而且2到5米位置的风力有一个线性过度.
-  - ![常用流程及设置](../../media/3bb2bb4886165b.png)
-  - ![常用流程及设置](../../media/d1de08f6a68ddb.png)
-
-返回主章　[Pyro烟火与微解算器深度指南](../05A-Pyro烟火与微解算器深度指南.md)
-
----
-
-[Houdini 目录](../README.md) · [DCC](../../README.md)
+[Houdini 目录](../README.md) · [专题](README.md) · [DCC](../../README.md)

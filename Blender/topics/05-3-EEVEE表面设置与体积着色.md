@@ -1,4 +1,4 @@
-[DCC](../../README.md) · [Blender 目录](../README.md) · [专题](README.md) · [快捷键](../01B-Blender快捷键速查.md)
+[DCC](../../README.md) · [Blender 目录](../README.md) · [专题](README.md) · [快捷键](../01A-Blender快捷键速查.md)
 
 # EEVEE 表面设置与体积着色
 
