@@ -20,7 +20,7 @@
 
 #### Basic
 
-![Basic](../media/1/1f50ab544c1677.png)
+![Basic](../../media/1f50ab544c1677.png)
 
 <a name="s-a975eea30"></a>
 
@@ -35,7 +35,7 @@
   显示名，可以重复
 - channels参数可以追溯引用路径
 
-![Parameters](../media/7/7beee6e39ce9b7.png)
+![Parameters](../../media/7beee6e39ce9b7.png)
 
 <a name="s-260f7a8cd"></a>
 
@@ -106,9 +106,9 @@
 
 加载序列并将其插入到当前视口中序列的最后一帧之后。
 
-![附加序列](../media/c/cb83797e85c03d.png)
+![附加序列](../../media/cb83797e85c03d.png)
 
-![附加序列](../media/c/c98d5a387afa26.png)
+![附加序列](../../media/c98d5a387afa26.png)
 Disconnect以后右侧按钮就不再存在
 
 <a name="s-1609adcd3"></a>
@@ -179,39 +179,39 @@ MPlay 连接到 Houdini，当您单击 Houdini 中的  翻页书图标时，将�
 
 ##### 主工具栏
 
-- ![view_image](../media/0/02f55491603fd2.svg)![view_timeline](../media/6/608f66cb273b45.svg)![view_histogram](../media/3/341fb791c932bf.svg)将查看器设置为  图像、  时间线或  图形模式。
-- ![主工具栏](../media/8/8551ab9657bc02.png)EXR的通道切片称作Plane
-- ![zoom_in](../media/a/ac2ffe4afc0627.svg)![zoom_out](../media/0/04c74eded24217.svg)放大/缩小一级 (2x)。
-- ![home](../media/6/6ff9255445dd34.svg)将图像缩放至 100%。按住 ⇧ Shift 并单击以缩放以适合。
-- ![fit_to_window](../media/1/1555fb63444b46.svg)图像会自动适合视口。如果平移图像，此功能会自动关闭。
-- ![display_applyto_current](../media/1/1d7367c7d38043.svg) / ![display_applyto_all](../media/3/3f45bb9bb02a0f.svg)链接视口颜色校正和组件控件
-- ![viewport_linkscrolling](../media/8/8a13bd90d2712e.svg)链接视口缩放或平移
+- ![view_image](../../media/02f55491603fd2.svg)![view_timeline](../../media/608f66cb273b45.svg)![view_histogram](../../media/341fb791c932bf.svg)将查看器设置为  图像、  时间线或  图形模式。
+- ![主工具栏](../../media/8551ab9657bc02.png)EXR的通道切片称作Plane
+- ![zoom_in](../../media/ac2ffe4afc0627.svg)![zoom_out](../../media/04c74eded24217.svg)放大/缩小一级 (2x)。
+- ![home](../../media/6ff9255445dd34.svg)将图像缩放至 100%。按住 ⇧ Shift 并单击以缩放以适合。
+- ![fit_to_window](../../media/1555fb63444b46.svg)图像会自动适合视口。如果平移图像，此功能会自动关闭。
+- ![display_applyto_current](../../media/1d7367c7d38043.svg) / ![display_applyto_all](../../media/3f45bb9bb02a0f.svg)链接视口颜色校正和组件控件
+- ![viewport_linkscrolling](../../media/8a13bd90d2712e.svg)链接视口缩放或平移
 
 <a name="s-3d8c9818d"></a>
 
 ##### 显示工具栏
 
-![显示工具栏](../media/1/172634dd0a2bb7.png)打开“显示选项”窗口。再次单击可隐藏窗口。
+![显示工具栏](../../media/172634dd0a2bb7.png)打开“显示选项”窗口。再次单击可隐藏窗口。
 
-![显示工具栏](../media/d/d40b8717caf135.png)关闭此选项可禁用视口更新（视口将显示黑色）。用它来加速复杂的操作。
+![显示工具栏](../../media/d40b8717caf135.png)关闭此选项可禁用视口更新（视口将显示黑色）。用它来加速复杂的操作。
 
-![view_labels](../media/9/9f942f07aba068.svg)在视口的左上角显示信息。
+![view_labels](../../media/9f942f07aba068.svg)在视口的左上角显示信息。
 
-![显示工具栏](../media/b/bfd2d70aa0e820.png)显示所有句柄。
+![显示工具栏](../../media/bfd2d70aa0e820.png)显示所有句柄。
 
-![view_guides](../media/0/020a35d1368c48.svg)显示色域和图像边框轮廓。
+![view_guides](../../media/020a35d1368c48.svg)显示色域和图像边框轮廓。
 
-![view_preview](../media/c/c20eff19f0bf45.svg)在左下角显示整个图像的小预览。在 MPlay 中，您可以在此预览中单击 LMB 以平移到该位置，然后拖动 MMB 以选择查看区域。
+![view_preview](../../media/c20eff19f0bf45.svg)在左下角显示整个图像的小预览。在 MPlay 中，您可以在此预览中单击 LMB 以平移到该位置，然后拖动 MMB 以选择查看区域。
 
-![view_rulers](../media/3/333220ca65cbfc.svg)在查看器边缘显示标尺，以便您判断尺寸和距离。
+![view_rulers](../../media/333220ca65cbfc.svg)在查看器边缘显示标尺，以便您判断尺寸和距离。
 
-![view_alpha](../media/b/b1e3eaa71c14b6.svg)启用后，显示图像的 Alpha 透明度。与背景图像结合使用时最有用。
+![view_alpha](../../media/b1e3eaa71c14b6.svg)启用后，显示图像的 Alpha 透明度。与背景图像结合使用时最有用。
 
-![view_bgimage](../media/4/469914e109bb80.svg)启用后，显示当前帧后面的图像。仅当透明度打开时可见。在显示选项窗口的背景选项卡上设置背景图像。
+![view_bgimage](../../media/469914e109bb80.svg)启用后，显示当前帧后面的图像。仅当透明度打开时可见。在显示选项窗口的背景选项卡上设置背景图像。
 
-![view_aspectratio](../media/f/fd60ffb5501e73.svg)缩放时保持原始像素长宽比。
+![view_aspectratio](../../media/fd60ffb5501e73.svg)缩放时保持原始像素长宽比。
 
-![zoom_in](../media/a/ac2ffe4afc0627.svg)切换放大窗口，该窗口显示鼠标光标下方的区域放大 10 倍，并包含检查和 HSV 信息。
+![zoom_in](../../media/ac2ffe4afc0627.svg)切换放大窗口，该窗口显示鼠标光标下方的区域放大 10 倍，并包含检查和 HSV 信息。
 
 <a name="s-9dc596fa1"></a>
 
@@ -219,7 +219,7 @@ MPlay 连接到 Houdini，当您单击 Houdini 中的  翻页书图标时，将�
 
 校正工具栏包含图像组件和颜色控件。
 
-![components_red](../media/1/192fe4545c8af4.svg)![components_green](../media/7/7d35b7d53b0a05.svg)![components_blue](../media/e/e166232be205e0.svg)![components_alpha](../media/d/d691d6ea0fbfd3.svg)
+![components_red](../../media/192fe4545c8af4.svg)![components_green](../../media/7d35b7d53b0a05.svg)![components_blue](../../media/e166232be205e0.svg)![components_alpha](../../media/d691d6ea0fbfd3.svg)
 
 这五个按钮控制要显示的颜色平面。第一个图标显示所有平面（红色、绿色、蓝色、Alpha/分量 4）。接下来的四个打开或关闭各个平面。
 
@@ -227,21 +227,21 @@ Alpha/Component 4 按钮将显示第四个分量平面（如果存在），否�
 
 这些按钮的默认热键为 ~ 、 1 、 2 、 3 和 4 。
 
-![校正工具栏](../media/4/4e57a3d575f5dc.png)![校正工具栏](../media/5/52553fddd849e8.png)菜单按钮，在亮度/对比度控制和黑/白点之间切换。按 R 将所有色彩校正控件重置为其默认值。
+![校正工具栏](../../media/4e57a3d575f5dc.png)![校正工具栏](../../media/52553fddd849e8.png)菜单按钮，在亮度/对比度控制和黑/白点之间切换。按 R 将所有色彩校正控件重置为其默认值。
 
-![brightness](../media/8/86a4cbb02fe59b.svg)单击亮度按钮将亮度重置为 1。在数字字段中输入亮度值，或单击字段中的 MMB 以显示滑块。当亮度不为 1 时，该字段变为黄色。
+![brightness](../../media/86a4cbb02fe59b.svg)单击亮度按钮将亮度重置为 1。在数字字段中输入亮度值，或单击字段中的 MMB 以显示滑块。当亮度不为 1 时，该字段变为黄色。
 
-![contrast](../media/3/38e6a4c97017de.svg)单击对比度按钮将对比度重置为 1。在数字字段中输入对比度值，或单击字段中的 MMB 以显示滑块。当对比度不为 1 时，该字段变为黄色。
+![contrast](../../media/38e6a4c97017de.svg)单击对比度按钮将对比度重置为 1。在数字字段中输入对比度值，或单击字段中的 MMB 以显示滑块。当对比度不为 1 时，该字段变为黄色。
 
-![bright_shift](../media/3/335f3c316f3464.svg)该值被添加到所有像素，有效地向上或向下移动整个图像的亮度。这对于查看图像的强度“切片”非常有用。
+![bright_shift](../../media/335f3c316f3464.svg)该值被添加到所有像素，有效地向上或向下移动整个图像的亮度。这对于查看图像的强度“切片”非常有用。
 
-![blackpoint](../media/5/57d332f1604b29.svg)图像的黑点，通常为 0。这应用于任何图像特定的白点和黑点之后，因此无论图像数据格式如何，0 始终是黑色，1 始终是白色。
+![blackpoint](../../media/57d332f1604b29.svg)图像的黑点，通常为 0。这应用于任何图像特定的白点和黑点之后，因此无论图像数据格式如何，0 始终是黑色，1 始终是白色。
 
-![whitepoint](../media/b/b77f44d0683c7a.svg)图像的白点，通常为 1。这应用于任何特定于图像的白点和黑点之后，因此无论图像数据格式如何，0 始终为黑色，1 始终为白色。
+![whitepoint](../../media/b77f44d0683c7a.svg)图像的白点，通常为 1。这应用于任何特定于图像的白点和黑点之后，因此无论图像数据格式如何，0 始终为黑色，1 始终为白色。
 
-![gamma](../media/7/79e9f482270d53.svg)单击伽玛按钮可将对比度重置为显示选项窗口中设置的默认值。在伽玛数字字段中输入一个值，或单击字段中的 MMB 以显示滑块。当伽玛值未处于默认伽玛值设置时，该字段将变为黄色。
+![gamma](../../media/79e9f482270d53.svg)单击伽玛按钮可将对比度重置为显示选项窗口中设置的默认值。在伽玛数字字段中输入一个值，或单击字段中的 MMB 以显示滑块。当伽玛值未处于默认伽玛值设置时，该字段将变为黄色。
 
-![adaptpixelrange](../media/2/2db65b23e4b1f9.svg)调整黑点和白点以适合当前图像的最小和最大像素值。
+![adaptpixelrange](../../media/2db65b23e4b1f9.svg)调整黑点和白点以适合当前图像的最小和最大像素值。
 
 <a name="s-b6aad0bbd"></a>
 
@@ -261,7 +261,7 @@ Alpha/Component 4 按钮将显示第四个分量平面（如果存在），否�
 
 对于高光，将白色保留为 1，并将黑色点更改为 0.9 左右。
 
-对于 HDR 图像，您可能需要将黑白点数设置为高于 1。检查范围的最简单方法是单击控制工具栏最右侧的“调整像素范围”按钮![adaptpixelrange](../media/2/2db65b23e4b1f9.svg)。这会将黑/白点扩展到图像中的最小值和最大值。从那里，您可以使用黑/白点控件缩小颜色范围。
+对于 HDR 图像，您可能需要将黑白点数设置为高于 1。检查范围的最简单方法是单击控制工具栏最右侧的“调整像素范围”按钮![adaptpixelrange](../../media/2db65b23e4b1f9.svg)。这会将黑/白点扩展到图像中的最小值和最大值。从那里，您可以使用黑/白点控件缩小颜色范围。
 
 <a name="s-49a600f7c"></a>
 
@@ -287,7 +287,7 @@ Alpha/Component 4 按钮将显示第四个分量平面（如果存在），否�
 - [MPlay menus](https://www.sidefx.com/docs/houdini/mplay/mplay_menus.html#render-menu)
 - 在MPlay中，按 ⎋ Esc 或单击菜单栏中的停止渲染按钮。
 
-![Flipbook](../media/b/b9ec6cff7b15ce.png)
+![Flipbook](../../media/b9ec6cff7b15ce.png)
 
 ---
 
@@ -308,7 +308,7 @@ MPlay的FLIPBOOK和图片查看功能对比
 - 默认情况下，从 Houdini 渲染的新帧会附加到当前序列中。
 - 每次拍屏之前点一下这个，下次就会新开一个Mplay窗口进行拍屏
 
-![Start new sequence](../media/a/a734156ca95acd.png)
+![Start new sequence](../../media/a734156ca95acd.png)
 
 <a name="s-3c80c7d16"></a>
 
@@ -316,7 +316,7 @@ MPlay的FLIPBOOK和图片查看功能对比
 
 点击Mplay窗口上的这个按钮，此窗口就不会再被更新。再次拍屏时，会重新开启一个新的Mplay窗口。
 
-![Disconnect](../media/3/37726a8cf5c9a6.png)
+![Disconnect](../../media/37726a8cf5c9a6.png)
 
 <a name="s-b75e5003c"></a>
 
@@ -336,7 +336,7 @@ MPlay的FLIPBOOK和图片查看功能对比
 
 <strong>session 一个实用用法是给多开的houdini的flipbook设置不同的session label，这样不同的houdini文件的拍屏不会互相影响。显然sidefx也考虑到了这一点，在session label的下拉选项里有可选的表达式，我一般选择第一个，根据pid来区分，这样两个untitled文件或者同一hip文件被同时打开多次 的拍屏也可以做到互不相干。</strong>
 
-![Flipbook Session Label](../media/9/96dcede9f3f776.png)
+![Flipbook Session Label](../../media/96dcede9f3f776.png)
 
 返回主章　[HDA数字资产、MPlay与常见问题](../10-HDA数字资产、MPlay与常见问题.md)
 

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="VDB 体素值类型导图">
+<style>
+  .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="920" height="380" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text class="t" x="28" y="30" font-size="13" fill="#64748B">Houdini VDB 体素值分类导图</text>
+
+<!-- Edges -->
+<path d="M 212 198 C 247.51999999999998 198, 250.48000000000002 134, 286 134" stroke="#64748B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 212 198 C 247.51999999999998 198, 250.48000000000002 304, 286 304" stroke="#64748B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+<path d="M 426 134 C 459.6 134, 462.4 82, 496 82" stroke="#0284C7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M 426 134 C 459.6 134, 462.4 186, 496 186" stroke="#0284C7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+<path d="M 646 82 C 678.64 82, 681.36 82, 714 82" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+<path d="M 646 186 C 678.64 186, 681.36 140, 714 140" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M 646 186 C 678.64 186, 681.36 186, 714 186" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M 646 186 C 678.64 186, 681.36 232, 714 232" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+<path d="M 426 304 C 459.6 304, 462.4 282, 496 282" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M 426 304 C 459.6 304, 462.4 328, 496 328" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+<!-- Root -->
+<rect x="32" y="172" width="180" height="56" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="32" y="170" width="180" height="56" rx="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.7"/>
+<text class="t" x="122.0" y="190.72" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">VDB Voxel Value</text>
+<text class="t" x="122.0" y="210.32" text-anchor="middle" font-size="11.5" fill="#64748B">体素数值类型</text>
+
+<!-- Level 1 -->
+<rect x="286" y="110" width="140" height="52" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="286" y="108" width="140" height="52" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.7"/>
+<text class="t" x="356.0" y="127.24" text-anchor="middle" font-size="15" font-weight="700" fill="#0C4A6E">浮点（Float）</text>
+<text class="t" x="356.0" y="145.44" text-anchor="middle" font-size="11.5" fill="#64748B">标量场</text>
+<rect x="286" y="280" width="140" height="52" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="286" y="278" width="140" height="52" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.7"/>
+<text class="t" x="356.0" y="297.24" text-anchor="middle" font-size="15" font-weight="700" fill="#134E4A">矢量（Vector）</text>
+<text class="t" x="356.0" y="315.44" text-anchor="middle" font-size="11.5" fill="#64748B">方向 / 速度场</text>
+
+<!-- Level 2 under Float -->
+<rect x="496" y="64" width="150" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="496" y="62" width="150" height="40" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.7"/>
+<text class="t" x="571.0" y="82.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7C2D12">有正负（Signed）</text>
+<rect x="496" y="168" width="150" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="496" y="166" width="150" height="40" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.7"/>
+<text class="t" x="571.0" y="186.0" text-anchor="middle" font-size="14" font-weight="600" fill="#4C1D95">只有正（≥ 0）</text>
+
+<!-- Level 3 under Signed -->
+<rect x="714" y="64" width="174" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="714" y="62" width="174" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="801.0" y="82.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">SDF (surface)</text>
+
+<!-- Level 3 under Positive -->
+<rect x="714" y="122" width="174" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="714" y="120" width="174" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="801.0" y="140.0" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B">Float Volume</text>
+<rect x="714" y="168" width="174" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="714" y="166" width="174" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="801.0" y="186.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Fog VDB (density)</text>
+<rect x="714" y="214" width="174" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="714" y="212" width="174" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="801.0" y="232.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Attrib VDB (float)</text>
+
+<!-- Level 2 under Vector -->
+<rect x="496" y="264" width="260" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="496" y="262" width="260" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="626.0" y="282.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E293B">Gradient（VectorVDB 梯度场）</text>
+<rect x="496" y="310" width="260" height="40" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="496" y="308" width="260" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.7"/>
+<text class="t" x="626.0" y="328.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E293B">Attrib VDB (vector，如 vel)</text>
+</svg>

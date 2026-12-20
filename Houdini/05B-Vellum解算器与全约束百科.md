@@ -18,7 +18,7 @@
 
 | Vellum 接线 | 几何与约束分支 |
 | :---: | :---: |
-| ![Vellum 接线](media/3/3ea531459bba10.png) | ![几何与约束分支](media/f/f2c4d87f90cbf0.png) |
+| ![Vellum 接线](../media/3ea531459bba10.png) | ![几何与约束分支](../media/f2c4d87f90cbf0.png) |
 
 <a name="s-b9427f3e2"></a>
 

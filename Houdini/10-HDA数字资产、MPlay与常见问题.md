@@ -18,7 +18,7 @@
 
 | 类型属性 | 参数接口 |
 | :---: | :---: |
-| ![类型属性](media/1/1f50ab544c1677.png) | ![参数接口](media/7/7beee6e39ce9b7.png) |
+| ![类型属性](../media/1f50ab544c1677.png) | ![参数接口](../media/7beee6e39ce9b7.png) |
 
 <a name="s-abcff2a76"></a>
 

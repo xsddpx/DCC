@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" role="img" aria-label="ForEach Number 与 ForLoop with Feedback 对比导图">
+<style>
+  .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; dominant-baseline: central; }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748B"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="980" height="340" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Title -->
+<text class="t" x="32" y="34" font-size="16" font-weight="700" fill="#0F172A">ForEach Number 与 ForLoop with Feedback 执行差异</text>
+<text class="t" x="948" y="34" text-anchor="end" font-size="12.5" fill="#64748B">Houdini SOP Loop 预设对比</text>
+
+<!-- Row 1: ForEach Number (Parallel -> Merge) -->
+<rect x="28" y="62" width="924" height="140" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+<rect x="48" y="106" width="176" height="52" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+<text class="t" x="136" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#0C4A6E">ForEach Number</text>
+<text class="t" x="136" y="144" text-anchor="middle" font-size="12" fill="#0369A1">独立读取 Input Geo</text>
+
+<!-- Input badge -->
+<rect x="256" y="114" width="96" height="36" rx="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+<text class="t" x="304" y="132" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">Input Geo</text>
+<path d="M 224 132 L 252 132" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+
+<!-- 4 parallel branches -->
+<path d="M 352 132 C 392 132, 392 84, 434 84" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 352 132 C 392 132, 392 116, 434 116" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 352 132 C 392 132, 392 148, 434 148" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 352 132 C 392 132, 392 180, 434 180" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+<rect x="440" y="70" width="160" height="28" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<text class="t" x="520" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">第 1 次操作（独立）</text>
+<rect x="440" y="102" width="160" height="28" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<text class="t" x="520" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">第 2 次操作（独立）</text>
+<rect x="440" y="134" width="160" height="28" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<text class="t" x="520" y="148" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">第 3 次操作（独立）</text>
+<rect x="440" y="166" width="160" height="28" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<text class="t" x="520" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">第 N 次操作（独立）</text>
+
+<!-- Converge to Merge -->
+<path d="M 600 84 C 642 84, 642 132, 682 132" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 600 116 C 642 116, 642 132, 682 132" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 600 148 C 642 148, 642 132, 682 132" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M 600 180 C 642 180, 642 132, 682 132" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+<rect x="688" y="108" width="240" height="48" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+<text class="t" x="808" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#134E4A">Merge Each Iteration</text>
+<text class="t" x="808" y="142" text-anchor="middle" font-size="12" fill="#0F766E">合并全部 N 份结果</text>
+
+<!-- Row 2: ForLoop with Feedback (Sequential Chain) -->
+<rect x="28" y="218" width="924" height="96" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+<rect x="48" y="240" width="176" height="52" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.8"/>
+<text class="t" x="136" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#7C2D12">ForLoop with Feedback</text>
+<text class="t" x="136" y="278" text-anchor="middle" font-size="12" fill="#C2410C">迭代传递 Last Geo</text>
+
+<rect x="256" y="248" width="96" height="36" rx="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+<text class="t" x="304" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">Input Geo</text>
+<path d="M 224 266 L 252 266" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+
+<path d="M 352 266 L 382 266" stroke="#EA580C" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<rect x="388" y="249" width="84" height="34" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text class="t" x="430" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">操作 1</text>
+
+<path d="M 472 266 L 500 266" stroke="#EA580C" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<rect x="506" y="249" width="84" height="34" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text class="t" x="548" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">操作 2</text>
+
+<path d="M 590 266 L 618 266" stroke="#EA580C" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<rect x="624" y="249" width="84" height="34" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text class="t" x="666" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">操作 3</text>
+
+<path d="M 708 266 L 736 266" stroke="#EA580C" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<rect x="742" y="249" width="84" height="34" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text class="t" x="784" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#4C1D95">操作 N</text>
+
+<path d="M 826 266 L 852 266" stroke="#0F766E" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<rect x="858" y="246" width="74" height="40" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+<text class="t" x="895" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#134E4A">最终输出</text>
+</svg>

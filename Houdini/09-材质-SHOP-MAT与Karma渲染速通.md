@@ -103,7 +103,7 @@
 
 **看图**　体积光可先固定相机和曝光，用小块渲染确认光束方向和密度，再提高采样排查噪点。
 
-![渲染预览](media/3/3150d4e8f74679.webp)
+![渲染预览](../media/3150d4e8f74679.webp)
 
 - **采样与 AI 降噪**：测试 `Pixel Samples = 16~32`，出图 `64~128`；开启 **`Intel Open Image Denoise (OIDN)`** 或 **`NVIDIA OptiX`** 降噪。
 - **运动模糊三要素**：① 几何有 `v`/`vel` 属性（拓扑变化物体必用 Velocity Blur）；② `Karma` 勾选 **`Allow Motion Blur`**；③ `Camera → Sampling` 设快门时长（`0.5` = 180° 快门）。*(OBJ 级表达式驱动运动模糊必须用 `$FF` 而非 `$F`；提速可调高 `Motion Factor`)*。

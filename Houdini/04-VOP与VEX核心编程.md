@@ -45,7 +45,7 @@
 
 | 缩放向量写入 | Wrangle 运算 |
 | :---: | :---: |
-| ![缩放向量写入](media/d/d8775abbab74f7.png) | ![Wrangle 运算](media/5/5f6f074c78405d.png) |
+| ![缩放向量写入](../media/d8775abbab74f7.png) | ![Wrangle 运算](../media/5f6f074c78405d.png) |
 
 <a name="s-56e19da58"></a>
 
@@ -216,7 +216,7 @@ flowchart LR
 
 | 变换参数 | maketransform 的函数签名 |
 | :---: | :---: |
-| ![变换参数](media/b/b899e5d617fe8c.webp) | ![maketransform 的函数签名](media/4/43e7459de44729.webp) |
+| ![变换参数](../media/b899e5d617fe8c.webp) | ![maketransform 的函数签名](../media/43e7459de44729.webp) |
 
 <a name="s-c81b26a3b"></a>
 

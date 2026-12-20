@@ -171,7 +171,7 @@ $$I_{\text{eff}} = I \times 2^{\text{EV}}$$
 
 | 全局雾 | 矩形区域灯 | 较小的发光面 |
 | :---: | :---: | :---: |
-| ![全局雾](media/4/4e77b265c9ca93.png) | ![矩形区域灯](media/7/780d0db721f66f.png) | ![较小的发光面](media/5/568bbaccbc193d.png) |
+| ![全局雾](../media/4e77b265c9ca93.png) | ![矩形区域灯](../media/780d0db721f66f.png) | ![较小的发光面](../media/568bbaccbc193d.png) |
 
 > [!IMPORTANT]
 > **第一步：彻底分清极易混淆的“环境三兄弟”**
@@ -301,19 +301,19 @@ $$T(d) = e^{-\sigma_t d}, \qquad L_{\text{fog}}(d) = \left(1 - e^{-\sigma_t d}\r
 
 | 普通表面 | 启用 Matte | 调整物体可见性 |
 | :---: | :---: | :---: |
-| ![普通表面](media/7/7853952124142c.png) | ![启用 Matte](media/b/b4f29c70c9bee1.png) | ![调整物体可见性](media/0/0391f4765efd35.png) |
+| ![普通表面](../media/7853952124142c.png) | ![启用 Matte](../media/b4f29c70c9bee1.png) | ![调整物体可见性](../media/0391f4765efd35.png) |
 
 **看图**　检查接收面边缘时，把渲染结果分别叠在黑底和白底上。边缘发灰先核对 Alpha 的预乘方式。
 
 | Alpha 0 | Alpha 0.5 | Alpha 1 |
 | :---: | :---: | :---: |
-| ![Alpha 0](media/8/8c1a4519cbfb79.png) | ![Alpha 0.5](media/4/4e3f9a8c0d3eb7.png) | ![Alpha 1](media/9/9550531e5f2933.png) |
+| ![Alpha 0](../media/8c1a4519cbfb79.png) | ![Alpha 0.5](../media/4e3f9a8c0d3eb7.png) | ![Alpha 1](../media/9550531e5f2933.png) |
 
 **看图**　阴影在 Beauty 中出现，并不表示 Alpha 已经包含它。单独查看接收面与 Alpha，再交给合成端检查边缘。
 
 | 关闭阴影 | 启用阴影 | 阴影影响 Alpha |
 | :---: | :---: | :---: |
-| ![关闭阴影](media/2/2f7f1e8000be2e.png) | ![启用阴影](media/8/80c77458472777.png) | ![阴影影响 Alpha](media/9/92e8926d4413d7.png) |
+| ![关闭阴影](../media/2f7f1e8000be2e.png) | ![启用阴影](../media/80c77458472777.png) | ![阴影影响 Alpha](../media/92e8926d4413d7.png) |
 
 > [!IMPORTANT]
 > **全面取代旧材质球 + 三条底层要点**

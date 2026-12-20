@@ -24,7 +24,7 @@
 
 ## FLIP-LY
 
-![FLIP-LY](../media/6/68dc412aeb928b.png)
+![FLIP-LY](../../media/68dc412aeb928b.png)
 
 <a name="s-8a39f43e0"></a>
 
@@ -101,7 +101,7 @@
 - 关闭flipsolver的reseeding
 - 打开flipsolver的separation
 
-![flip流体之density与pop结合制作抽象流动案例(23分钟)](../media/9/95b9f9b203ec14.png)
+![flip流体之density与pop结合制作抽象流动案例(23分钟)](../../media/95b9f9b203ec14.png)
 
 ---
 
@@ -141,7 +141,7 @@
   @viscosity=10;
   ```
 
-![flip流体之细节融化案例(17分钟)](../media/9/9a53eb7a588ccf.png)
+![flip流体之细节融化案例(17分钟)](../../media/9a53eb7a588ccf.png)
 
 ---
 
@@ -165,7 +165,7 @@ if(@newage>1 && @newage<40)
 
 ```
 
-![目前的问题，粘度@viscosity变化不够柔和](../media/9/91765fe9a73fef.png)
+![目前的问题，粘度@viscosity变化不够柔和](../../media/91765fe9a73fef.png)
 
 ---
 
@@ -224,7 +224,7 @@ if(@newage>1 && @newage<40)
 
 如果变为polygon，可用particlefluidsurface记得传递UV属性
 
-![方式1使用@Cd](../media/e/eeb097c26949e0.png)
+![方式1使用@Cd](../../media/eeb097c26949e0.png)
 
 <a name="s-e8270e36a"></a>
 
@@ -237,7 +237,7 @@ if(@newage>1 && @newage<40)
 - 渲染粒子：使用attribcopy将静态粒子UV传递到动态粒子
 - 渲染polygon：获取动态粒子UV后，particlefluidsurface-attribtransfer将动态UV传递给polygon
 
-![方式2使用@Cd](../media/8/85149f5fa983ae.png)
+![方式2使用@Cd](../../media/85149f5fa983ae.png)
 
 <a name="s-23088ab13"></a>
 
@@ -245,13 +245,13 @@ if(@newage>1 && @newage<40)
 
 <strong>attribfrommap</strong>将texture转为@Cd属性，然后执行方式1
 
-![方式3使用image texture](../media/6/665e37c22096cc.png)
+![方式3使用image texture](../../media/665e37c22096cc.png)
 
 <a name="s-90ff436f8"></a>
 
 #### fiip流体之体积驱动及制作液体填充马走路案例(21分钟)
 
-![fiip流体之体积驱动及制作液体填充马走路案例(21分钟)](../media/a/a9f051b6a74c5b.png)
+![fiip流体之体积驱动及制作液体填充马走路案例(21分钟)](../../media/a9f051b6a74c5b.png)
 
 - 模型准备
   - convert转为polygon
@@ -295,7 +295,7 @@ volume motion-use waterline:定义水箱里面的水平面高度
 
 #### fip流体之雕塑表面粒子流动案例(13分钟)
 
-![fip流体之雕塑表面粒子流动案例(13分钟)](../media/3/352bc52ddcfffa.png)
+![fip流体之雕塑表面粒子流动案例(13分钟)](../../media/352bc52ddcfffa.png)
 
 - 根据polygon
   - VDBfrompolygon作为碰撞体

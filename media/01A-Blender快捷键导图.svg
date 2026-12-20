@@ -1,0 +1,872 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1716 -1830 3408 3616" width="3408" height="3616" role="img" aria-label="01A-Blender快捷键导图">
+<style>
+  .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; dominant-baseline: central; }
+  .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 13px; fill: #64748B; dominant-baseline: central; }
+</style>
+<rect x="-1716" y="-1830" width="3408" height="3616" rx="24" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+<text class="sub" x="-1680" y="-1796" text-anchor="start">Blender 快捷键导图 · 矢量 SVG（点击可放大查看）</text>
+<g id="edges" fill="none" stroke-linecap="round">
+  <path d="M -130.0 0.0 C -206.8 0.0, -213.2 -718.0, -290.0 -718.0" stroke="#64748B" stroke-width="2.6"/>
+  <path d="M -478.0 -718.0 C -552.9 -718.0, -559.1 -1491.0, -634.0 -1491.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1680.0, -992.0 -1680.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1096.0 -1680.0 C -1128.6 -1680.0, -1131.4 -1680.0, -1164.0 -1680.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1617.0, -992.0 -1617.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1160.0 -1617.0 C -1192.6 -1617.0, -1195.4 -1617.0, -1228.0 -1617.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1554.0, -992.0 -1554.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1224.0 -1554.0 C -1256.6 -1554.0, -1259.4 -1554.0, -1292.0 -1554.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1491.0, -992.0 -1491.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1224.0 -1491.0 C -1256.6 -1491.0, -1259.4 -1491.0, -1292.0 -1491.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1428.0, -992.0 -1428.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1160.0 -1428.0 C -1192.6 -1428.0, -1195.4 -1428.0, -1228.0 -1428.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1365.0, -992.0 -1365.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1128.0 -1365.0 C -1160.6 -1365.0, -1163.4 -1365.0, -1196.0 -1365.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -1491.0 C -906.7 -1491.0, -913.3 -1302.0, -992.0 -1302.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1088.0 -1302.0 C -1120.6 -1302.0, -1123.4 -1302.0, -1156.0 -1302.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -478.0 -718.0 C -552.9 -718.0, -559.1 -987.0, -634.0 -987.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -1207.0, -992.0 -1207.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1264.0 -1207.0 C -1296.6 -1207.0, -1299.4 -1207.0, -1332.0 -1207.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -1144.0, -992.0 -1144.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1216.0 -1144.0 C -1248.6 -1144.0, -1251.4 -1144.0, -1284.0 -1144.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -1081.0, -992.0 -1081.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1168.0 -1081.0 C -1200.6 -1081.0, -1203.4 -1081.0, -1236.0 -1081.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -1018.0, -992.0 -1018.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1070.0 -1018.0 C -1102.6 -1018.0, -1105.4 -1018.0, -1138.0 -1018.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -955.0, -992.0 -955.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1104.0 -955.0 C -1136.6 -955.0, -1139.4 -955.0, -1172.0 -955.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -892.0, -992.0 -892.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1160.0 -892.0 C -1192.6 -892.0, -1195.4 -892.0, -1228.0 -892.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -829.0, -992.0 -829.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1192.0 -829.0 C -1224.6 -829.0, -1227.4 -829.0, -1260.0 -829.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -987.0 C -906.7 -987.0, -913.3 -766.0, -992.0 -766.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1208.0 -766.0 C -1240.6 -766.0, -1243.4 -766.0, -1276.0 -766.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -478.0 -718.0 C -552.9 -718.0, -559.1 -482.0, -634.0 -482.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -671.0, -992.0 -671.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1080.0 -671.0 C -1112.6 -671.0, -1115.4 -671.0, -1148.0 -671.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -608.0, -992.0 -608.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1128.0 -608.0 C -1160.6 -608.0, -1163.4 -608.0, -1196.0 -608.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -545.0, -992.0 -545.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1120.0 -545.0 C -1152.6 -545.0, -1155.4 -545.0, -1188.0 -545.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -482.0, -992.0 -482.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1160.0 -482.0 C -1192.6 -482.0, -1195.4 -482.0, -1228.0 -482.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -419.0, -992.0 -419.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1232.0 -419.0 C -1264.6 -419.0, -1267.4 -419.0, -1300.0 -419.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -356.0, -992.0 -356.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1136.0 -356.0 C -1168.6 -356.0, -1171.4 -356.0, -1204.0 -356.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 -482.0 C -906.7 -482.0, -913.3 -293.0, -992.0 -293.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1152.0 -293.0 C -1184.6 -293.0, -1187.4 -293.0, -1220.0 -293.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -478.0 -718.0 C -552.9 -718.0, -559.1 23.0, -634.0 23.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 -198.0, -992.0 -198.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1200.0 -198.0 C -1232.6 -198.0, -1235.4 -198.0, -1268.0 -198.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 -135.0, -992.0 -135.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1080.0 -135.0 C -1112.6 -135.0, -1115.4 -135.0, -1148.0 -135.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 -72.0, -992.0 -72.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1112.0 -72.0 C -1144.6 -72.0, -1147.4 -72.0, -1180.0 -72.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 -9.0, -992.0 -9.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1184.0 -9.0 C -1216.6 -9.0, -1219.4 -9.0, -1252.0 -9.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 54.0, -992.0 54.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1296.0 54.0 C -1328.6 54.0, -1331.4 54.0, -1364.0 54.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 117.0, -992.0 117.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1216.0 117.0 C -1248.6 117.0, -1251.4 117.0, -1284.0 117.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 180.0, -992.0 180.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1070.0 180.0 C -1102.6 180.0, -1105.4 180.0, -1138.0 180.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 23.0 C -906.7 23.0, -913.3 243.0, -992.0 243.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1216.0 243.0 C -1248.6 243.0, -1251.4 243.0, -1284.0 243.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -130.0 0.0 C -206.8 0.0, -213.2 1034.0, -290.0 1034.0" stroke="#64748B" stroke-width="2.6"/>
+  <path d="M -478.0 1034.0 C -552.9 1034.0, -559.1 640.0, -634.0 640.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 388.0, -992.0 388.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1176.0 388.0 C -1208.6 388.0, -1211.4 388.0, -1244.0 388.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 451.0, -992.0 451.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1144.0 451.0 C -1176.6 451.0, -1179.4 451.0, -1212.0 451.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 514.0, -992.0 514.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1192.0 514.0 C -1224.6 514.0, -1227.4 514.0, -1260.0 514.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 577.0, -992.0 577.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1112.0 577.0 C -1144.6 577.0, -1147.4 577.0, -1180.0 577.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 640.0, -992.0 640.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1240.0 640.0 C -1272.6 640.0, -1275.4 640.0, -1308.0 640.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 703.0, -992.0 703.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1112.0 703.0 C -1144.6 703.0, -1147.4 703.0, -1180.0 703.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 766.0, -992.0 766.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1176.0 766.0 C -1208.6 766.0, -1211.4 766.0, -1244.0 766.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 829.0, -992.0 829.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1152.0 829.0 C -1184.6 829.0, -1187.4 829.0, -1220.0 829.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 640.0 C -906.7 640.0, -913.3 892.0, -992.0 892.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1168.0 892.0 C -1200.6 892.0, -1203.4 892.0, -1236.0 892.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -478.0 1034.0 C -552.9 1034.0, -559.1 1333.0, -634.0 1333.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 987.0, -992.0 987.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1104.0 987.0 C -1136.6 987.0, -1139.4 987.0, -1172.0 987.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1050.0, -992.0 1050.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1272.0 1050.0 C -1304.6 1050.0, -1307.4 1050.0, -1340.0 1050.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1113.0, -992.0 1113.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1136.0 1113.0 C -1168.6 1113.0, -1171.4 1113.0, -1204.0 1113.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1176.0, -992.0 1176.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1128.0 1176.0 C -1160.6 1176.0, -1163.4 1176.0, -1196.0 1176.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1239.0, -992.0 1239.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1080.0 1239.0 C -1112.6 1239.0, -1115.4 1239.0, -1148.0 1239.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1302.0, -992.0 1302.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1112.0 1302.0 C -1144.6 1302.0, -1147.4 1302.0, -1180.0 1302.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1365.0, -992.0 1365.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1256.0 1365.0 C -1288.6 1365.0, -1291.4 1365.0, -1324.0 1365.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1428.0, -992.0 1428.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1080.0 1428.0 C -1112.6 1428.0, -1115.4 1428.0, -1148.0 1428.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1491.0, -992.0 1491.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1088.0 1491.0 C -1120.6 1491.0, -1123.4 1491.0, -1156.0 1491.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1554.0, -992.0 1554.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1136.0 1554.0 C -1168.6 1554.0, -1171.4 1554.0, -1204.0 1554.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1617.0, -992.0 1617.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1192.0 1617.0 C -1224.6 1617.0, -1227.4 1617.0, -1260.0 1617.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M -828.0 1333.0 C -906.7 1333.0, -913.3 1680.0, -992.0 1680.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M -1070.0 1680.0 C -1102.6 1680.0, -1105.4 1680.0, -1138.0 1680.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 130.0 0.0 C 206.8 0.0, 213.2 -829.0, 290.0 -829.0" stroke="#64748B" stroke-width="2.6"/>
+  <path d="M 478.0 -829.0 C 552.9 -829.0, 559.1 -1428.0, 634.0 -1428.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1586.0, 992.0 -1586.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1144.0 -1586.0 C 1176.6 -1586.0, 1179.4 -1586.0, 1212.0 -1586.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1522.0, 992.0 -1522.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1080.0 -1522.0 C 1112.6 -1522.0, 1115.4 -1522.0, 1148.0 -1522.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1460.0, 992.0 -1460.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1248.0 -1460.0 C 1280.6 -1460.0, 1283.4 -1460.0, 1316.0 -1460.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1396.0, 992.0 -1396.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1208.0 -1396.0 C 1240.6 -1396.0, 1243.4 -1396.0, 1276.0 -1396.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1334.0, 992.0 -1334.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1216.0 -1334.0 C 1248.6 -1334.0, 1251.4 -1334.0, 1284.0 -1334.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1428.0 C 906.7 -1428.0, 913.3 -1270.0, 992.0 -1270.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1136.0 -1270.0 C 1168.6 -1270.0, 1171.4 -1270.0, 1204.0 -1270.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 478.0 -829.0 C 552.9 -829.0, 559.1 -1018.0, 634.0 -1018.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -1176.0, 992.0 -1176.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1070.0 -1176.0 C 1102.6 -1176.0, 1105.4 -1176.0, 1138.0 -1176.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -1112.0, 992.0 -1112.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1144.0 -1112.0 C 1176.6 -1112.0, 1179.4 -1112.0, 1212.0 -1112.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -1050.0, 992.0 -1050.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1128.0 -1050.0 C 1160.6 -1050.0, 1163.4 -1050.0, 1196.0 -1050.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -986.0, 992.0 -986.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1120.0 -986.0 C 1152.6 -986.0, 1155.4 -986.0, 1188.0 -986.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -924.0, 992.0 -924.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1128.0 -924.0 C 1160.6 -924.0, 1163.4 -924.0, 1196.0 -924.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -1018.0 C 906.7 -1018.0, 913.3 -860.0, 992.0 -860.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1152.0 -860.0 C 1184.6 -860.0, 1187.4 -860.0, 1220.0 -860.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 478.0 -829.0 C 552.9 -829.0, 559.1 -419.0, 634.0 -419.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -766.0, 992.0 -766.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1200.0 -766.0 C 1232.6 -766.0, 1235.4 -766.0, 1268.0 -766.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -702.0, 992.0 -702.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1264.0 -702.0 C 1296.6 -702.0, 1299.4 -702.0, 1332.0 -702.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -640.0, 992.0 -640.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1192.0 -640.0 C 1224.6 -640.0, 1227.4 -640.0, 1260.0 -640.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -576.0, 992.0 -576.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1176.0 -576.0 C 1208.6 -576.0, 1211.4 -576.0, 1244.0 -576.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -514.0, 992.0 -514.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1168.0 -514.0 C 1200.6 -514.0, 1203.4 -514.0, 1236.0 -514.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -450.0, 992.0 -450.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1208.0 -450.0 C 1240.6 -450.0, 1243.4 -450.0, 1276.0 -450.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -388.0, 992.0 -388.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1088.0 -388.0 C 1120.6 -388.0, 1123.4 -388.0, 1156.0 -388.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -324.0, 992.0 -324.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1200.0 -324.0 C 1232.6 -324.0, 1235.4 -324.0, 1268.0 -324.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -262.0, 992.0 -262.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1192.0 -262.0 C 1224.6 -262.0, 1227.4 -262.0, 1260.0 -262.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -198.0, 992.0 -198.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1176.0 -198.0 C 1208.6 -198.0, 1211.4 -198.0, 1244.0 -198.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -136.0, 992.0 -136.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1152.0 -136.0 C 1184.6 -136.0, 1187.4 -136.0, 1220.0 -136.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 -419.0 C 906.7 -419.0, 913.3 -72.0, 992.0 -72.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1120.0 -72.0 C 1152.6 -72.0, 1155.4 -72.0, 1188.0 -72.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 130.0 0.0 C 206.8 0.0, 213.2 829.0, 290.0 829.0" stroke="#64748B" stroke-width="2.6"/>
+  <path d="M 478.0 829.0 C 552.9 829.0, 559.1 325.0, 634.0 325.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 72.0, 992.0 72.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1080.0 72.0 C 1112.6 72.0, 1115.4 72.0, 1148.0 72.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 136.0, 992.0 136.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1096.0 136.0 C 1128.6 136.0, 1131.4 136.0, 1164.0 136.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 198.0, 992.0 198.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1096.0 198.0 C 1128.6 198.0, 1131.4 198.0, 1164.0 198.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 262.0, 992.0 262.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1224.0 262.0 C 1256.6 262.0, 1259.4 262.0, 1292.0 262.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 324.0, 992.0 324.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1080.0 324.0 C 1112.6 324.0, 1115.4 324.0, 1148.0 324.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 388.0, 992.0 388.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1112.0 388.0 C 1144.6 388.0, 1147.4 388.0, 1180.0 388.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 450.0, 992.0 450.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1080.0 450.0 C 1112.6 450.0, 1115.4 450.0, 1148.0 450.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 514.0, 992.0 514.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1176.0 514.0 C 1208.6 514.0, 1211.4 514.0, 1244.0 514.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 325.0 C 906.7 325.0, 913.3 576.0, 992.0 576.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1128.0 576.0 C 1160.6 576.0, 1163.4 576.0, 1196.0 576.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 478.0 829.0 C 552.9 829.0, 559.1 829.0, 634.0 829.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 672.0, 992.0 672.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1176.0 672.0 C 1208.6 672.0, 1211.4 672.0, 1244.0 672.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 734.0, 992.0 734.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1176.0 734.0 C 1208.6 734.0, 1211.4 734.0, 1244.0 734.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 798.0, 992.0 798.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1232.0 798.0 C 1264.6 798.0, 1267.4 798.0, 1300.0 798.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 860.0, 992.0 860.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1192.0 860.0 C 1224.6 860.0, 1227.4 860.0, 1260.0 860.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 924.0, 992.0 924.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1128.0 924.0 C 1160.6 924.0, 1163.4 924.0, 1196.0 924.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 829.0 C 906.7 829.0, 913.3 986.0, 992.0 986.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1256.0 986.0 C 1288.6 986.0, 1291.4 986.0, 1324.0 986.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 478.0 829.0 C 552.9 829.0, 559.1 1333.0, 634.0 1333.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1082.0, 992.0 1082.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1144.0 1082.0 C 1176.6 1082.0, 1179.4 1082.0, 1212.0 1082.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1144.0, 992.0 1144.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1144.0 1144.0 C 1176.6 1144.0, 1179.4 1144.0, 1212.0 1144.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1208.0, 992.0 1208.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1216.0 1208.0 C 1248.6 1208.0, 1251.4 1208.0, 1284.0 1208.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1270.0, 992.0 1270.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1120.0 1270.0 C 1152.6 1270.0, 1155.4 1270.0, 1188.0 1270.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1334.0, 992.0 1334.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1128.0 1334.0 C 1160.6 1334.0, 1163.4 1334.0, 1196.0 1334.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1396.0, 992.0 1396.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1144.0 1396.0 C 1176.6 1396.0, 1179.4 1396.0, 1212.0 1396.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1460.0, 992.0 1460.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1232.0 1460.0 C 1264.6 1460.0, 1267.4 1460.0, 1300.0 1460.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1522.0, 992.0 1522.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1072.0 1522.0 C 1104.6 1522.0, 1107.4 1522.0, 1140.0 1522.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 828.0 1333.0 C 906.7 1333.0, 913.3 1586.0, 992.0 1586.0" stroke="#94A3B8" stroke-width="1.9"/>
+  <path d="M 1070.0 1586.0 C 1102.6 1586.0, 1105.4 1586.0, 1138.0 1586.0" stroke="#CBD5E1" stroke-width="1.5"/>
+</g>
+<g id="nodes">
+  <rect x="-130.0" y="-55.5" width="260.0" height="116.0" rx="14" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-130.0" y="-58.0" width="260.0" height="116.0" rx="14" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.6"/>
+  <text class="t" x="0.0" y="-16.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1E293B">Blender 快捷键</text>
+  <text class="t" x="0.0" y="23.2" text-anchor="middle" font-size="13.0" font-weight="500" fill="#64748B">按面板速查 · 默认 / macOS 键位</text>
+  <rect x="-478.0" y="-751.5" width="188.0" height="72.0" rx="11" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-478.0" y="-754.0" width="188.0" height="72.0" rx="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.0"/>
+  <text class="t" x="-384.0" y="-718.0" text-anchor="middle" font-size="16.0" font-weight="700" fill="#0C4A6E">常用操作</text>
+  <rect x="-828.0" y="-1521.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="-1524.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="-1491.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">文件与界面</text>
+  <rect x="-1096.0" y="-1703.5" width="104.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1096.0" y="-1706.0" width="104.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1044.0" y="-1680.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F3 / Q</text>
+  <rect x="-1428.0" y="-1703.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1428.0" y="-1706.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1296.0" y="-1680.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">搜索命令 / 打开快速收藏夹</text>
+  <rect x="-1160.0" y="-1640.5" width="168.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1160.0" y="-1643.0" width="168.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1076.0" y="-1617.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F9 / Shift + R</text>
+  <rect x="-1508.0" y="-1640.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1508.0" y="-1643.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1368.0" y="-1617.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">调整上次操作 / 重复上次操作</text>
+  <rect x="-1224.0" y="-1577.5" width="232.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1224.0" y="-1580.0" width="232.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1108.0" y="-1554.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">⌘ + S / ⌘ + Shift + S</text>
+  <rect x="-1444.0" y="-1577.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="-1580.0" width="152.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1368.0" y="-1554.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">保存 / 另存为</text>
+  <rect x="-1224.0" y="-1514.5" width="232.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1224.0" y="-1517.0" width="232.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1108.0" y="-1491.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">⌘ + Z / ⌘ + Shift + Z</text>
+  <rect x="-1428.0" y="-1514.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1428.0" y="-1517.0" width="136.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1360.0" y="-1491.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">撤销 / 重做</text>
+  <rect x="-1160.0" y="-1451.5" width="168.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1160.0" y="-1454.0" width="168.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1076.0" y="-1428.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F2 / Ctrl + F2</text>
+  <rect x="-1436.0" y="-1451.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1436.0" y="-1454.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1332.0" y="-1428.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">重命名 / 批量重命名</text>
+  <rect x="-1128.0" y="-1388.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1128.0" y="-1391.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1060.0" y="-1365.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + 空格</text>
+  <rect x="-1444.0" y="-1388.5" width="248.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="-1391.0" width="248.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1320.0" y="-1365.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">最大化或还原当前编辑器</text>
+  <rect x="-1088.0" y="-1325.5" width="96.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1088.0" y="-1328.0" width="96.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1040.0" y="-1302.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">⌘ + ,</text>
+  <rect x="-1316.0" y="-1325.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1316.0" y="-1328.0" width="160.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1236.0" y="-1302.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">打开偏好设置</text>
+  <rect x="-828.0" y="-1017.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="-1020.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="-987.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">视图与相机</text>
+  <rect x="-1264.0" y="-1230.5" width="272.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1264.0" y="-1233.0" width="272.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1128.0" y="-1207.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">中键拖动 / Shift + 中键拖动</text>
+  <rect x="-1508.0" y="-1230.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1508.0" y="-1233.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1420.0" y="-1207.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">环绕 / 平移视图</text>
+  <rect x="-1216.0" y="-1167.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1216.0" y="-1170.0" width="224.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1104.0" y="-1144.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">滚轮 / Ctrl + 中键拖动</text>
+  <rect x="-1404.0" y="-1167.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1404.0" y="-1170.0" width="120.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1344.0" y="-1144.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">缩放视图</text>
+  <rect x="-1168.0" y="-1104.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1168.0" y="-1107.0" width="176.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1080.0" y="-1081.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Home / 小键盘 .</text>
+  <rect x="-1444.0" y="-1104.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="-1107.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1340.0" y="-1081.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">显示全部 / 聚焦所选</text>
+  <rect x="-1070.0" y="-1041.5" width="78.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1070.0" y="-1044.0" width="78.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1031.0" y="-1018.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">/</text>
+  <rect x="-1450.0" y="-1041.5" width="312.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1450.0" y="-1044.0" width="312.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1294.0" y="-1018.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切换局部视图，单独查看所选物体</text>
+  <rect x="-1104.0" y="-978.5" width="112.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1104.0" y="-981.0" width="112.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1048.0" y="-955.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">反引号 `</text>
+  <rect x="-1452.0" y="-978.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1452.0" y="-981.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1312.0" y="-955.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">打开视角饼菜单，可聚焦所选</text>
+  <rect x="-1160.0" y="-915.5" width="168.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1160.0" y="-918.0" width="168.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1076.0" y="-892.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">小键盘 1 / 3 / 7</text>
+  <rect x="-1420.0" y="-915.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1420.0" y="-918.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1324.0" y="-892.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">前视 / 右视 / 顶视</text>
+  <rect x="-1192.0" y="-852.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1192.0" y="-855.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1092.0" y="-829.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">小键盘 5 / 小键盘 0</text>
+  <rect x="-1556.0" y="-852.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1556.0" y="-855.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1408.0" y="-829.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切换透视与正交 / 进出相机视图</text>
+  <rect x="-1208.0" y="-789.5" width="216.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1208.0" y="-792.0" width="216.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1100.0" y="-766.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + Alt + 小键盘 0</text>
+  <rect x="-1524.0" y="-789.5" width="248.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1524.0" y="-792.0" width="248.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1400.0" y="-766.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">将活动相机对准当前视角</text>
+  <rect x="-828.0" y="-512.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="-515.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="-482.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">显示与游标</text>
+  <rect x="-1080.0" y="-694.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1080.0" y="-697.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1036.0" y="-671.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">T / N</text>
+  <rect x="-1388.0" y="-694.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1388.0" y="-697.0" width="240.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1268.0" y="-671.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">显示或隐藏工具栏 / 侧栏</text>
+  <rect x="-1128.0" y="-631.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1128.0" y="-634.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1060.0" y="-608.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Z / Alt + Z</text>
+  <rect x="-1420.0" y="-631.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1420.0" y="-634.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1308.0" y="-608.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">着色饼菜单 / 切换透显</text>
+  <rect x="-1120.0" y="-568.5" width="128.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1120.0" y="-571.0" width="128.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1056.0" y="-545.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + Z</text>
+  <rect x="-1468.0" y="-568.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1468.0" y="-571.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1328.0" y="-545.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在线框与上次着色模式间切换</text>
+  <rect x="-1160.0" y="-505.5" width="168.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1160.0" y="-508.0" width="168.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1076.0" y="-482.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Alt + Shift + Z</text>
+  <rect x="-1420.0" y="-505.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1420.0" y="-508.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1324.0" y="-482.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">显示或隐藏叠加层</text>
+  <rect x="-1232.0" y="-442.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1232.0" y="-445.0" width="240.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1112.0" y="-419.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + 右键 / Shift + S</text>
+  <rect x="-1580.0" y="-442.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1580.0" y="-445.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1440.0" y="-419.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">放置 3D 游标 / 打开吸附菜单</text>
+  <rect x="-1136.0" y="-379.5" width="144.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1136.0" y="-382.0" width="144.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1064.0" y="-356.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + Tab</text>
+  <rect x="-1324.0" y="-379.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1324.0" y="-382.0" width="120.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1264.0" y="-356.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">开关吸附</text>
+  <rect x="-1152.0" y="-316.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1152.0" y="-319.0" width="160.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1072.0" y="-293.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">逗号 , / 句号 .</text>
+  <rect x="-1500.0" y="-316.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1500.0" y="-319.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1360.0" y="-293.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切换变换坐标系 / 选择枢轴点</text>
+  <rect x="-828.0" y="-7.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="-10.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="23.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">选择与变换</text>
+  <rect x="-1200.0" y="-221.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1200.0" y="-224.0" width="208.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1096.0" y="-198.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">A / Alt + A / Ctrl + I</text>
+  <rect x="-1492.0" y="-221.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1492.0" y="-224.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1380.0" y="-198.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">全选 / 取消全选 / 反选</text>
+  <rect x="-1080.0" y="-158.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1080.0" y="-161.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1036.0" y="-135.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">B / C</text>
+  <rect x="-1284.0" y="-158.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1284.0" y="-161.0" width="136.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1216.0" y="-135.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">框选 / 刷选</text>
+  <rect x="-1112.0" y="-95.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1112.0" y="-98.0" width="120.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1052.0" y="-72.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">G / R / S</text>
+  <rect x="-1372.0" y="-95.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1372.0" y="-98.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1276.0" y="-72.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">移动 / 旋转 / 缩放</text>
+  <rect x="-1184.0" y="-32.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1184.0" y="-35.0" width="192.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1088.0" y="-9.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">变换中按 X / Y / Z</text>
+  <rect x="-1444.0" y="-32.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="-35.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1348.0" y="-9.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">限制到相应坐标轴</text>
+  <rect x="-1296.0" y="30.5" width="304.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1296.0" y="28.0" width="304.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1144.0" y="54.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + X / Shift + Y / Shift + Z</text>
+  <rect x="-1588.0" y="30.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1588.0" y="28.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1476.0" y="54.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">移动或缩放时排除该轴</text>
+  <rect x="-1216.0" y="93.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1216.0" y="91.0" width="224.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1104.0" y="117.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">按住 Shift / 按住 Ctrl</text>
+  <rect x="-1548.0" y="93.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1548.0" y="91.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1416.0" y="117.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">变换中精调 / 临时切换吸附</text>
+  <rect x="-1070.0" y="156.5" width="78.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1070.0" y="154.0" width="78.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1031.0" y="180.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">O</text>
+  <rect x="-1450.0" y="156.5" width="312.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1450.0" y="154.0" width="312.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1294.0" y="180.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">开关衰减编辑，变换时滚轮调范围</text>
+  <rect x="-1216.0" y="219.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1216.0" y="217.0" width="224.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1104.0" y="243.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">H / Shift + H / Alt + H</text>
+  <rect x="-1580.0" y="219.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1580.0" y="217.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1432.0" y="243.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">隐藏所选 / 隐藏未选 / 重新显示</text>
+  <rect x="-478.0" y="1000.5" width="188.0" height="72.0" rx="11" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-478.0" y="998.0" width="188.0" height="72.0" rx="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.0"/>
+  <text class="t" x="-384.0" y="1034.0" text-anchor="middle" font-size="16.0" font-weight="700" fill="#0C4A6E">物体与网格</text>
+  <rect x="-828.0" y="609.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="607.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="640.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">物体模式</text>
+  <rect x="-1176.0" y="364.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1176.0" y="362.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1084.0" y="388.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Tab / Ctrl + Tab</text>
+  <rect x="-1556.0" y="364.5" width="312.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1556.0" y="362.0" width="312.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1400.0" y="388.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">进出编辑模式 / 切换物体交互模式</text>
+  <rect x="-1144.0" y="427.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1144.0" y="425.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1068.0" y="451.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + A / X</text>
+  <rect x="-1388.0" y="427.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1388.0" y="425.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1300.0" y="451.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">添加 / 删除物体</text>
+  <rect x="-1192.0" y="490.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1192.0" y="488.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1092.0" y="514.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + D / Alt + D</text>
+  <rect x="-1556.0" y="490.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1556.0" y="488.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1408.0" y="514.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">普通复制 / 关联复制，共享网格</text>
+  <rect x="-1112.0" y="553.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1112.0" y="551.0" width="120.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1052.0" y="577.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + A</text>
+  <rect x="-1444.0" y="553.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="551.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1312.0" y="577.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">应用变换，可单独应用缩放</text>
+  <rect x="-1240.0" y="616.5" width="248.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1240.0" y="614.0" width="248.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1116.0" y="640.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Alt + G / Alt + R / Alt + S</text>
+  <rect x="-1532.0" y="616.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1532.0" y="614.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1420.0" y="640.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">清除位置 / 旋转 / 缩放</text>
+  <rect x="-1112.0" y="679.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1112.0" y="677.0" width="120.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1052.0" y="703.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + J</text>
+  <rect x="-1444.0" y="679.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1444.0" y="677.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1312.0" y="703.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">将所选物体合并到活动物体</text>
+  <rect x="-1176.0" y="742.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1176.0" y="740.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1084.0" y="766.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + P / Alt + P</text>
+  <rect x="-1452.0" y="742.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1452.0" y="740.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1348.0" y="766.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">设置 / 清除父级关系</text>
+  <rect x="-1152.0" y="805.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1152.0" y="803.0" width="160.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1072.0" y="829.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">M / Shift + M</text>
+  <rect x="-1484.0" y="805.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1484.0" y="803.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1352.0" y="829.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">移到集合 / 链接到另一集合</text>
+  <rect x="-1168.0" y="868.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1168.0" y="866.0" width="176.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1080.0" y="892.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + 数字 1–5</text>
+  <rect x="-1484.0" y="868.5" width="248.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1484.0" y="866.0" width="248.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1360.0" y="892.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">添加或设置表面细分级别</text>
+  <rect x="-828.0" y="1302.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-828.0" y="1300.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="-731.0" y="1333.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">网格编辑</text>
+  <rect x="-1104.0" y="963.5" width="112.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1104.0" y="961.0" width="112.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1048.0" y="987.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">1 / 2 / 3</text>
+  <rect x="-1396.0" y="963.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1396.0" y="961.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1284.0" y="987.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">顶点 / 边 / 面选择模式</text>
+  <rect x="-1272.0" y="1026.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1272.0" y="1024.0" width="280.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1132.0" y="1050.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Alt + 左键 / Ctrl + Alt + 左键</text>
+  <rect x="-1636.0" y="1026.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1636.0" y="1024.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1488.0" y="1050.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">选循环边 / 选并排边（点选边）</text>
+  <rect x="-1136.0" y="1089.5" width="144.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1136.0" y="1087.0" width="144.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1064.0" y="1113.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">L / Ctrl + L</text>
+  <rect x="-1500.0" y="1089.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1500.0" y="1087.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1352.0" y="1113.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">选指针下相连几何 / 从所选扩展</text>
+  <rect x="-1128.0" y="1152.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1128.0" y="1150.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1060.0" y="1176.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">E / Alt + E</text>
+  <rect x="-1372.0" y="1152.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1372.0" y="1150.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1284.0" y="1176.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">挤出 / 挤出菜单</text>
+  <rect x="-1080.0" y="1215.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1080.0" y="1213.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1036.0" y="1239.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">I / F</text>
+  <rect x="-1356.0" y="1215.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1356.0" y="1213.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1252.0" y="1239.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">内插面 / 补边或补面</text>
+  <rect x="-1112.0" y="1278.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1112.0" y="1276.0" width="120.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1052.0" y="1302.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + R</text>
+  <rect x="-1460.0" y="1278.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1460.0" y="1276.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1320.0" y="1302.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">环切并滑移，滚轮调整切割数</text>
+  <rect x="-1256.0" y="1341.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1256.0" y="1339.0" width="264.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1124.0" y="1365.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + B / Ctrl + Shift + B</text>
+  <rect x="-1516.0" y="1341.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1516.0" y="1339.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1420.0" y="1365.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">边倒角 / 顶点倒角</text>
+  <rect x="-1080.0" y="1404.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1080.0" y="1402.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1036.0" y="1428.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">K / J</text>
+  <rect x="-1356.0" y="1404.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1356.0" y="1402.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1252.0" y="1428.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切刀 / 连接顶点路径</text>
+  <rect x="-1088.0" y="1467.5" width="96.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1088.0" y="1465.0" width="96.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1040.0" y="1491.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">M / P</text>
+  <rect x="-1364.0" y="1467.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1364.0" y="1465.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1260.0" y="1491.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">合并 / 分离为新物体</text>
+  <rect x="-1136.0" y="1530.5" width="144.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1136.0" y="1528.0" width="144.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1064.0" y="1554.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">X / Ctrl + X</text>
+  <rect x="-1556.0" y="1530.5" width="352.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1556.0" y="1528.0" width="352.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1380.0" y="1554.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">删除菜单 / 融并所选元素（Dissolve）</text>
+  <rect x="-1192.0" y="1593.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1192.0" y="1591.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1092.0" y="1617.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + N / Alt + N</text>
+  <rect x="-1500.0" y="1593.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1500.0" y="1591.0" width="240.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1380.0" y="1617.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">向外重算法线 / 法线菜单</text>
+  <rect x="-1070.0" y="1656.5" width="78.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1070.0" y="1654.0" width="78.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="-1031.0" y="1680.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">U</text>
+  <rect x="-1330.0" y="1656.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="-1330.0" y="1654.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="-1234.0" y="1680.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">打开 UV 映射菜单</text>
+  <rect x="290.0" y="-862.5" width="188.0" height="72.0" rx="11" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="290.0" y="-865.0" width="188.0" height="72.0" rx="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.0"/>
+  <text class="t" x="384.0" y="-829.0" text-anchor="middle" font-size="16.0" font-weight="700" fill="#0C4A6E">雕刻与节点</text>
+  <rect x="634.0" y="-1458.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="-1461.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="-1428.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">雕刻模式</text>
+  <rect x="992.0" y="-1609.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1612.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1068.0" y="-1586.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F / Shift + F</text>
+  <rect x="1212.0" y="-1609.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1212.0" y="-1612.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1316.0" y="-1586.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">调整笔刷半径 / 强度</text>
+  <rect x="992.0" y="-1545.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1548.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1036.0" y="-1522.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">G / V</text>
+  <rect x="1148.0" y="-1545.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1148.0" y="-1548.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1252.0" y="-1522.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">抓取笔刷 / 绘制笔刷</text>
+  <rect x="992.0" y="-1483.5" width="256.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1486.0" width="256.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1120.0" y="-1460.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + 左键 / Ctrl + 左键</text>
+  <rect x="1316.0" y="-1483.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1316.0" y="-1486.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1420.0" y="-1460.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">临时平滑 / 反向笔触</text>
+  <rect x="992.0" y="-1419.5" width="216.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1422.0" width="216.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1100.0" y="-1396.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">M / Alt + M / Ctrl + I</text>
+  <rect x="1276.0" y="-1419.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1276.0" y="-1422.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1424.0" y="-1396.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">遮罩笔刷 / 清空遮罩 / 反转遮罩</text>
+  <rect x="992.0" y="-1357.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1360.0" width="224.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1104.0" y="-1334.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">H / Shift + H / Alt + H</text>
+  <rect x="1284.0" y="-1357.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1284.0" y="-1360.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1432.0" y="-1334.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">隐藏当前面组 / 切换隔离 / 全显</text>
+  <rect x="992.0" y="-1293.5" width="144.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1296.0" width="144.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1064.0" y="-1270.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">R / Ctrl + R</text>
+  <rect x="1204.0" y="-1293.5" width="368.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1204.0" y="-1296.0" width="368.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1388.0" y="-1270.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">调体素大小 / 体素重构（关闭动态拓扑）</text>
+  <rect x="634.0" y="-1048.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="-1051.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="-1018.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">UV 编辑器</text>
+  <rect x="992.0" y="-1199.5" width="78.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1202.0" width="78.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1031.0" y="-1176.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">U</text>
+  <rect x="1138.0" y="-1199.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1138.0" y="-1202.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1234.0" y="-1176.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">打开 UV 展开菜单</text>
+  <rect x="992.0" y="-1135.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1138.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1068.0" y="-1112.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">L / Shift + L</text>
+  <rect x="1212.0" y="-1135.5" width="272.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1212.0" y="-1138.0" width="272.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1348.0" y="-1112.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">选中 / 取消指针下相连的 UV</text>
+  <rect x="992.0" y="-1073.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1076.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1060.0" y="-1050.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">P / Alt + P</text>
+  <rect x="1196.0" y="-1073.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1196.0" y="-1076.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1284.0" y="-1050.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">钉固 / 取消钉固</text>
+  <rect x="992.0" y="-1009.5" width="128.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-1012.0" width="128.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1056.0" y="-986.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + P</text>
+  <rect x="1188.0" y="-1009.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1188.0" y="-1012.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1292.0" y="-986.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">选择已钉固的 UV 点</text>
+  <rect x="992.0" y="-947.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-950.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1060.0" y="-924.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">V / Alt + V</text>
+  <rect x="1196.0" y="-947.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1196.0" y="-950.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1308.0" y="-924.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">撕开并移动 / 缝合 UV</text>
+  <rect x="992.0" y="-883.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-886.0" width="160.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1072.0" y="-860.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + W / M</text>
+  <rect x="1220.0" y="-883.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1220.0" y="-886.0" width="208.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1324.0" y="-860.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">对齐菜单 / 合并菜单</text>
+  <rect x="634.0" y="-449.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="-452.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="-419.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">节点编辑器</text>
+  <rect x="992.0" y="-789.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-792.0" width="208.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1096.0" y="-766.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + A / Ctrl + F</text>
+  <rect x="1268.0" y="-789.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1268.0" y="-792.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1416.0" y="-766.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">添加节点 / 在当前节点树中查找</text>
+  <rect x="992.0" y="-725.5" width="272.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-728.0" width="272.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1128.0" y="-702.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + D / Ctrl + Shift + D</text>
+  <rect x="1332.0" y="-725.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1332.0" y="-728.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1472.0" y="-702.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">复制节点 / 保留输入连线复制</text>
+  <rect x="992.0" y="-663.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-666.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1092.0" y="-640.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + Shift + 左键</text>
+  <rect x="1260.0" y="-663.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1260.0" y="-666.0" width="160.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1340.0" y="-640.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">预览节点输出</text>
+  <rect x="992.0" y="-599.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-602.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1084.0" y="-576.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + 右键划线</text>
+  <rect x="1244.0" y="-599.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1244.0" y="-602.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1340.0" y="-576.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在连线上加转接点</text>
+  <rect x="992.0" y="-537.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-540.0" width="176.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1080.0" y="-514.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + 右键划线</text>
+  <rect x="1236.0" y="-537.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1236.0" y="-540.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1324.0" y="-514.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切断划过的连线</text>
+  <rect x="992.0" y="-473.5" width="216.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-476.0" width="216.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1100.0" y="-450.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + Alt + 右键划线</text>
+  <rect x="1276.0" y="-473.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1276.0" y="-476.0" width="160.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1356.0" y="-450.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">切换连线静音</text>
+  <rect x="992.0" y="-411.5" width="96.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-414.0" width="96.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1040.0" y="-388.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">M / H</text>
+  <rect x="1156.0" y="-411.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1156.0" y="-414.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1244.0" y="-388.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">静音 / 折叠节点</text>
+  <rect x="992.0" y="-347.5" width="208.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-350.0" width="208.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1096.0" y="-324.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + X / Ctrl + X</text>
+  <rect x="1268.0" y="-347.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1268.0" y="-350.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1408.0" y="-324.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">删除并接回 / 剪切并接回连线</text>
+  <rect x="992.0" y="-285.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-288.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1092.0" y="-262.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + J / Ctrl + G</text>
+  <rect x="1260.0" y="-285.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1260.0" y="-288.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1372.0" y="-262.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">放进框架 / 创建节点组</text>
+  <rect x="992.0" y="-221.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-224.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1084.0" y="-198.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Tab / Ctrl + Tab</text>
+  <rect x="1244.0" y="-221.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1244.0" y="-224.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1340.0" y="-198.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">进入 / 退出节点组</text>
+  <rect x="992.0" y="-159.5" width="160.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-162.0" width="160.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1072.0" y="-136.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + Alt + G</text>
+  <rect x="1220.0" y="-159.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1220.0" y="-162.0" width="136.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1288.0" y="-136.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">解散节点组</text>
+  <rect x="992.0" y="-95.5" width="128.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="-98.0" width="128.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1056.0" y="-72.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + S</text>
+  <rect x="1188.0" y="-95.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1188.0" y="-98.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1284.0" y="-72.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">打开替换节点菜单</text>
+  <rect x="290.0" y="795.5" width="188.0" height="72.0" rx="11" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="290.0" y="793.0" width="188.0" height="72.0" rx="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.0"/>
+  <text class="t" x="384.0" y="829.0" text-anchor="middle" font-size="16.0" font-weight="700" fill="#0C4A6E">动画与后期</text>
+  <rect x="634.0" y="294.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="292.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="325.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">动画与关键帧</text>
+  <rect x="992.0" y="48.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="46.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1036.0" y="72.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">空格</text>
+  <rect x="1148.0" y="48.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1148.0" y="46.0" width="136.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1216.0" y="72.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">播放 / 暂停</text>
+  <rect x="992.0" y="112.5" width="104.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="110.0" width="104.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1044.0" y="136.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">← / →</text>
+  <rect x="1164.0" y="112.5" width="176.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1164.0" y="110.0" width="176.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1252.0" y="136.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">上一帧 / 下一帧</text>
+  <rect x="992.0" y="174.5" width="104.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="172.0" width="104.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1044.0" y="198.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">↑ / ↓</text>
+  <rect x="1164.0" y="174.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1164.0" y="172.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1276.0" y="198.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">上一个 / 下一个关键帧</text>
+  <rect x="992.0" y="238.5" width="232.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="236.0" width="232.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1108.0" y="262.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + ← / Shift + →</text>
+  <rect x="1292.0" y="238.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1292.0" y="236.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1424.0" y="262.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">跳到播放范围的首帧 / 末帧</text>
+  <rect x="992.0" y="300.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="298.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1036.0" y="324.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">I / K</text>
+  <rect x="1148.0" y="300.5" width="352.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1148.0" y="298.0" width="352.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1324.0" y="324.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">物体或姿态模式下插帧 / 打开插帧菜单</text>
+  <rect x="992.0" y="364.5" width="120.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="362.0" width="120.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1052.0" y="388.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">I / Alt + I</text>
+  <rect x="1180.0" y="364.5" width="368.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1180.0" y="362.0" width="368.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1364.0" y="388.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">指向属性值，插入 / 删除当前帧的关键帧</text>
+  <rect x="992.0" y="426.5" width="88.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="424.0" width="88.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1036.0" y="450.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">T / V</text>
+  <rect x="1148.0" y="426.5" width="328.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1148.0" y="424.0" width="328.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1312.0" y="450.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">曲线编辑器中设置插值 / 控制柄类型</text>
+  <rect x="992.0" y="490.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="488.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1084.0" y="514.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">G / S / Shift + D</text>
+  <rect x="1244.0" y="490.5" width="328.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1244.0" y="488.0" width="328.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1408.0" y="514.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在摄影表中移动 / 缩放 / 复制关键帧</text>
+  <rect x="992.0" y="552.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="550.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1060.0" y="576.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">P / Alt + P</text>
+  <rect x="1196.0" y="552.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1196.0" y="550.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1336.0" y="576.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在时间轴设定 / 清除预览范围</text>
+  <rect x="634.0" y="798.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="796.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="829.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">渲染与合成</text>
+  <rect x="992.0" y="648.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="646.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1084.0" y="672.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F12 / Ctrl + F12</text>
+  <rect x="1244.0" y="648.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1244.0" y="646.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1356.0" y="672.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">渲染当前帧 / 渲染动画</text>
+  <rect x="992.0" y="710.5" width="184.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="708.0" width="184.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1084.0" y="734.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">F11 / Ctrl + F11</text>
+  <rect x="1244.0" y="710.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1244.0" y="708.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1392.0" y="734.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">查看渲染结果 / 播放已渲染动画</text>
+  <rect x="992.0" y="774.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="772.0" width="240.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1112.0" y="798.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + B / Ctrl + Alt + B</text>
+  <rect x="1300.0" y="774.5" width="296.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1300.0" y="772.0" width="296.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1448.0" y="798.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在相机视图框定 / 取消渲染区域</text>
+  <rect x="992.0" y="836.5" width="200.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="834.0" width="200.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1092.0" y="860.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + Shift + 左键</text>
+  <rect x="1260.0" y="836.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1260.0" y="834.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1392.0" y="860.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">合成器中连接到查看器节点</text>
+  <rect x="992.0" y="900.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="898.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1060.0" y="924.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">V / Alt + V</text>
+  <rect x="1196.0" y="900.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1196.0" y="898.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1308.0" y="924.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">缩小 / 放大合成背景图</text>
+  <rect x="992.0" y="962.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="960.0" width="264.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1124.0" y="986.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Alt + 中键拖动 / Alt + Home</text>
+  <rect x="1324.0" y="962.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1324.0" y="960.0" width="224.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1436.0" y="986.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">移动背景图 / 适配窗口</text>
+  <rect x="634.0" y="1302.5" width="194.0" height="66.0" rx="10" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="634.0" y="1300.0" width="194.0" height="66.0" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.0"/>
+  <text class="t" x="731.0" y="1333.0" text-anchor="middle" font-size="15.0" font-weight="700" fill="#7C2D12">视频剪辑 VSE</text>
+  <rect x="992.0" y="1058.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1056.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1068.0" y="1082.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + A / G</text>
+  <rect x="1212.0" y="1058.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1212.0" y="1056.0" width="240.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1332.0" y="1082.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">添加素材条 / 移动所选条</text>
+  <rect x="992.0" y="1120.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1118.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1068.0" y="1144.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">K / Shift + K</text>
+  <rect x="1212.0" y="1120.5" width="280.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1212.0" y="1118.0" width="280.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1352.0" y="1144.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在播放头处软切 / 硬切所选条</text>
+  <rect x="992.0" y="1184.5" width="224.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1182.0" width="224.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1104.0" y="1208.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Page Up / Page Down</text>
+  <rect x="1284.0" y="1184.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1284.0" y="1182.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1416.0" y="1208.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">跳到上一处 / 下一处剪辑点</text>
+  <rect x="992.0" y="1246.5" width="128.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1244.0" width="128.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1056.0" y="1270.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Shift + S</text>
+  <rect x="1188.0" y="1246.5" width="336.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1188.0" y="1244.0" width="336.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1356.0" y="1270.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">将所选条吸到播放头，保留相对间距</text>
+  <rect x="992.0" y="1310.5" width="136.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1308.0" width="136.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1060.0" y="1334.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">H / Alt + H</text>
+  <rect x="1196.0" y="1310.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1196.0" y="1308.0" width="240.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1316.0" y="1334.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">静音或隐藏所选条 / 恢复</text>
+  <rect x="992.0" y="1372.5" width="152.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1370.0" width="152.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1068.0" y="1396.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">X / Shift + X</text>
+  <rect x="1212.0" y="1372.5" width="264.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1212.0" y="1370.0" width="264.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1344.0" y="1396.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">删除 / 波纹删除并合拢空隙</text>
+  <rect x="992.0" y="1436.5" width="240.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1434.0" width="240.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1112.0" y="1460.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Ctrl + G / Ctrl + Alt + G</text>
+  <rect x="1300.0" y="1436.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1300.0" y="1434.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1396.0" y="1460.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">创建 / 拆开元片段</text>
+  <rect x="992.0" y="1498.5" width="80.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1496.0" width="80.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1032.0" y="1522.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">Tab</text>
+  <rect x="1140.0" y="1498.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1140.0" y="1496.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1236.0" y="1522.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">进入或退出元片段</text>
+  <rect x="992.0" y="1562.5" width="78.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="992.0" y="1560.0" width="78.0" height="52.0" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text class="t" x="1031.0" y="1586.0" text-anchor="middle" font-size="14.0" font-weight="600" fill="#4C1D95">M</text>
+  <rect x="1138.0" y="1562.5" width="192.0" height="52.0" rx="8" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="1138.0" y="1560.0" width="192.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="t" x="1234.0" y="1586.0" text-anchor="middle" font-size="14.0" font-weight="400" fill="#1E293B">在当前帧添加标记</text>
+</g>
+</svg>

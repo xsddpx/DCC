@@ -21,7 +21,7 @@
 
 | AOV 面板 | Deep 输出 |
 | :---: | :---: |
-| ![AOV 面板](media/2/2b0e38744ce711.png) | ![Deep 输出](media/e/ea4f04beeb3d66.png) |
+| ![AOV 面板](../media/2b0e38744ce711.png) | ![Deep 输出](../media/ea4f04beeb3d66.png) |
 
 > [!TIP]
 > **C4D 效率快捷键**
@@ -57,7 +57,7 @@ Redshift 在 Cinema 4D 中提供两条截然不同的多通道落地路径，专
 
 | Beauty | Diffuse Lighting | Reflections |
 | :---: | :---: | :---: |
-| ![Beauty](media/d/d669fad89ab941.jpg) | ![Diffuse Lighting](media/e/ee36ed2fcbb6b0.jpg) | ![Reflections](media/1/1ae2510b45af33.jpg) |
+| ![Beauty](../media/d669fad89ab941.jpg) | ![Diffuse Lighting](../media/ee36ed2fcbb6b0.jpg) | ![Reflections](../media/1ae2510b45af33.jpg) |
 
 > [!IMPORTANT]
 > **Redshift 头号命名避坑：`Specular Lighting` vs `Reflections`**
@@ -156,7 +156,7 @@ flowchart LR
 
 | 漫反射 Raw | 漫反射 Filter | 已着色的漫反射 |
 | :---: | :---: | :---: |
-| ![漫反射 Raw](media/c/cbe5717201b664.jpg) | ![漫反射 Filter](media/7/70ab178e3bd127.jpg) | ![已着色的漫反射](media/e/ee36ed2fcbb6b0.jpg) |
+| ![漫反射 Raw](../media/cbe5717201b664.jpg) | ![漫反射 Filter](../media/70ab178e3bd127.jpg) | ![已着色的漫反射](../media/ee36ed2fcbb6b0.jpg) |
 
 | 类别 | AOV 名称 | 通道内容、技术细节与避坑要点 | 合成算子 |
 | :--- | :--- | :--- | :---: |
@@ -199,7 +199,7 @@ flowchart LR
 
 | 主光 | 圆盘与聚光灯 | 环境光 |
 | :---: | :---: | :---: |
-| ![主光](media/6/6e5d5ff8dcd6b0.jpg) | ![圆盘与聚光灯](media/6/672cc7fa0da475.jpg) | ![环境光](media/1/1db62fe5744bfa.jpg) |
+| ![主光](../media/6e5d5ff8dcd6b0.jpg) | ![圆盘与聚光灯](../media/672cc7fa0da475.jpg) | ![环境光](../media/1db62fe5744bfa.jpg) |
 
 <a name="s-4a21b6b32"></a>
 
@@ -236,7 +236,7 @@ $$\text{Beauty} = \sum_{i=1}^{N} \text{Beauty}_{\text{LG}_i} + \text{Beauty}_{\t
 
 | 写入节点 | 通道名称 | 材质接线 |
 | :---: | :---: | :---: |
-| ![写入节点](media/5/568003584e1461.png) | ![通道名称](media/8/8a7bbd2020bf25.png) | ![材质接线](media/e/ef2df9647d0a0d.png) |
+| ![写入节点](../media/568003584e1461.png) | ![通道名称](../media/8a7bbd2020bf25.png) | ![材质接线](../media/ef2df9647d0a0d.png) |
 
 当内置 AOV 无法覆盖需求（如全局 AO、线框 Wireframe、材质曲率 Curvature、粗糙度检查图、局部定制遮罩）时，通过 **Custom AOV** 一次渲染同步直出，无需二次重渲：
 
@@ -261,7 +261,7 @@ $$\text{Beauty} = \sum_{i=1}^{N} \text{Beauty}_{\text{LG}_i} + \text{Beauty}_{\t
 
 | Beauty | Cryptomatte 预览 |
 | :---: | :---: |
-| ![Beauty](media/6/610ac976a9d30d.jpg) | ![Cryptomatte 预览](media/8/8679a6e1f8e7bf.png) |
+| ![Beauty](../media/610ac976a9d30d.jpg) | ![Cryptomatte 预览](../media/8679a6e1f8e7bf.png) |
 
 Cryptomatte 通过 32-bit 浮点 MurmurHash3 哈希与覆盖率权重存储全场景对象的精准边缘，天生完美支持**抗锯齿、景深（DOF）、运动模糊（Motion Blur）与半透明叠加**，已全面取代传统无抗锯齿 Object ID 流程。
 

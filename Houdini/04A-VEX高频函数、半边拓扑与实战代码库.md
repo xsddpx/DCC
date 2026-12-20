@@ -107,7 +107,7 @@ removepoint(0, @ptnum);
 
 | primuv | uvsample |
 | :---: | :---: |
-| ![primuv](media/1/134df26b31895c.png) | ![uvsample](media/e/eda85ad5ae61e3.png) |
+| ![primuv](../media/134df26b31895c.png) | ![uvsample](../media/eda85ad5ae61e3.png) |
 
 > 已核验纠错（修正源资料数组/字符串误标、`normalize` 误注与 `isalpha` 误译），并剔除过时 Mantra BSDF / COP2 / Fuzzy Logic / Metaball 等低频接口。
 

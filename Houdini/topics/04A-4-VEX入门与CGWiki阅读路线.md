@@ -126,13 +126,13 @@ Once you can move the viewport and get into a SOP network, you can start working
   - HScript Expression     传统的默认脚本语言，主要用来做控制参数的脚本；
   - Python HOM              新的脚本语言，比Hscript更强大，但是写起来很啰嗦；
 
-![脚本语言](../media/7/79c0cd074e837e.jpg)
+![脚本语言](../../media/79c0cd074e837e.jpg)
 
 - 泛用型脚本语言：
   - Vex                             高性能的C谱系脚本语言，用来写自定义的节点或者Shader。
   - Python HOM              似乎是全能的编程语言，比较复杂所以还有待进一步探索。
 
-![脚本语言](../media/5/562e95cb08b065.jpg)
+![脚本语言](../../media/562e95cb08b065.jpg)
 
 由于作者目前水平所限，只能谈一下自己对VEX和SOP一些粗浅的了解，有不准确或错误之处望读者指正。
 
@@ -146,7 +146,7 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
 
 即使读者没有系统的图形学背景，也应当能理解几何体的组成部分可以拆分为点-线-面；而Houdini中的分类要更复杂一点：
 
-![几何对象的层次](../media/5/54425b7a40ee43.jpg)
+![几何对象的层次](../../media/54425b7a40ee43.jpg)
 
 1. Detail          最高层级的数据，对应整个Object；
 2. Primitive     几何对象中的组成部件，比如一个三角面片，一张NURBS曲面，或Volume；
@@ -173,13 +173,13 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
 
 随后，每个层级我们都可以为所有属于该层的对象们定义一些属性，比如对于Point层，可以为每个点定义位置或者法线属性；我觉得下图可以很好地解释属性的概念。
 
-![属性 Geometry Attribute](../media/3/320d214a62b1d7.jpg)
+![属性 Geometry Attribute](../../media/320d214a62b1d7.jpg)
 
-![属性 Geometry Attribute](../media/3/3aeeb56203c899.jpg)
+![属性 Geometry Attribute](../../media/3aeeb56203c899.jpg)
 
 认真读的读者肯定会意识到，那么vex代码应该用在哪种节点里面，来帮助我们为所有点定义或者修改属性呢？Houdini有一组非常强大的节点，专门用来做这类事情；我这里介绍其中用的最多，最有代表性的Attribute Wrangle节点。""Wrangle"一词的翻译是"放牧"，就像牛仔管理他们负责的牛群一样，我们对各个点或者其它对象的属性进行“放牧”。换句话说，该节点对输入数据中每一层级（就是上一小节讲到的层级概念）的所有属性进行处理。
 
-![属性 Geometry Attribute](../media/8/8dad22ccd1c79e.jpg)
+![属性 Geometry Attribute](../../media/8dad22ccd1c79e.jpg)
 
 关于Atrribute的操作比较繁杂，但总结起来大致就是<strong>增删查改</strong>四种操作；
 
@@ -189,28 +189,28 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
   使用已经定义的<strong>同层级</strong>属性的方式为：<strong>@变量名。</strong>比较特殊的情况下，Attribute Wrangle节点可能有多个输入（从左到右，序号为<strong>0~3，没有编程经验的同学注意，从0开始！</strong>），比如我想要用第二个输入数据的<strong>点层级</strong>位置属性@<strong>P</strong>，那么以下3种方式都能获取到数据。point(1,"P",@ptnum)......(1)point(@OpInput2,"P",@ptnum)......(2)v@opinput1_P......(3)<strong>point(1, "P", @ptnum)......(1) \\\\ point(@OpInput2, "P", @ptnum)......(2) \\\\ v@opinput1mailto:v@opinput1\\\_P......(3)</strong> 值得注意的有2点。
   第一，SideFX官方的讲座中提到，在性能上来说，使用方法（3）是最好的，应当尽可能使用它；但（3）也是有局限的，如图：
 
-![属性 Geometry Attribute](../media/2/23da0f46d4185e.jpg)
+![属性 Geometry Attribute](../../media/23da0f46d4185e.jpg)
 
 第二，如果你使用的属性是非浮点数类型的，比如vector型的向量，第二种方式必须记得在@之前写上属性数据类型的简写，否则编译器会默认为浮点数。具体各种变量类型和简写的对应见下图：
 
-![属性 Geometry Attribute](../media/e/ef3bfd34ca8e20.jpg)
+![属性 Geometry Attribute](../../media/ef3bfd34ca8e20.jpg)
 
 前面提到的是相同层级的属性读取，<strong>不同层级</strong>之间的属性读取则可以使用point(...), prim(...), detail(...)函数完成，具体用法我就写在下面了。
 
-![属性 Geometry Attribute](../media/e/e63ac79207755b.jpg)
+![属性 Geometry Attribute](../../media/e63ac79207755b.jpg)
 
 - <strong>增加属性</strong>   在VEX中定义属性的方式为：<strong>数据类型 @变量名</strong><strong><em>；</em></strong>举个例子，我想给所有<strong>点</strong>定义一个叫做<em>myval</em>的浮点数属性，然后对这个属性加一，那么就在Attribute Wrangle中选定要处理的层次为点，
 
-![属性 Geometry Attribute](../media/2/282f064ba4c72f.jpg)
+![属性 Geometry Attribute](../../media/282f064ba4c72f.jpg)
 
 然后在代码编辑器中输入 float@myval=0;@mval+=1;<strong>\\begin {split} && float \\ @myval =0; \\\\ && @mval\\ +=1; \\end {split}</strong> 即可。值得注意的一点，在定义一个
 新的属性时，等号右边（即我们赋予该属性的初始值）必须是常量，也就是说只能是具体的数值， <strong>不能包含任何函数或运算</strong>。例如下面一段代码是有效的：
 
-![属性 Geometry Attribute](../media/8/89e2b0d2ba0b09.png)
+![属性 Geometry Attribute](../../media/89e2b0d2ba0b09.png)
 
 但是如果写成这样就会报错：
 
-![属性 Geometry Attribute](../media/5/589b0f554d9d5c.png)
+![属性 Geometry Attribute](../../media/589b0f554d9d5c.png)
 
 属性在整个节点网络中，一旦你创建了，在人为手动删除它之前，就是一直存在并且全局都可见的（就是任何时候，只有你想要就可以读取）。因此属性是非常消耗空间和性能的，应当尽可能节约使用，如果预计将来再也不需要这个属性时，就应当使用Attribute Delete删除掉。
 
@@ -222,11 +222,11 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
 
 局部变量的定义很简单，和一般的C语言定义方式一致。这里就不再累述。值得注意的是，当你想要用包含变量的一组值来定义一个局部变量时，应当使用函数<strong><em>set</em></strong>(...)，比如下面这段代码
 
-![变量 Variable](../media/1/1f448ccdaabbbc.png)
+![变量 Variable](../../media/1f448ccdaabbbc.png)
 
 编译器会报错：“Syntax error, unexpected identifier, expecting '}'.”初学者肯定会丈二和尚摸不着头脑，错在哪了呢？原因就在于赋值的式子里包含了变量@y，而{ a, b, c }仅当a,b,c为常量（具体的数字）时才有效，我们这里应当使用函数<strong><em>set</em></strong>:
 
-![变量 Variable](../media/2/219c26720109ce.jpg)
+![变量 Variable](../../media/219c26720109ce.jpg)
 
 <a name="s-ad26999b9"></a>
 
@@ -240,24 +240,24 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
   右键点击源参数，选择"<strong>Copy parameter</strong>"。
   右击你要粘贴到的那个参数，选择"<strong>Paste relative reference</strong>"。
 
-![参数 Parameter](../media/d/d434c15127dc1e.gif)
+![参数 Parameter](../../media/d434c15127dc1e.gif)
 
 - 在窗口上，对参数进行<strong>手动链接</strong>；
   此处使用的并不是VEX，而是HScript表达式，但是由于太重要了，就也写在这里：
   在目标参数处输入函数<strong>ch("源参数路径")</strong>，源参数路径的格式有3种情况：
 
-![参数 Parameter](../media/3/3a258fef0d7abd.jpg)
+![参数 Parameter](../../media/3a258fef0d7abd.jpg)
 
 - 在窗口上，手动<strong>创建参数</strong>；
   流程见下图，注意在"Parameter Description"一栏，我们新创建的变量有2个名称：<strong>Name</strong>和<strong>Label</strong>，Name是参数“真正”的名字，我们在使用ch("参数名")或者VEX内引用该参数时，都用的是Name，注意，Name不能包含空格；
   但是<strong>Label</strong>可以包含空格，作为参数在用户界面上显示的名称。
 
-![参数 Parameter](../media/6/677370ee3cd5a6.jpg)
+![参数 Parameter](../../media/677370ee3cd5a6.jpg)
 
 - 在Wrangle节点里，用VEX代码创建窗口上的参数；
   使用chi, chf, chv, chs函数在VEX中定义，随后在界面上点击一个按钮即可，如图。或者还可以用chramp来定义一个ramp，非常方便。
 
-![参数 Parameter](../media/3/3613c20a84e3fe.gif)
+![参数 Parameter](../../media/3613c20a84e3fe.gif)
 
 - 在Wrangle节点里，用VEX代码读取窗口上的参数；
   同上，使用chi, chf, chv, chs即可。
@@ -271,7 +271,7 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
 ## 捷佳VEX教程
 
 - 视频教程地址：[VEX中文百科](https://www.bilibili.com/video/BV12W411x7df/)
-- 教程工程文件：[捷佳VEX教程 · 工程 1 (.hip)](../projects/04A-4-捷佳VEX教程-01.hip)
+- 教程工程文件：[捷佳VEX教程 · 工程 1 (.hip)](../../media/04A-4-捷佳VEX教程-01.hip)
 
 返回主章　[VEX高频函数、半边拓扑与实战代码库](../04A-VEX高频函数、半边拓扑与实战代码库.md)
 

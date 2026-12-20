@@ -111,7 +111,7 @@
 
 | 角色导入 | FBX Character Import |
 | :---: | :---: |
-| ![角色导入](media/1/1dcf7f6e0106c7.png) | ![FBX Character Import](media/5/5f1276c17f7f5e.png) |
+| ![角色导入](../media/1dcf7f6e0106c7.png) | ![FBX Character Import](../media/5f1276c17f7f5e.png) |
 
 | 方法 | 特点 | 材质 | 动画 | 推荐场景 |
 | :--- | :--- | :---: | :---: | :--- |

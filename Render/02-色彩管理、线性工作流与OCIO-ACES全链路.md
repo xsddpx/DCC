@@ -162,7 +162,7 @@ flowchart LR
 
 | C4D 项目色彩设置 | Texture Sampler 输入 |
 | :---: | :---: |
-| ![C4D 项目色彩设置](media/b/bec3c548f8a190.png) | ![Texture Sampler 输入](media/9/9bd618e721a4a3.png) |
+| ![C4D 项目色彩设置](../media/bec3c548f8a190.png) | ![Texture Sampler 输入](../media/9bd618e721a4a3.png) |
 
 <a name="s-2802506af"></a>
 
@@ -224,13 +224,13 @@ Octane 的色彩痛点全部集中在 **Camera Imager（机身内置调色）与
 
 **看图**　用同一帧 EXR 对照 RenderView 和合成画面。工作空间负责运算，显示变换负责观看。取样时关闭额外的效果与曝光补偿。
 
-![After Effects 项目色彩管理](media/e/ec8087f0f08522.png)
+![After Effects 项目色彩管理](../media/ec8087f0f08522.png)
 
 **看图**　项目设置决定计算环境，素材解释决定输入如何转换。给 EXR 指定与输出相同的线性空间后，先核对灰卡值，再检查查看器。
 
 | 项目设置 | 素材解释 |
 | :---: | :---: |
-| ![项目设置](media/0/06ea6b8e1567f5.png) | ![素材解释](media/6/6ee8d7956736d3.png) |
+| ![项目设置](../media/06ea6b8e1567f5.png) | ![素材解释](../media/6ee8d7956736d3.png) |
 
 <a name="s-bdc14abde"></a>
 

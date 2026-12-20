@@ -133,10 +133,10 @@
 
 #### Menu items  菜单项
 
-![Menu items  菜单项](../media/1/17f4b3d1f5c38b.png)
+![Menu items  菜单项](../../media/17f4b3d1f5c38b.png)
 import
 
-![Menu items  菜单项](../media/c/cae161b95df133.png)
+![Menu items  菜单项](../../media/cae161b95df133.png)
 export
 
 ---
@@ -167,7 +167,7 @@ export
 
 此命令可能会创建多个灯光对象、摄像机对象、包含 File 节点的 Geometry 容器对象等，这些对象对应于 FBX 文件中的对象
 
-![File ▸ Import ▸ Filmbox (FBX)(等同于直接拖拽)](../media/1/1dcf7f6e0106c7.png)
+![File ▸ Import ▸ Filmbox (FBX)(等同于直接拖拽)](../../media/1dcf7f6e0106c7.png)
 
 ---
 
@@ -185,7 +185,7 @@ export
 
 > 无材质，有动画
 
-![fbxcharacter import 配合bonedeform](../media/5/5f1276c17f7f5e.png)
+![fbxcharacter import 配合bonedeform](../../media/5f1276c17f7f5e.png)
 
 <a name="s-5a8c41db0"></a>
 
@@ -223,7 +223,7 @@ Use <strong>File ▸ Export ▸ Filmbox (FBX)</strong> to export the current sce
 > - Alembic Xform之后是由Geometry-Alembic提取几何信息
 > - Alembic Import Window也是通过创建此节点执行操作
 
-![Alembic Archive](../media/c/c50dcd943d7ee3.png)
+![Alembic Archive](../../media/c50dcd943d7ee3.png)
 
 - <strong>Build or update hierarchy</strong>
   生成或更新层次结构
@@ -316,7 +316,7 @@ Use <strong>File ▸ Export ▸ Filmbox (FBX)</strong> to export the current sce
 - [Frames per second](#p-ae2fd92673)
 - [Load As](#p-a01ce3aa69)
 
-![Alembic Import Window](../media/d/da1e1de52f9603.png)
+![Alembic Import Window](../../media/da1e1de52f9603.png)
 
 ---
 
@@ -328,7 +328,7 @@ Use <strong>File ▸ Export ▸ Filmbox (FBX)</strong> to export the current sce
 
 Loads only the transform from an object or objects in an Alembic scene archive
 
-![Alembic Xform](../media/8/877567feed5147.png)
+![Alembic Xform](../../media/877567feed5147.png)
 
 <a name="p-19d428afd8"></a>
 
@@ -360,7 +360,7 @@ Loads only the transform from an object or objects in an Alembic scene archive
 - <strong>Missing File</strong>
   如果磁盘上不存在指定的文件，应采取什么措施。默认情况下，如果缺少或无效的 Alembic 存档，则 SOP 将出错。在可以从错误中恢复的网络中，这可能会很麻烦。在这些情况下，可以将行为设置为“无几何”，以便仅发布警告。
 
-![Alembic](../media/5/574ef998057354.png)
+![Alembic](../../media/574ef998057354.png)
 
 - ### 🍎<strong>Geometry GEO的加载与显示</strong>
   - <strong>Create Primitives For</strong>
@@ -450,7 +450,7 @@ Loads only the transform from an object or objects in an Alembic scene archive
 - 将场景导出到 Alembic 存档。Alembic 是一种常见的交换格式，用于在不同的 3D 软件包之间移动几何图形和动画。
 - 但存储秒数，也就是30FPS保存30F，如果放到60FPS的C4D里就会变成60F，放到15FPS的C4D里就会变成15F
 
-![ROP Alembic Output](../media/3/38bb9cd65158e1.png)
+![ROP Alembic Output](../../media/38bb9cd65158e1.png)
 
 ---
 

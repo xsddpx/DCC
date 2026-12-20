@@ -20,13 +20,13 @@
 
 使用分割视图时，进行特定于视口的更改的最简单方法是使用视口右上角的视口选项菜单。该菜单包含您可能想要更改的大多数与视口相关的设置，例如着色模式。
 
-![Display Options (3D viewer)](../media/b/b5745389a95fb6.png)
+![Display Options (3D viewer)](../../media/b5745389a95fb6.png)
 
 <a name="s-4abac91de"></a>
 
 #### Markers tab  标记选项卡
 
-![Markers tab  标记选项卡](../media/4/480eb6cbfddb45.png)
+![Markers tab  标记选项卡](../../media/480eb6cbfddb45.png)
 
 <a name="s-34b94b010"></a>
 
@@ -38,7 +38,7 @@
 
   <strong>Ghost Scene Geometry</strong>当您处于<strong>几何体级别（在 Geometry 对象内）</strong>时，您可以选择将其他对象显示为“重影”（半透明）。这将显示这些重影对象的显示选项。
 
-  ![Set display options for  设置显示选项](../media/a/aae42938bce000.png)
+  ![Set display options for  设置显示选项](../../media/aae42938bce000.png)
   ghost display
 - <strong>Display Model Geometry</strong>  显示模型几何体，在几何体级别[^n401-1]，使用 display 标志显示节点输出的选项。
 - <strong>Current Model Geometry</strong>  当前模型几何体
@@ -261,7 +261,7 @@ The <strong>Image</strong> viewport displays the renderer output in much the sam
 
 #### Guides Tab  Guides 选项卡
 
-![Guides Tab  Guides 选项卡](../media/c/c9b5f0cb456191.png)
+![Guides Tab  Guides 选项卡](../../media/c9b5f0cb456191.png)
 
 - Floating gnomon  在视图的左下角绘制一个 Gnomon，显示世界坐标轴的当前方向。
 - Origin gnomon 在世界空间原点 （0,0,0） 处绘制一个 Gnomon。（另请参阅如何显示对象的原点/轴。
@@ -354,7 +354,7 @@ The <strong>Image</strong> viewport displays the renderer output in much the sam
 
 #### Geometry tab  “几何图形”选项卡
 
-![Geometry tab  “几何图形”选项卡](../media/9/918e9a3b15fe46.png)
+![Geometry tab  “几何图形”选项卡](../../media/918e9a3b15fe46.png)
 
 <a name="s-d58c843e7"></a>
 
@@ -526,7 +526,7 @@ Don’t generate tangents. Disable normal mapping for tangent space normal maps.
 
 #### Scene tab  Scene 选项卡
 
-![Scene tab  Scene 选项卡](../media/6/679c5538c885ca.png)
+![Scene tab  Scene 选项卡](../../media/679c5538c885ca.png)
 
 <a name="s-e72377d15"></a>
 
@@ -554,7 +554,7 @@ Don’t generate tangents. Disable normal mapping for tangent space normal maps.
 
 ##### Information  信息
 
-![Information  信息](../media/b/b5745389a95fb6.png)
+![Information  信息](../../media/b5745389a95fb6.png)
 
 - Show Name  在视区的右上角显示视区选项菜单（以视区名称命名）。
 - Name  视区的名称，例如 persp1 表示透视视区。
@@ -572,7 +572,7 @@ Don’t generate tangents. Disable normal mapping for tangent space normal maps.
 
 ##### Onion Skinning  洋葱皮
 
-![Onion Skinning  洋葱皮](../media/5/598e3ae35b5867.jpg)
+![Onion Skinning  洋葱皮](../../media/598e3ae35b5867.jpg)
 
 - Allow Onion Skinning  允许洋葱皮
 
@@ -616,7 +616,7 @@ Reset  将当前视区布局恢复为其默认布局。
 
 #### Camera tab  “摄像机”选项卡
 
-![Camera tab  “摄像机”选项卡](../media/4/4082fcef0d9204.png)
+![Camera tab  “摄像机”选项卡](../../media/4082fcef0d9204.png)
 
 此选项卡上的控件适用于 “active” split 视区。要激活拆分视口，请将鼠标指针移动到该视口上，然后按 N 。活动视区的菜单以黄色绘制。
 
@@ -668,7 +668,7 @@ Reset  将当前视区布局恢复为其默认布局。
 
 这些控件仅影响 OpenGL 视图，而不影响渲染器生成的图像。这些效果可用于可视化，或者直接从 OpenGL 生成图像（例如，使用 OpenGL 渲染节点）。
 
-![Depth of Field  景深](../media/0/038b53162296eb.jpg)
+![Depth of Field  景深](../../media/038b53162296eb.jpg)
 
 - Camera Depth of Field  摄像机景深
 
@@ -726,7 +726,7 @@ Reset  将当前视区布局恢复为其默认布局。
 
 #### Lights tab  Lights 选项卡
 
-![Lights tab  Lights 选项卡](../media/9/9b686b99d00e6c.png)
+![Lights tab  Lights 选项卡](../../media/9b686b99d00e6c.png)
 
 如果您的显卡不支持某些控件，Houdini 可能会禁用此选项卡上的某些控件。
 
@@ -734,7 +734,7 @@ Reset  将当前视区布局恢复为其默认布局。
 
 ##### Lighting  照明
 
-![Lighting  照明](../media/5/5c938480817696.png)
+![Lighting  照明](../../media/5c938480817696.png)
 
 - Quality  如何在查看器中显示照明。
   - No lighting  忽略场景灯光，以恒定亮度显示对象。
@@ -837,7 +837,7 @@ Houdini 会在光源的位置、方向或投影发生变化时重新计算光源
 
 #### Material tab  “材质”选项卡
 
-![Material tab  “材质”选项卡](../media/2/2e019724e244a2.png)
+![Material tab  “材质”选项卡](../../media/2e019724e244a2.png)
 
 <a name="s-4b4233d3f"></a>
 
@@ -983,7 +983,7 @@ Forcibly update all material assignments, stylesheets, and materials. This is us
 
 #### Fog tab  Fog （雾） 选项卡
 
-![Fog tab  Fog （雾） 选项卡](../media/4/44fc09802ef18a.png)
+![Fog tab  Fog （雾） 选项卡](../../media/44fc09802ef18a.png)
 
 Note 注意
 
@@ -1026,7 +1026,7 @@ Note 注意
 
 ##### Volumetric Fog  体积雾
 
-![Volumetric Fog  体积雾](../media/8/8d6939b3e2f5b8.jpg)
+![Volumetric Fog  体积雾](../../media/8d6939b3e2f5b8.jpg)
 
 Volumetric Fog  体积雾
 
@@ -1036,8 +1036,8 @@ You must have [high quality lighting](https://www.sidefx.com/docs/houdini/basics
 
 Tip 提示
 
-You can control volumetric fog display using the ![Volumetric Fog  体积雾](../media/f/f5e55f194bda33.svg)
-RMB menu on the ![Volumetric Fog  体积雾](../media/e/e7579494a6961f.svg) High Quality Lighting button on the \[display toolbar||/basics/view#display\_toolbar\] on the right side of the viewer. 您可以使用   \[显示工具栏||/basics/view#display_toolbar\] 的查看器右侧。
+You can control volumetric fog display using the ![Volumetric Fog  体积雾](../../media/f5e55f194bda33.svg)
+RMB menu on the ![Volumetric Fog  体积雾](../../media/e7579494a6961f.svg) High Quality Lighting button on the \[display toolbar||/basics/view#display\_toolbar\] on the right side of the viewer. 您可以使用   \[显示工具栏||/basics/view#display_toolbar\] 的查看器右侧。
 
 This is only available if the GPU and operating system support OpenGL 4.4. 仅当 GPU 和操作系统支持 OpenGL 4.4 时，此选项才可用。
 
@@ -1111,7 +1111,7 @@ Node  节点
 
 #### Grid tab  “网格”选项卡
 
-![Grid tab  “网格”选项卡](../media/8/8c0d00c149bf19.png)
+![Grid tab  “网格”选项卡](../../media/8c0d00c149bf19.png)
 
 <a name="s-96080605a"></a>
 
@@ -1159,7 +1159,7 @@ Node  节点
 
 #### Background tab  “背景”选项卡
 
-![Background tab  “背景”选项卡](../media/a/a2a6894039a776.png)
+![Background tab  “背景”选项卡](../../media/a2a6894039a776.png)
 
 - Color Scheme  配色方案
 - Display Environment Lights as Backgrounds 将环境光显示为背景
@@ -1245,7 +1245,7 @@ Node  节点
 
 #### Texture tab  “纹理”选项卡
 
-![Texture tab  “纹理”选项卡](../media/4/4f5af8e2813f8b.png)
+![Texture tab  “纹理”选项卡](../../media/4f5af8e2813f8b.png)
 
 ##### General  常规
 
@@ -1265,7 +1265,7 @@ Node  节点
 
   当表面几乎平行于视图方向时，较高的值会提高纹理对象的质量。增加此值将略微降低显示性能。
 
-![General  常规](../media/0/0bf053eb663a25.png)
+![General  常规](../../media/0bf053eb663a25.png)
 
 <a name="s-d0b922d25"></a>
 
@@ -1351,7 +1351,7 @@ Node  节点
 
 #### Optimize tab  “优化”选项卡
 
-![Optimize tab  “优化”选项卡](../media/0/050101c2f9c1f3.png)
+![Optimize tab  “优化”选项卡](../../media/050101c2f9c1f3.png)
 
 <a name="s-510f330f9"></a>
 

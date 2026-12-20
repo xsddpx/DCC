@@ -56,7 +56,7 @@ Octane 是纯 GPU 无偏光谱路径追踪渲染器（支持 CUDA / Metal / Opti
 
 **看图**　核对 Universal 的 Albedo、Metallic 与 Roughness。透明玻璃优先检查 Transmission、IOR 和几何厚度，单纯降低 Opacity 会得到不同的光线路径。
 
-![Universal 材质参数](media/0/0e00ad3fc669e8.png)
+![Universal 材质参数](../media/0e00ad3fc669e8.png)
 
 <a name="s-974f8a357"></a>
 
@@ -125,7 +125,7 @@ Octane 是纯 GPU 无偏光谱路径追踪渲染器（支持 CUDA / Metal / Opti
 
 | 坐标输入对照 | 纹理取样范围 |
 | :---: | :---: |
-| ![坐标输入对照](media/7/775c8f7d71546d.png) | ![纹理取样范围](media/0/0ea485c8e52819.png) |
+| ![坐标输入对照](../media/775c8f7d71546d.png) | ![纹理取样范围](../media/0ea485c8e52819.png) |
 
 理解 Octane 的坐标流向，就能彻底掌握所有 UV 偏移、缩放与无 UV 贴图问题：
 
@@ -171,7 +171,7 @@ flowchart LR
 
 | Render AOVs | Beauty 与分层 | 激活层设置 |
 | :---: | :---: | :---: |
-| ![Render AOVs](media/d/d63b5b06c021f0.png) | ![Beauty 与分层](media/d/d313989694ea0b.png) | ![激活层设置](media/a/abd64574fa750d.png) |
+| ![Render AOVs](../media/d63b5b06c021f0.png) | ![Beauty 与分层](../media/d313989694ea0b.png) | ![激活层设置](../media/abd64574fa750d.png) |
 
 <a name="s-9f07f575a"></a>
 
@@ -218,7 +218,7 @@ flowchart LR
 
 **看图**　先试渲染同一工程的两台相机和相邻两帧。检查目录、帧号与通道名是否都能区分，避免批量渲染覆盖。
 
-![Cinema 4D 输出命名](media/6/69029b86e7f72c.jpg)
+![Cinema 4D 输出命名](../media/69029b86e7f72c.jpg)
 
 Cinema 4D 的 `Save` 路径框与 Octane / Redshift 渲染路径均原生支持 **相对路径** 与 **变量令牌（Tokens）**，彻底消灭“忘改文件名把昨天渲了一夜的序列覆盖掉”的悲剧。
 

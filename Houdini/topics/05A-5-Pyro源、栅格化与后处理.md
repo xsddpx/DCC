@@ -27,7 +27,7 @@
 
 - <strong>当Burst Type</strong>设置为<strong>Explosion</strong>或<strong>Muzzle Flash</strong>时,该节点接收输入点,用于定义爆炸中心源的位置,同时点上的属性可用于控制该节点的参数.
 - 爆炸是由复制的点簇或我们称之为爆发组件的簇组成的。每个爆发组件代表Pyro模拟的源属性。对于每个组件，可以选择以下源属性之一，从而创建相应的点属性。
-  - ![Tips](../media/e/e24dfd3725ad99.svg)
+  - ![Tips](../../media/e24dfd3725ad99.svg)
   - Density, 表示为灰色.
   - Temperature, 表示为蓝色.
   - Divergence, 表示为橙色.
@@ -39,19 +39,19 @@
 - 可以用一个节点生成多个爆发组件。默认情况下，所有爆发组件都将具有相同的属性，这些属性由节点的参数设置(如“初始大小”、“方向”等)。若要为每个爆发组件改变这些属性，请选择菜单中相应参数旁边的<strong>Set Varying</strong>选项。这将在为每个爆发组件使用不同的随机值。默认情况下，这些生成的随机数用<strong>Point Number</strong>作为种子,若要改为使用自定义的整数属性，请将<strong>Randomization By</strong>设置为<strong>Seed Attribute</strong>,这将确保随机化属性对于输入点保持不变，即使输入点被洗牌或从输入中移除，只要种子属性的值保持不变。
 - 还可以使用属性手动覆盖参数值。例如，如果输入几何图形具有<em>点属性</em>@pscale，则可以使用它的值来代替全局的<strong>InitialSize</strong>,这能使你精细地控制每次爆发的大小。为此，还必须将相应参数旁边的菜单设置为<strong>Use Attribute</strong>。
 - 下表列出了可由点属性控制的参数。
-  - ![Tips](../media/4/4957aa49d106ac.png)
+  - ![Tips](../../media/4957aa49d106ac.png)
 - 具有与爆发组件名称相对应属性的点将作为源值的乘数,这提供了对每个突发的源值的精细控制。值为0的源属性不会创建相应的爆发分量。例如，可以在某些选定的点上将密度属性设置为0，则这些突发就不会产生密度分量。
-  - ![Tips](../media/2/216d28fd690f27.png)
+  - ![Tips](../../media/216d28fd690f27.png)
 - 爆炸类型
   1. 单体爆炸：
      - 单突发方法使用一个单一的输入点来产生一个突发。这可以用于单一的火球或较小的爆炸。
-       ![Tips](../media/c/cd9e35603e3ab2.svg)
+       ![Tips](../../media/cd9e35603e3ab2.svg)
      - 多点爆破方法使用多个输入点产生多次爆破(推荐3-4点)。输入点应该分散在相对较近的距离内，它们的<strong>startframe</strong>值也应该相差几帧，以防止所有的爆发同时触发。
        - 与单次爆炸相比，这种方法可以创建更有趣的爆炸形状。
-         ![Tips](../media/6/6adfa610b3d0fa.svg)
+         ![Tips](../../media/6adfa610b3d0fa.svg)
   2. 连续爆炸：
      - 连续多次爆破方法采用多个点簇来表示每次爆破。每个簇应包含3-4个点，与多重突发方法相同。集群内各点的<strong>startframe</strong>属性值应该非常接近，只有几个帧差，而每个集群的平均<strong>startframe</strong>值可以随爆炸时间而变化。在这种情况下，您可能希望将每次爆炸作为一个单独的Pyro模拟运行。
-       ![Tips](../media/b/b19e6227d949a8.svg)
+       ![Tips](../../media/b19e6227d949a8.svg)
 
 <a name="s-34b6cec30"></a>
 
@@ -93,21 +93,21 @@
 - <strong>Simulation</strong>选项卡： ^788d39
   - <strong>Calculate Speed Field</strong> 计算并生成速度标量场，如果不是导出需要或者其它必需场景，可以考虑去勾优化模拟，然后仅在需要使用speed的地方，通过手动计算的方式来生成speed的临时数据。
   - <strong>Time Scale</strong> 用于缩放整个模拟的时间线，以达到升格或降格动画的效果。以下是在相同帧数范围内不同<strong>Time Scale</strong>值所生成的效果示意：
-    - ![重要参数解析](../media/0/061d7ae6c4b33f.png)
+    - ![重要参数解析](../../media/061d7ae6c4b33f.png)
   - <strong>Viscosity</strong> 黏度，值越高，越粘稠。以下是表现效果：
-    - ![重要参数解析](../media/8/857d21d2854797.png)
+    - ![重要参数解析](../../media/857d21d2854797.png)
   - <strong>Advection-Reflection</strong>可以极大地帮助保留涡旋。它通过将模拟中损失的能量重新注入回来，从而生成更好的涡流效果。
     - <strong>Disabled</strong>关闭平流反射。对于涉及divergence场的模拟（例如爆炸），这是最安全的选择。
     - <strong>Single-Project</strong>使用一种廉价的反射方法，不会给模拟增加太多开销。
     - <strong>Double-Project</strong>表现出最佳的涡流保存质量。但是，此方法会使子步骤的数量加倍，并且比<strong>Single-Project</strong>性能消耗更大。
-    - [![重要参数解析](../media/f/f53ee47539a3b9.jpg)](../media/f/f53ee47539a3b9.mp4) · [查看 MP4 · 2.0 MB](../media/f/f53ee47539a3b9.mp4)
+    - [![重要参数解析](../../media/f53ee47539a3b9.jpg)](../../media/f53ee47539a3b9.mp4) · [查看 MP4 · 2.0 MB](../../media/f53ee47539a3b9.mp4)
   - <strong>Reflection Amount</strong> 反射量。接近1的值能更好地保留能量，涡流形态也会更好，但可能导致不稳定。
     - <strong>Single-Project</strong>：
-      - [![重要参数解析](../media/c/c331ac3b445149.jpg)](../media/c/c331ac3b445149.mp4) · [查看 MP4 · 2.3 MB](../media/c/c331ac3b445149.mp4)
+      - [![重要参数解析](../../media/c331ac3b445149.jpg)](../../media/c331ac3b445149.mp4) · [查看 MP4 · 2.3 MB](../../media/c331ac3b445149.mp4)
     - <strong>Double-Project</strong>：
-      - [![重要参数解析](../media/c/ccf73ead452aae.jpg)](../media/c/ccf73ead452aae.mp4) · [查看 MP4 · 2.5 MB](../media/c/ccf73ead452aae.mp4)
+      - [![重要参数解析](../../media/ccf73ead452aae.jpg)](../../media/ccf73ead452aae.mp4) · [查看 MP4 · 2.5 MB](../../media/ccf73ead452aae.mp4)
   - <strong>Temperature Diffusion</strong> 用于模糊temperature场，其内部是使用微解算器[Gas Blur](05A-4-Gas微解算器与速度场.md#s-e0a9ac84f)来实现的。具体表现为：温度越高，温度扩散的越远。 ^88affa
-  - ![重要参数解析](../media/5/5d173f302dea3b.gif)
+  - ![重要参数解析](../../media/5d173f302dea3b.gif)
   - <strong>Cooling Rate</strong>温度冷却的速率，值越高，温度变为0的速度越快，烟雾上升的就不会很高了。
   - <strong>Ambient Temp(K)</strong><strong>环境温度和</strong><strong>Reference Temp(K)</strong><strong>参考温度。这两个温度的计算方式不是看它们的大小，而是看它们差的倍数，30的</strong><strong>Ambient Temp(K)</strong><strong>环境温度、300的</strong><strong>Reference Temp(K)</strong> 和 300的<strong>Ambient Temp(K)</strong><strong>环境温度、3000的</strong><strong>Reference Temp(K)</strong>，对烟雾的影响效果是一样的。大多数情况下我们不会去调节，如果觉得烟雾上升的太快，可以试着降低\*\*Reference Temp(K)\*\*参考温度，温度相差的倍数变小，浮力也会变小，这样烟雾就不会上升的那么快了。
   - <strong>Buoyancy Scale</strong> 浮力的强度，值越大，烟雾上升的越快。浮力的计算是结合上述两类温度，以及重力的大小方向去计算的。
@@ -157,7 +157,7 @@
 
 - 旧系统中的燃烧系统并没有被完全移除,而是被搬到了SOP中,集成在这个节点中.现在这个过程是可选的,而且比以前快多了.
 - 整个节点的运作逻辑如下:
-  - ![Tips](../media/9/9f965964565558.png)
+  - ![Tips](../../media/9f965964565558.png)
   - fuel和temperature接触,达到点火温度ignition temperature后就会发生燃烧.同时colling rate使得温度不断消失,diffusion则不断模糊温度的值(能使其不断扩散).burn是当前燃烧正在发生的区域,total burn是燃烧存在过的区域.
 - 需要自定义温度temperature属性,这将决定燃烧从哪些区域开始;燃料fuel可以选择性自定义,这将决定燃烧蔓延到哪些区域.
 - 默认参数<strong>Cooling Rate</strong>(冷却速率)太高和<strong>Search Radius</strong>(搜寻半径)太低以及<strong>Ignition Temperature</strong>(点火温度)太高可能是导致默认参数下效果不佳的原因.
@@ -165,21 +165,21 @@
 ### 重要参数解析
 
 - 所有参数的演示文件:
-  - [Pyro Source Spread · 工程 1 (.hip)](../projects/05A-5-Pyro-Source-Spread-01.hip)
+  - [Pyro Source Spread · 工程 1 (.hip)](../../media/05A-5-Pyro-Source-Spread-01.hip)
 - <strong>Temperature Change</strong>:
-  - ![重要参数解析](../media/e/e661f016bf7e2a.png)
+  - ![重要参数解析](../../media/e661f016bf7e2a.png)
   - <strong>Colling Rate</strong> 冷却速率,决定温度消失的快慢.
   - <strong>Rate</strong> 扩散率,决定温度扩散的快慢.请注意，更大的数字将触发更多的迭代，因此变得更慢。
   - <strong>Search Radius</strong> 搜寻半径,温度在扩散时的搜寻范围.
   - <strong>Max Neighbors</strong> 最大邻居数,搜寻时的最大查找数.
 - <strong>Fuel</strong>
-  - ![重要参数解析](../media/f/f781227efd7cee.png)
+  - ![重要参数解析](../../media/f781227efd7cee.png)
   - <strong>Initial Fuel</strong> 传入fuel属性将添加此值。该值也将根据<strong>Injection Noise</strong>进行缩放。
   - <strong>Injection Rate</strong> 这个值将决定有多少的燃料被新注入.
   - <strong>Postburn Rate</strong> 个人理解:控制燃烧后的燃料的保留量.这个值会和noise相乘.
   - <strong>Maximum</strong> fuel属性将不允许超过此值。这避免了在没有燃烧的地方失控喷射。
 - <strong>Combustion</strong>
-  - ![重要参数解析](../media/5/5e7324f46d7615.png)
+  - ![重要参数解析](../../media/5e7324f46d7615.png)
   - <strong>Ignition Temperature</strong> 点火温度,任何温度超过这个值的点都会燃烧它的燃料。
   - <strong>Ignition Frame Attribute</strong> 如果一个点有这个属性，并且这个属性的值小于当前帧，那么它就会燃烧。这对于点点燃时的静态关键帧很有用。
   - <strong>Ignitie Attribute</strong> 如果一个点具有此属性，并且它不为零，则该点将燃烧。这对于通过自定义规则动态点燃点很有用。这可以在嵌入式SOP网络中完成，或者通过在输入中激活此属性并将其添加到动画属性列表中来完成。
@@ -187,12 +187,12 @@
   - <strong>Temperature Output</strong> 每燃烧一单位燃料，该点的温度将增加该量。
   - <strong>Burn Output</strong> burn属性是燃烧的燃料与如果此时有无限燃料的话可以燃烧多少燃料的比率。burn属性还通过此参数进行缩放。
 - <strong>Animation</strong>
-  - ![重要参数解析](../media/8/8301cf1bbd9f62.png)
+  - ![重要参数解析](../../media/8301cf1bbd9f62.png)
   - <strong>Animated Attributes</strong> 将输入中的每一帧复制到已求解点的点属性集。
   - <strong>Attribute to Match</strong> 如何将动画输入点对应到当前求解的点。
   - <strong>Location Attribute</strong> 用于噪声计算的其余属性。使用此功能可避免当物体在空间中移动时注入的燃料噪声游动。
 - <strong>Simulation</strong>
-  - ![重要参数解析](../media/3/3787ce3c96d8f0.png)
+  - ![重要参数解析](../../media/3787ce3c96d8f0.png)
   - <strong>Substeps</strong> 为每帧执行多少个子步骤。将此与[Pyro Solver SOP](../节点与术语速查.md#p-cf980cbb43)的子步速率相匹配可以使两者同步运行。
   - <strong>Allow Caching To Disk</strong> 当内存缓存已满时是否将模拟数据保存到临时磁盘文件。这通常比重新计算数据慢。
 
@@ -237,26 +237,26 @@
     - <strong>Covered Average</strong> 与<strong>Weighted Average</strong>相同,但粒子影响之外的区域被衰减,产生平滑衰减.
     - <strong>Accumulated</strong> 累加同一体素内所有重叠粒子的属性值.
     - <strong>Stochastic</strong> 体素值是从单个（伪随机选择的）重叠粒子推导出来的.
-  - 总结一下这部分功能的用法:[Volume Rasterize Attributes · 工程 1 (.hip)](../projects/05A-5-Volume-Rasterize-Attributes-01.hip)
+  - 总结一下这部分功能的用法:[Volume Rasterize Attributes · 工程 1 (.hip)](../../media/05A-5-Volume-Rasterize-Attributes-01.hip)
     - 不使用该功能的状态,不填入<strong>Coverage Attribute</strong>.(青色:原始\*@density<em>值,蓝色:被功能后的</em>@density<em>值;红色:原始</em>@temperature<em>值,紫色:被功能后的</em>@temperature\*值)
-      - ![重要参数解析](../media/2/22f74c5001e9fd.png)
-      - ![重要参数解析](../media/c/c90e23122f3c27.png)
+      - ![重要参数解析](../../media/22f74c5001e9fd.png)
+      - ![重要参数解析](../../media/c90e23122f3c27.png)
     - 默认参数下的设置就已经很有用了,默认设置的意思是:使用\*@density<em>作为遮罩,决定其它属性值(</em>@temperature\*/<em>@v</em>)能够有值的范围,简单的说就是:没有\*@density<em>的地方,</em>@temperature\*/<em>@v</em>这些都只能为0.但是需要注意,<strong>Coverage Attribute</strong>指定的属性会默认被平滑一次.(紫色被裁切掉一部分,蓝色被平滑)
-      - ![重要参数解析](../media/5/5c04415b28eb38.png)
-      - ![重要参数解析](../media/9/96a152a745e0ce.png)
+      - ![重要参数解析](../../media/5c04415b28eb38.png)
+      - ![重要参数解析](../../media/96a152a745e0ce.png)
     - 勾选<strong>Normalize by Clamped Coverage</strong>后,被遮罩裁切的那部分值会被平滑衰减(紫色被裁切的那部分继续被平滑).但是这种平滑会对所有属性生效.如果只想对部分属性执行这种平滑效果,则需要使用<strong>Attribute Rules</strong>的功能去单独指定.
-      - ![重要参数解析](../media/f/f87e1cb152aac1.png)
-      - ![重要参数解析](../media/6/69f7028a32148d.png)
+      - ![重要参数解析](../../media/f87e1cb152aac1.png)
+      - ![重要参数解析](../../media/69f7028a32148d.png)
     - 添加一条自定义规则,如下设置:就是对<em>f@temperature</em>单独使用平滑衰减功能.当然如此设置和上面结果是一样的,因为这个例子中除了<em>f@density</em>属性就只有<em>f@temperature</em>属性了,
-      - ![重要参数解析](../media/b/bfeccbb888ff31.png)
-      - ![重要参数解析](../media/2/24624a6b470d53.png)
+      - ![重要参数解析](../../media/bfeccbb888ff31.png)
+      - ![重要参数解析](../../media/24624a6b470d53.png)
     - 如果除开<em>f@density</em>后还有多个(两个以上)会受影响的属性,而你又想单独定制每个属性是否需要平滑衰减算法时,就可以像下面这样设置(对<em>f@temperature</em>使用平滑算法,而<em>v@v</em>仅执行裁切)
-      - ![重要参数解析](../media/a/a302b0004f7ba8.png)
+      - ![重要参数解析](../../media/a302b0004f7ba8.png)
 - 该节点还提供了运动模糊的计算<strong>Velocity Blur</strong>.
   - Shutter运动模糊的程度.
   - Shutter Offset向前模糊还是向后模糊.
   - Blur Samples用于计算运动模糊的样本数,样本越多越精确,但给电脑带来的负担也越大.
-- <strong>Source Attribute</strong>用于隔离场的采样范围,只有当点的<em>s@source_name</em>属性与对应的场名称一样时,点的属性值才会被该场所考虑. 设立该功能的原因是:待转化为体积场的属性(<em>@density</em>/<em>@temperature</em>...)可能来自不同的点,当这些点合并到一起时,merge会自动帮我们补全点之间各自缺少的属性,而当我用这些点去生成体积时,就会生成一些不必要的体积出来.解决方式有两个:第一个就是使用<strong>Source Attribute</strong>功能;第二个方法则是分开生成体积,然后再合并到一起.[Volume Rasterize Attributes · 工程 2 (.hip)](../projects/05A-5-Volume-Rasterize-Attributes-02.hip)
+- <strong>Source Attribute</strong>用于隔离场的采样范围,只有当点的<em>s@source_name</em>属性与对应的场名称一样时,点的属性值才会被该场所考虑. 设立该功能的原因是:待转化为体积场的属性(<em>@density</em>/<em>@temperature</em>...)可能来自不同的点,当这些点合并到一起时,merge会自动帮我们补全点之间各自缺少的属性,而当我用这些点去生成体积时,就会生成一些不必要的体积出来.解决方式有两个:第一个就是使用<strong>Source Attribute</strong>功能;第二个方法则是分开生成体积,然后再合并到一起.[Volume Rasterize Attributes · 工程 2 (.hip)](../../media/05A-5-Volume-Rasterize-Attributes-02.hip)
 - <strong>Visible Volumes</strong> 自定义可视化哪些场.
 
 ---
@@ -291,7 +291,7 @@
 
 ## PYRO-LY
 
-![PYRO-LY](../media/8/86c6a0601183b7.png)
+![PYRO-LY](../../media/86c6a0601183b7.png)
 
 ---
 
@@ -543,7 +543,7 @@ model --> pointfromvolume --> attribtransfer --> pyrosource2[pyro source] --> | 
 model -.-> scatter -.-> | Cd |attribtransfer
 ```
 
-![pyro 烟火之彩色烟雾技巧及 karma xpu 染(25 分钟)](../media/f/f80a6a5422bb68.png)
+![pyro 烟火之彩色烟雾技巧及 karma xpu 染(25 分钟)](../../media/f80a6a5422bb68.png)
 彩色烟雾
 
 <a name="s-03e2fe102"></a>
@@ -606,7 +606,7 @@ model -.-> scatter -.-> | Cd |attribtransfer
   removepoint(0,@ptnum);
   ```
 
-![驱动点](../media/c/c8b80586308e17.png)
+![驱动点](../../media/c8b80586308e17.png)
 pyro 烟火粒子驱动
 
 <a name="s-e3b32cf50"></a>
@@ -656,7 +656,7 @@ addpoint(0.@P);
 - Burst Components
   添加属性（density | temperature | …）
 
-![Pyro Burst Source](../media/b/b5cbcc79d0e0ff.png)
+![Pyro Burst Source](../../media/b5cbcc79d0e0ff.png)
 Pyro Burst Source
 
 <a name="s-83f66fd8a"></a>
@@ -670,7 +670,7 @@ pyrotrailpath + pyrotrailsource
 - pyrotrailsource
   根据引导线生成属性点，并添加属性（density | temperature | …）
 
-![pyro trail](../media/0/09f5c302a430bf.png)
+![pyro trail](../../media/09f5c302a430bf.png)
 pyro trail
 
 <a name="s-0759c5ccd"></a>
@@ -683,7 +683,7 @@ pyro trail
 
 模拟火花
 
-![sparktrail](../media/6/66e8eb480ea1e1.png)
+![sparktrail](../../media/66e8eb480ea1e1.png)
 aerial_explosion
 
 [^n337-1]: Surface Scatter和Keep Input才有可能继承属性
@@ -801,7 +801,7 @@ aerial_explosion
 
   创建一个 RBD 模拟设置，该设置使用一些非常基本的断裂几何体来模拟从爆炸核心飞出的破坏碎片。
 
-  [![快速设置](../media/4/457c8af999e390.jpg)](../media/4/457c8af999e390.mp4) · [查看 MP4 · 0.1 MB](../media/4/457c8af999e390.mp4)
+  [![快速设置](../../media/457c8af999e390.jpg)](../../media/457c8af999e390.mp4) · [查看 MP4 · 0.1 MB](../../media/457c8af999e390.mp4)
 - Simulated Sparks  模拟火花
 
   创建使用 Particle Trail 转换为火花的粒子模拟设置。
