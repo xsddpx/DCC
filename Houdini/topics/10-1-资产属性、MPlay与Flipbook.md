@@ -1,345 +1,262 @@
-[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01A-Houdini快捷键速查.md)
 
 # 资产属性、MPlay 与 Flipbook
 
-[Asset Properties参数设置](#s-da7259e6d) · [Mplay-Image viewer interface](#s-cccd46158) · [Flipbook](#s-40f071988)
+本专题整理 Houdini 数字资产（HDA）参数接口的编辑入口与引用规则，并系统梳理 MPlay 图像查看器的快捷键、工具栏控件、图像调试技巧及 Flipbook 拍屏防覆盖方案。
 
-<a name="s-da7259e6d"></a>
-
-## Asset Properties参数设置
-
-三种方法进入资产编辑界面
-
-- 菜单Asset-&gt;Edit asset properties
-- 右键-底部Type Properties
-- parameter齿轮-Edit Parameter interface
+[一、Asset Properties 参数设置](#s-da7259e6d) · [二、MPlay 图像查看器与快捷键](#s-cccd46158) · [三、MPlay 工具栏控件参考](#s-f960b8148) · [四、图像调试与通道分析](#s-b6aad0bbd) · [五、Flipbook 拍屏与防覆盖方案](#s-40f071988)
 
 ---
 
+<a name="s-da7259e6d"></a>
+
+## 一、Asset Properties 参数设置
+
+进入资产属性编辑界面的三种常用方式：
+- 顶部菜单：**Asset -> Edit Asset Properties**
+- 节点右键菜单：底部选择 **Type Properties**
+- 参数面板右上角齿轮图标：**Edit Parameter Interface**
+
 <a name="s-aa2c96dac"></a>
 
-#### Basic
+### 1. Basic 选项卡
 
-![Basic](../../media/1f50ab544c1677.png)
+![Asset Properties Basic 界面](../../media/1f50ab544c1677.png)
+
+*Type Properties 中的 Basic 基础属性配置面板*
 
 <a name="s-a975eea30"></a>
 
-#### Parameters
+### 2. Parameters 选项卡
 
-- 此界面本质就是调用节点参数
-  即使从左侧拉动float到中间，也是先添加float到节点参数面板，再调用此float参数
-- 只能调用本节点或内部的参数
-- name
-  本parameter interface唯一的引用名
-- label
-  显示名，可以重复
-- channels参数可以追溯引用路径
+- **本质是参数调用**：即使从左侧控件栏拖入 `Float` 参数到中间面板，本质上也是先在节点参数面板添加该参数，再将其暴露并调用到当前接口。
+- **作用域限制**：只能调用本节点自身或内部子网络节点的参数。
+- **关键字段**：
+  - **Name**：在当前 Parameter Interface 中唯一的内部引用名。
+  - **Label**：界面显示名称，允许不同参数重名。
+  - **Channels**：用于追溯和查看该参数链接的内部引用路径。
 
-![Parameters](../../media/7beee6e39ce9b7.png)
+![Asset Properties Parameters 界面](../../media/7beee6e39ce9b7.png)
 
-<a name="s-260f7a8cd"></a>
-
-#### Node
-
-<a name="s-249f39739"></a>
-
-#### Input/output
-
-<a name="s-c47ae1537"></a>
-
-#### Help
-
-<a name="s-adac69379"></a>
-
-#### Code
+*Parameters 选项卡中的参数组织与通道引用关系*
 
 ---
 
 <a name="s-cccd46158"></a>
 
-## Mplay-Image viewer interface
+## 二、MPlay 图像查看器与快捷键
 
-- MPlay 可以查看和保存图片（PNG\\EXR等）或序列，视频不行
-- MPlay 可以监听来自 Houdini 的渲染和拍屏请求
-- [https://www.sidefx.com/docs/houdini/ref/views/imgview.html](https://www.sidefx.com/docs/houdini/ref/views/imgview.html)
-- [www.sidefx.com/docs/houdini/mplay/mplay_menus.html](https://www.sidefx.com/docs/houdini/mplay/mplay_menus.html)
+MPlay 可用于查看和保存单张图像（PNG、EXR 等）或图像序列（不支持直接播放或保存视频文件），并可实时监听来自 Houdini 的渲染与 Flipbook 拍屏输出。
 
----
+- 官方参考：[Image Viewer 参考](https://www.sidefx.com/docs/houdini/ref/views/imgview.html) · [MPlay 菜单说明](https://www.sidefx.com/docs/houdini/mplay/mplay_menus.html)
 
 <a name="s-153042ed9"></a>
 
-#### 概述
+### 1. 常用快捷键
 
-- `Shift+LMB`拖拽激活区域（<strong>shift单击图像外部</strong>取消激活）
-- `Ctrl + P`显示预览
-- `D`显示选项
-- `H`图像缩放至 100%
-- `SHIFT+H`适配到视图
-- `G`所选的起始位置以 100% 为中心
-- `SHIFT+G`所选的起始位置为适合视口
-- `Shift + R`适应像素范围
-- `R`恢复像素范围
-- `I`像素检查器
-- `Ctrl + D`比较图像
-- `Shift + [ ]`切换EXR通道切片Plane
-- ` V  `链接Layout视口颜色校正和组件控件
-- ` S  `链接Layout视口缩放或平移
-- `F`窗口适合图像
-- `CTRL+F`全屏
-- `B`当前Layout视图最大化
+| 快捷键 / 操作 | 功能说明 |
+| :--- | :--- |
+| `Shift + LMB` 拖拽 | 框选激活局部区域（`Shift + 单击图像外部` 取消激活） |
+| `Ctrl + P` | 显示预览窗口 |
+| `D` | 打开显示选项（Display Options） |
+| `H` / `Shift + H` | 图像缩放至 100% / 适配到视口大小 |
+| `G` / `Shift + G` | 以光标起始位置为中心缩放至 100% / 适配视口 |
+| `R` / `Shift + R` | 恢复默认像素范围 / 自动适应当前图像像素范围 |
+| `I` | 开启/关闭像素检查器（Pixel Inspector） |
+| `Ctrl + D` | 图像对比模式 |
+| `Shift + [` / `]` | 切换 EXR 多通道切片（Plane） |
+| `V` | 链接多视口（Layout）间的颜色校正与组件控件 |
+| `S` | 链接多视口（Layout）间的缩放与平移 |
+| `F` / `Ctrl + F` | 窗口尺寸适配图像 / 切换全屏 |
+| `B` | 最大化当前 Layout 子视口 |
 
 <a name="s-e5badf90e"></a>
 
-###### 合并
+### 2. 序列加载与连接状态控制
 
-打开一个新序列，而不删除任何序列。
+| 功能 | 说明 |
+| :--- | :--- |
+| **合并（Merge）** | 打开一个新序列，同时保留现有序列 |
+| **前置序列（Prepend Sequence）** | 加载新序列并插入到当前第一帧之前 |
+| **附加序列（Append Sequence）** | 加载新序列并插入到当前最后一帧之后 |
+| **监听渲染（Listen for Renders）** | 连接 Houdini，在 Houdini 点击渲染图标时自动显示测试渲染 |
+| **监听 Flipbooks（Listen for Flipbooks）** | 连接 Houdini，在 Houdini 点击拍屏图标时自动接收 Flipbook |
+| **新序列（New Sequence）** | 清空先前渲染帧，从 Houdini 接收的下一帧重新记为第 1 帧 |
+| **停止当前渲染 / 停止所有渲染** | 终止当前视口或全部活动渲染（其他独立渲染不受影响） |
+| **断开 / 已断开连接（Disconnect）** | 与 Houdini 断开连接，不再接收渲染或 Flipbook；断开后右侧连接状态按钮随之隐藏 |
 
-<a name="s-75a512114"></a>
-
-###### 前置序列
-
-加载序列并将其插入到当前视口中序列的第一帧之前。
-
-<a name="s-cdd536394"></a>
-
-###### 附加序列
-
-加载序列并将其插入到当前视口中序列的最后一帧之后。
-
-![附加序列](../../media/cb83797e85c03d.png)
-
-![附加序列](../../media/c98d5a387afa26.png)
-Disconnect以后右侧按钮就不再存在
-
-<a name="s-1609adcd3"></a>
-
-###### 已断开连接
-
-与胡迪尼断开连接，同时左图右侧按钮消失
-
-<a name="s-94536875c"></a>
-
-###### 监听渲染
-
-MPlay 连接到 Houdini，当您单击 Houdini 中的  渲染图标时，将显示测试渲染。
-
-<a name="s-209db9479"></a>
-
-###### 监听Flipbooks
-
-MPlay 连接到 Houdini，当您单击 Houdini 中的  翻页书图标时，将显示Flipbook
-
-<a name="s-95dfa471c"></a>
-
-###### 新序列
-
-清除先前渲染的帧。从 Houdini 渲染的下一帧将是第 1 帧。
-
-<a name="s-7e157ca24"></a>
-
-###### 停止当前渲染
-
-停止当前显示在视口中的活动渲染。如果还有其他渲染，则不受影响。
-
-<a name="s-9001b21be"></a>
-
-###### 停止所有渲染
-
-停止所有活动渲染。
-
-<a name="s-28fb7cedb"></a>
-
-###### 断开
-
-与胡迪尼断开连接。此 MPlay 将不再显示来自 Houdini 的渲染或翻页书。
+| 连接状态（显示右侧控制按钮） | 断开连接后（右侧控制按钮消失） |
+| :---: | :---: |
+| ![MPlay 连接状态栏](../../media/cb83797e85c03d.png) | ![MPlay 断开连接后状态栏](../../media/c98d5a387afa26.png) |
 
 <a name="s-972ad8d8a"></a>
 
-###### Layout
+### 3. Layout 多视口与背景图像
 
-在合成查看器的主工具栏上，使用“布局”菜单选择视口的列数和行数（例如“2×2”）。
+- **多视口布局**：在查看器主工具栏的 **Layout** 菜单中选择视口行列数（例如 `2×2`）。若当前源图像不足以填满所有格子，Houdini 默认隐藏多余行列；如需显示全部格子，可在 Layout 弹出菜单底部关闭 **Hide Empty Viewports（隐藏空白视口）**。
+- **背景图像**：
 
-如果没有足够的源来填充视口，Houdini 将不会显示某些行或列。要显示所有视口，无论它们是否为空白，请关闭布局弹出菜单底部的“隐藏空白视口”选项。
+> [!TIP]
+> 在查看器中加载背景图像有助于**直观判断 Alpha 通道的不透明度**。
 
-<a name="s-e0a598493"></a>
+1. 在右侧工具栏点击 **Display Options（显示选项）** 按钮打开设置窗口。
+2. 在 **Background（背景）** 选项卡加载背景图像，系统会自动启用透明度与双缓冲（防止闪烁）。
+3. 如需关闭背景图像，可在显示工具栏取消激活 **背景图像** 按钮，或在显示选项中清空文件名。
 
-###### 设置背景图像
-
-> Tip  在查看器中使用背景图像来<strong>帮助判断不透明度</strong>。
-
-1. 在右侧工具栏上，单击  显示选项按钮以打开“显示选项”窗口。
-2. 使用“背景”选项卡上的控件加载背景图像。透明度将自动启用，双缓冲也将自动启用（以避免闪烁）。
-3. 要关闭背景图像，请打开显示栏并关闭  背景图像按钮，或再次打开显示选项并清除文件名。
+---
 
 <a name="s-f960b8148"></a>
 
-#### 图像查看器工具栏
+## 三、MPlay 工具栏控件参考
 
 <a name="s-7ab2f4605"></a>
 
-##### 主工具栏
+### 1. 主工具栏
 
-- ![view_image](../../media/02f55491603fd2.svg)![view_timeline](../../media/608f66cb273b45.svg)![view_histogram](../../media/341fb791c932bf.svg)将查看器设置为  图像、  时间线或  图形模式。
-- ![主工具栏](../../media/8551ab9657bc02.png)EXR的通道切片称作Plane
-- ![zoom_in](../../media/ac2ffe4afc0627.svg)![zoom_out](../../media/04c74eded24217.svg)放大/缩小一级 (2x)。
-- ![home](../../media/6ff9255445dd34.svg)将图像缩放至 100%。按住 ⇧ Shift 并单击以缩放以适合。
-- ![fit_to_window](../../media/1555fb63444b46.svg)图像会自动适合视口。如果平移图像，此功能会自动关闭。
-- ![display_applyto_current](../../media/1d7367c7d38043.svg) / ![display_applyto_all](../../media/3f45bb9bb02a0f.svg)链接视口颜色校正和组件控件
-- ![viewport_linkscrolling](../../media/8a13bd90d2712e.svg)链接视口缩放或平移
+| 图标 | 控件与功能说明 |
+| :--- | :--- |
+| ![图像模式](../../media/02f55491603fd2.svg) ![时间线模式](../../media/608f66cb273b45.svg) ![图形模式](../../media/341fb791c932bf.svg) | 在 **图像（Image）**、**时间线（Timeline）** 与 **图形/直方图（Graph）** 查看模式之间切换 |
+| ![Plane 通道选择器](../../media/8551ab9657bc02.png) | 切换 EXR 的通道切片（Plane） |
+| ![放大](../../media/ac2ffe4afc0627.svg) ![缩小](../../media/04c74eded24217.svg) | 放大或缩小一级（2x 倍率） |
+| ![缩放至 100%](../../media/6ff9255445dd34.svg) | 将图像重置为 100% 显示；按住 `Shift` 单击可适配视口 |
+| ![适配窗口](../../media/1555fb63444b46.svg) | 自动使图像适配当前视口尺寸（手动平移图像后自动关闭） |
+| ![应用到当前视口](../../media/1d7367c7d38043.svg) ![应用到全部视口](../../media/3f45bb9bb02a0f.svg) | 切换颜色校正与组件控件仅作用于当前视口，还是链接全部视口 |
+| ![链接视口滚动与缩放](../../media/8a13bd90d2712e.svg) | 链接多视口之间的缩放与平移操作 |
 
 <a name="s-3d8c9818d"></a>
 
-##### 显示工具栏
+### 2. 显示工具栏
 
-![显示工具栏](../../media/172634dd0a2bb7.png)打开“显示选项”窗口。再次单击可隐藏窗口。
-
-![显示工具栏](../../media/d40b8717caf135.png)关闭此选项可禁用视口更新（视口将显示黑色）。用它来加速复杂的操作。
-
-![view_labels](../../media/9f942f07aba068.svg)在视口的左上角显示信息。
-
-![显示工具栏](../../media/bfd2d70aa0e820.png)显示所有句柄。
-
-![view_guides](../../media/020a35d1368c48.svg)显示色域和图像边框轮廓。
-
-![view_preview](../../media/c20eff19f0bf45.svg)在左下角显示整个图像的小预览。在 MPlay 中，您可以在此预览中单击 LMB 以平移到该位置，然后拖动 MMB 以选择查看区域。
-
-![view_rulers](../../media/333220ca65cbfc.svg)在查看器边缘显示标尺，以便您判断尺寸和距离。
-
-![view_alpha](../../media/b1e3eaa71c14b6.svg)启用后，显示图像的 Alpha 透明度。与背景图像结合使用时最有用。
-
-![view_bgimage](../../media/469914e109bb80.svg)启用后，显示当前帧后面的图像。仅当透明度打开时可见。在显示选项窗口的背景选项卡上设置背景图像。
-
-![view_aspectratio](../../media/fd60ffb5501e73.svg)缩放时保持原始像素长宽比。
-
-![zoom_in](../../media/ac2ffe4afc0627.svg)切换放大窗口，该窗口显示鼠标光标下方的区域放大 10 倍，并包含检查和 HSV 信息。
+| 图标 | 功能说明 |
+| :--- | :--- |
+| ![显示选项](../../media/172634dd0a2bb7.png) | 打开或隐藏“显示选项（Display Options）”窗口 |
+| ![视口刷新开关](../../media/d40b8717caf135.png) | 关闭后禁用视口刷新（视口显示纯黑），可用于加速复杂后台操作 |
+| ![显示信息标签](../../media/9f942f07aba068.svg) | 在视口左上角显示图像信息标签 |
+| ![显示所有句柄](../../media/bfd2d70aa0e820.png) | 显示所有交互句柄（Handles） |
+| ![显示色域与边框](../../media/020a35d1368c48.svg) | 显示色域辅助线与图像边框轮廓 |
+| ![显示小预览窗](../../media/c20eff19f0bf45.svg) | 在左下角显示整图缩略预览；在 MPlay 中 `LMB` 点击可快速平移，`MMB` 拖拽可框选查看区域 |
+| ![显示标尺](../../media/333220ca65cbfc.svg) | 在查看器边缘显示像素标尺，便于测量尺寸与距离 |
+| ![显示 Alpha 透明度](../../media/b1e3eaa71c14b6.svg) | 显示图像的 Alpha 透明通道，搭配背景图像使用时最为直观 |
+| ![显示背景图像](../../media/469914e109bb80.svg) | 在当前帧后方显示设定的背景图（仅当透明度开启时可见） |
+| ![保持像素宽高比](../../media/fd60ffb5501e73.svg) | 缩放时保持图像的原始像素宽高比 |
+| ![10 倍放大镜](../../media/ac2ffe4afc0627.svg) | 切换鼠标悬停 10 倍局部放大窗口，同时显示像素检查与 HSV 数值 |
 
 <a name="s-9dc596fa1"></a>
 
-##### 校正工具栏
+### 3. 校正工具栏
 
-校正工具栏包含图像组件和颜色控件。
+校正工具栏用于切换颜色通道平面并实时调整显示曝光、对比度与黑白点（按 `R` 可重置全部色彩校正控件）。
 
-![components_red](../../media/192fe4545c8af4.svg)![components_green](../../media/7d35b7d53b0a05.svg)![components_blue](../../media/e166232be205e0.svg)![components_alpha](../../media/d691d6ea0fbfd3.svg)
+- **颜色平面开关**（默认快捷键分别为 `~`、`1`、`2`、`3`、`4`）：分别控制全通道显示以及红、绿、蓝、Alpha / 第 4 分量平面的独立开关。
 
-这五个按钮控制要显示的颜色平面。第一个图标显示所有平面（红色、绿色、蓝色、Alpha/分量 4）。接下来的四个打开或关闭各个平面。
+![红色通道](../../media/192fe4545c8af4.svg) ![绿色通道](../../media/7d35b7d53b0a05.svg) ![蓝色通道](../../media/e166232be205e0.svg) ![Alpha 通道](../../media/d691d6ea0fbfd3.svg)
 
-Alpha/Component 4 按钮将显示第四个分量平面（如果存在），否则显示 Alpha 通道。
+*通道开关按钮（Red / Green / Blue / Alpha）*
 
-这些按钮的默认热键为 ~ 、 1 、 2 、 3 和 4 。
+- **模式切换按钮**：在“亮度/对比度”模式与“黑点/白点”模式之间切换。
 
-![校正工具栏](../../media/4e57a3d575f5dc.png)![校正工具栏](../../media/52553fddd849e8.png)菜单按钮，在亮度/对比度控制和黑/白点之间切换。按 R 将所有色彩校正控件重置为其默认值。
+| 亮度 / 对比度模式 | 黑点 / 白点模式 |
+| :---: | :---: |
+| ![亮度对比度模式](../../media/4e57a3d575f5dc.png) | ![黑白点模式](../../media/52553fddd849e8.png) |
 
-![brightness](../../media/86a4cbb02fe59b.svg)单击亮度按钮将亮度重置为 1。在数字字段中输入亮度值，或单击字段中的 MMB 以显示滑块。当亮度不为 1 时，该字段变为黄色。
+| 图标 | 控件与调节说明 |
+| :--- | :--- |
+| ![Brightness](../../media/86a4cbb02fe59b.svg) | **Brightness（亮度）**：点击图标重置为 `1`；可输入数值或 `MMB` 拖拽滑块（非默认值时输入框变黄） |
+| ![Contrast](../../media/38e6a4c97017de.svg) | **Contrast（对比度）**：点击图标重置为 `1`；可输入数值或 `MMB` 拖拽滑块（非默认值时输入框变黄） |
+| ![Bright Shift](../../media/335f3c316f3464.svg) | **Bright Shift（亮度偏移）**：向所有像素叠加固定偏移量，便于检查不同强度切片 |
+| ![Blackpoint](../../media/57d332f1604b29.svg) | **Blackpoint（黑点）**：默认为 `0`，在图像自身黑点之后生效，保证 `0` 始终映射为纯黑 |
+| ![Whitepoint](../../media/b77f44d0683c7a.svg) | **Whitepoint（白点）**：默认为 `1`，在图像自身白点之后生效，保证 `1` 始终映射为纯白 |
+| ![Gamma](../../media/79e9f482270d53.svg) | **Gamma（伽玛）**：点击重置为显示选项中的默认值；`MMB` 可调出滑块 |
+| ![Adapt Pixel Range](../../media/2db65b23e4b1f9.svg) | **Adapt Pixel Range（自适应像素范围）**：自动将黑点与白点拉伸至当前图像的最小与最大像素值 |
 
-![contrast](../../media/38e6a4c97017de.svg)单击对比度按钮将对比度重置为 1。在数字字段中输入对比度值，或单击字段中的 MMB 以显示滑块。当对比度不为 1 时，该字段变为黄色。
-
-![bright_shift](../../media/335f3c316f3464.svg)该值被添加到所有像素，有效地向上或向下移动整个图像的亮度。这对于查看图像的强度“切片”非常有用。
-
-![blackpoint](../../media/57d332f1604b29.svg)图像的黑点，通常为 0。这应用于任何图像特定的白点和黑点之后，因此无论图像数据格式如何，0 始终是黑色，1 始终是白色。
-
-![whitepoint](../../media/b77f44d0683c7a.svg)图像的白点，通常为 1。这应用于任何特定于图像的白点和黑点之后，因此无论图像数据格式如何，0 始终为黑色，1 始终为白色。
-
-![gamma](../../media/79e9f482270d53.svg)单击伽玛按钮可将对比度重置为显示选项窗口中设置的默认值。在伽玛数字字段中输入一个值，或单击字段中的 MMB 以显示滑块。当伽玛值未处于默认伽玛值设置时，该字段将变为黄色。
-
-![adaptpixelrange](../../media/2db65b23e4b1f9.svg)调整黑点和白点以适合当前图像的最小和最大像素值。
+---
 
 <a name="s-b6aad0bbd"></a>
 
-#### 在图像查看器中分析图像问题
+## 四、图像调试与通道分析
 
-图像查看器有多种方法来调试常见图像问题，例如量化和剪切。
+图像查看器内置多种调试手段，可用于排查量化断层、过曝裁切与通道异常等问题。
 
 <a name="s-a906897b1"></a>
 
-##### 检查颜色范围
+### 1. 检查颜色范围（阴影、高光与 HDR）
 
-您可能希望查看图像某个区域的更多细节，例如阴影或高光。
-
-在控制工具栏中，按亮度/对比度控件旁边的圆形箭头按钮。这将切换到备用黑/白点控件。
-
-对于阴影，将黑色保留为 0，并将白色更改为较小的数字，例如 0.1 或 0.2。您应该能够更详细地查看阴影渐变。白点以上的所有颜色都将显示为白色。
-
-对于高光，将白色保留为 1，并将黑色点更改为 0.9 左右。
-
-对于 HDR 图像，您可能需要将黑白点数设置为高于 1。检查范围的最简单方法是单击控制工具栏最右侧的“调整像素范围”按钮![adaptpixelrange](../../media/2db65b23e4b1f9.svg)。这会将黑/白点扩展到图像中的最小值和最大值。从那里，您可以使用黑/白点控件缩小颜色范围。
+在控制工具栏点击亮度/对比度旁的圆形切换按钮，进入备用**黑/白点控件**：
+- **观察阴影细节**：保持黑点为 `0`，将白点调小（如 `0.1` 或 `0.2`），高于白点的像素显示为纯白，暗部渐变细节将被放大。
+- **观察高光细节**：保持白点为 `1`，将黑点调高（如 `0.9` 左右）。
+- **HDR 高动态图像**：可直接点击控制工具栏最右侧的 ![Adapt Pixel Range](../../media/2db65b23e4b1f9.svg) **Adapt Pixel Range** 按钮，将黑白点一键扩展到图像的真实极值，再逐步收窄排查区间。
 
 <a name="s-49a600f7c"></a>
 
-##### 检查单个像素
+### 2. 检查单个像素
 
-在查看器中右键单击并打开“检查”，或按 I 启用浮动检查框。当您将指针移到视图上时，该框会显示有关光标下方内容的详细信息。
+在查看器中右键开启 **Inspect（检查）**，或直接按快捷键 `I` 启用浮动检查框，指针移动时即可实时读取光标下方像素的通道数值。
 
 <a name="s-30189189f"></a>
 
-##### 直方图
+### 3. 直方图分析
 
-使用图像查看器的图形视图查看像素值的直方图。
+切换至主工具栏的 **图形模式（Graph View）**，即可查看整幅图像的像素值分布直方图。
 
 ---
 
 <a name="s-40f071988"></a>
 
-## Flipbook
+## 五、Flipbook 拍屏与防覆盖方案
 
-- [https://zhuanlan.zhihu.com/p/516310101?utm_id=0 - 知乎专栏](https://zhuanlan.zhihu.com/p/516310101?utm_id=0)
-- [Creating a flipbook animation](https://www.sidefx.com/docs/houdini/render/flipbook.html)
-- [Flipbook animation previews and blocking](https://www.sidefx.com/docs/houdini/anim/flipbook.html)
-- [MPlay menus](https://www.sidefx.com/docs/houdini/mplay/mplay_menus.html#render-menu)
-- 在MPlay中，按 ⎋ Esc 或单击菜单栏中的停止渲染按钮。
+Flipbook 用于快速预览视口动画并输出至 MPlay。若需中途中断拍屏，可在 MPlay 中按 `Esc` 或点击菜单栏的“停止渲染”按钮。
 
-![Flipbook](../../media/b9ec6cff7b15ce.png)
+- 参考资料：[知乎专栏：Flipbook 详解](https://zhuanlan.zhihu.com/p/516310101?utm_id=0) · [Creating a flipbook animation](https://www.sidefx.com/docs/houdini/render/flipbook.html) · [Flipbook previews and blocking](https://www.sidefx.com/docs/houdini/anim/flipbook.html) · [MPlay Render Menu](https://www.sidefx.com/docs/houdini/mplay/mplay_menus.html#render-menu)
 
----
+![Flipbook 拍屏设置界面](../../media/b9ec6cff7b15ce.png)
 
-MPlay的FLIPBOOK和图片查看功能对比
+*Houdini Flipbook 导出配置面板*
 
 <a name="s-2e878437b"></a>
 
-### FLIPBook覆盖问题
+### 1. 解决 Flipbook 覆盖旧拍屏的三种方法
 
-默认flipbook只会占用同一个Mplay窗口，新的拍屏（flipbook）会覆盖掉上一次的拍屏。
-
-如果不想让上一次的拍屏被覆盖，有三种方法
+默认情况下，新的 Flipbook 拍屏会直接覆盖同一个 MPlay 窗口。如需保留历史拍屏结果进行对比，可采用以下三种方式：
 
 <a name="s-40dd00d1b"></a>
 
-#### Start new sequence
+#### 方法一：Start New Sequence
 
-- 默认情况下，从 Houdini 渲染的新帧会附加到当前序列中。
-- 每次拍屏之前点一下这个，下次就会新开一个Mplay窗口进行拍屏
+默认配置下，从 Houdini 渲染的新帧会附加或覆盖当前序列。在 MPlay 中每次拍屏前点击 **Start New Sequence**，下一次拍屏就会新开一个独立的 MPlay 窗口。
 
-![Start new sequence](../../media/a734156ca95acd.png)
+![Start New Sequence 按钮](../../media/a734156ca95acd.png)
+
+*点击 Start New Sequence 防止新拍屏写入当前窗口*
 
 <a name="s-3c80c7d16"></a>
 
-#### D<strong>isconnect</strong>
+#### 方法二：Disconnect
 
-点击Mplay窗口上的这个按钮，此窗口就不会再被更新。再次拍屏时，会重新开启一个新的Mplay窗口。
+点击 MPlay 窗口中的 **Disconnect** 按钮将其与 Houdini 断开连接。此后该窗口内容将被锁定不再刷新，下次拍屏时会自动启动新的 MPlay 窗口。
 
-![Disconnect](../../media/37726a8cf5c9a6.png)
+![Disconnect 按钮](../../media/37726a8cf5c9a6.png)
+
+*断开连接后当前 MPlay 窗口不再接收新拍屏*
 
 <a name="s-b75e5003c"></a>
 
-#### Flipbook S<strong>ession Label</strong>
+#### 方法三：Flipbook Session Label
 
-<strong>每个连接状态下的Mplay含有一个unique session。设置不同的session，将开启多个Mplay窗口。和disconnect不同的是，窗口状态是“connected”的，可以再次被设置了相同session label的拍屏刷新。比如：</strong>
+每个处于连接状态的 MPlay 都对应一个唯一的 Session。在 Flipbook 设置面板中指定不同的 **Session Label**，即可同时开启并定向刷新多个保持连接状态的 MPlay 窗口：
 
-<strong>拍屏 1 设置 session 为 1， 打开新窗口1</strong>
+- 拍屏 A 设 `Session Label = 1` -> 打开窗口 1；
+- 拍屏 B 设 `Session Label = 2` -> 打开窗口 2；
+- 再次以 `Session Label = 1` 拍屏 -> 仅刷新窗口 1，窗口 2 保留不变。
 
-<strong>拍屏 2 设置 session 为 2， 打开新窗口2</strong>
+> [!TIP]
+> **多开 Houdini 防串窗技巧**：在 **Session Label** 的下拉菜单中选择按进程 PID 区分的预设表达式（通常为第一项），即可让多个 `untitled` 工程或同时打开的多个 `.hip` 实例各自拥有独立的 Flipbook 窗口，互不覆盖。
 
-<strong>拍屏 3 设置 session 为 1，将会刷新窗口1，拍屏1被覆盖</strong>
+![Flipbook Session Label 下拉选项](../../media/96dcede9f3f776.png)
 
-<strong>或者设置session为2，将会刷新窗口2，拍屏2被覆盖</strong>
+*通过 Session Label 预设表达式区分多开工程的拍屏窗口*
 
-<strong>或者设置session为3，将会打开新窗口3，拍屏1和2不受影响</strong>
-
-<strong>session 一个实用用法是给多开的houdini的flipbook设置不同的session label，这样不同的houdini文件的拍屏不会互相影响。显然sidefx也考虑到了这一点，在session label的下拉选项里有可选的表达式，我一般选择第一个，根据pid来区分，这样两个untitled文件或者同一hip文件被同时打开多次 的拍屏也可以做到互不相干。</strong>
-
-![Flipbook Session Label](../../media/96dcede9f3f776.png)
-
-返回主章　[HDA数字资产、MPlay与常见问题](../10-HDA数字资产、MPlay与常见问题.md)
+返回主章：[HDA数字资产、MPlay与常见问题](../10-HDA数字资产、MPlay与常见问题.md)
 
 ---
 
-[Houdini 目录](../README.md) · [DCC](../../README.md)
+[Houdini 目录](../README.md) · [专题](README.md) · [DCC](../../README.md)

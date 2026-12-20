@@ -4,8 +4,8 @@ Blender、Houdini 与渲染的中文工作手册。点章节看流程，点专�
 
 | 目录 | 常用入口 |
 | --- | --- |
-| **[Blender](Blender/README.md)** | [快捷键](Blender/01B-Blender快捷键速查.md) · [建模](Blender/02-多边形与曲线建模.md) · [修改器](Blender/03-修改器全解.md) · [几何节点](Blender/06-几何节点-GeometryNodes.md) · [动画与绑定](Blender/07-动画、骨骼绑定与驱动器.md) · [合成](Blender/09-灯光、渲染与后期合成.md) · [剪辑](Blender/10-Grease-Pencil蜡笔与VSE剪辑.md) |
-| **[Houdini](Houdini/README.md)** | [快捷键](Houdini/01B-Houdini快捷键速查.md) · [SOP 图解](Houdini/topics/02-6-SOP节点与建模笔记.md#s-a35699a97) · [VEX](Houdini/04A-VEX高频函数、半边拓扑与实战代码库.md) · [Pyro](Houdini/05A-Pyro烟火与微解算器深度指南.md) · [Vellum](Houdini/05B-Vellum解算器与全约束百科.md) · [工程与缓存](Houdini/工程与缓存索引.md) |
+| **[Blender](Blender/README.md)** | [快捷键](Blender/01A-Blender快捷键速查.md) · [建模](Blender/02-多边形与曲线建模.md) · [修改器](Blender/03-修改器全解.md) · [几何节点](Blender/06-几何节点-GeometryNodes.md) · [动画与绑定](Blender/07-动画、骨骼绑定与驱动器.md) · [合成](Blender/09-灯光、渲染与后期合成.md) · [剪辑](Blender/10-Grease-Pencil蜡笔与VSE剪辑.md) |
+| **[Houdini](Houdini/README.md)** | [快捷键](Houdini/01A-Houdini快捷键速查.md) · [SOP 图解](Houdini/topics/02-6-SOP节点与建模笔记.md#s-a35699a97) · [VEX](Houdini/04A-VEX高频函数、半边拓扑与实战代码库.md) · [Pyro](Houdini/05A-Pyro烟火与微解算器深度指南.md) · [Vellum](Houdini/05B-Vellum解算器与全约束百科.md) · [工程与缓存](Houdini/工程与缓存索引.md) |
 | **[Render](Render/README.md)** | [色彩管理](Render/02-色彩管理、线性工作流与OCIO-ACES全链路.md) · [采样与显存](Render/03-Redshift采样、追踪深度、内存与提速优化.md) · [灯光](Render/05-Redshift灯光、体积雾与ObjectTag-Matte合成.md) · [材质](Render/06-Redshift节点编辑器与StandardMaterial材质全解.md) · [AOV 与 EXR](Render/07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md) · [Octane](Render/08-Octane渲染管线与C4D工作流.md) · [Painter](Render/09-Substance3DPainter材质绘制与PBR贴图管线.md) |
 
 ## 按问题查阅

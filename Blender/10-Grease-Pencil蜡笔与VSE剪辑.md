@@ -1,4 +1,4 @@
-[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
+[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01A-Blender快捷键速查.md)
 
 # 10 · Grease Pencil 3.0 蜡笔与 VSE 视频剪辑（详尽版）
 
