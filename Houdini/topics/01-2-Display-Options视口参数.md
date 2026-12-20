@@ -109,27 +109,27 @@ Tint Backfaces  着色背面 对背面多边形进行着色，以便于将它们
 
 Markers  标记
 
-Draw small boxes showing the vertex locations. Draws the vertices slightly offset inward on the polygon face so you can tell the vertices apart from each other and the point. Unselected vertices are hollow, and selected vertices are filled. 绘制显示顶点位置的小框。在多边形面上绘制略微向内偏移的顶点，以便您可以区分顶点彼此和点。未选定的顶点是空心的，而选定的顶点是填充的。
+绘制显示顶点位置的小框。在多边形面上绘制略微向内偏移的顶点，以便您可以区分顶点彼此和点。未选定的顶点是空心的，而选定的顶点是填充的。
 
 Numbers  数字
 
-Draw the vertex number next to the vertex location. Draws numbers for vertices of different polygons in slightly different shades, to make them easier to tell apart. 在顶点位置旁边绘制顶点编号。为不同多边形的顶点绘制数字，其阴影略有不同，以便于区分。
+在顶点位置旁边绘制顶点编号。为不同多边形的顶点绘制数字，其阴影略有不同，以便于区分。
 
 Normals  法线
 
-Draw the vertex normal direction (if the vertex has a normal attribute) as a small line from the vertex marker’s location. Draws normals for vertices of different polygons in slightly different shades, to make them easier to tell apart. You can change the line length using the <strong>Normal scale</strong> option on the <strong>Guides</strong> tab. 将顶点法线方向（如果顶点具有法线属性）绘制为从顶点标记位置开始的一条小线。为不同多边形的顶点绘制法线，使其阴影略有不同，以便于区分。您可以使用 Normal scale 选项更改线条长度 参考线 选项卡。
+将顶点法线方向（如果顶点具有法线属性）绘制为从顶点标记位置开始的一条小线。为不同多边形的顶点绘制法线，使其阴影略有不同，以便于区分。您可以使用 Normal scale 选项更改线条长度 参考线 选项卡。
 
 UV coords  UV 坐标
 
-Draw each vertex’s UV texture coordinates next to the vertex marker location. 在顶点标记位置旁边绘制每个顶点的 UV 纹理坐标。
+在顶点标记位置旁边绘制每个顶点的 UV 纹理坐标。
 
 UV Backfaces  UV 背面
 
-In UV viewports, change the fill color of back-facing polygons to make it easy to tell them apart from front-facing polygons. 在 UV 视口中，更改背面多边形的填充颜色，以便于将它们与正面多边形区分开来。
+在 UV 视口中，更改背面多边形的填充颜色，以便于将它们与正面多边形区分开来。
 
 UV Overlap  UV 重叠
 
-In UV viewports, change the fill color of regions where multiple primitives overlap. 在 UV 视口中，更改多个基本体重叠的区域的填充颜色。
+在 UV 视口中，更改多个基本体重叠的区域的填充颜色。
 
 <a name="s-f703b1316"></a>
 
@@ -233,29 +233,29 @@ Note 注意
 
 Crop Render images to Camera Aspect 将渲染图像裁剪到摄像机纵横比
 
-When looking through a camera in LOPs, render delegates can render to the full viewport area or only the area within the camera frustum. If enabled, a fixed resolution applied to the image so that panning and zooming in 2D does not change it or restart the render. 在 LOP 中通过摄像机查看时，渲染代理可以渲染到整个视口区域或仅渲染到摄像机视锥体内的区域。如果启用，则对图像应用固定分辨率，以便在 2D 中平移和缩放不会更改图像或重新启动渲染。
+在 LOP 中通过摄像机查看时，渲染代理可以渲染到整个视口区域或仅渲染到摄像机视锥体内的区域。如果启用，则对图像应用固定分辨率，以便在 2D 中平移和缩放不会更改图像或重新启动渲染。
 
 Revert to Renderer Defaults 还原为渲染器默认值
 
-Reset all the renderer settings above to their default values. 将上述所有渲染器设置重置为其默认值。
+将上述所有渲染器设置重置为其默认值。
 
 Image Resolution  图像分辨率
 
-Specify what determines the image resolution when required by <strong>Crop Render Images to Camera Aspect</strong> or the <strong>Image</strong> viewport. Viewport Size 指定 Crop Render Images to Camera Aspect 或 Image 视区需要时确定图像分辨率的内容。视口大小
+Viewport Size 指定 Crop Render Images to Camera Aspect 或 Image 视区需要时确定图像分辨率的内容。视口大小
 
-Resolution of the camera frustum area within the viewport. 视区中摄像机视锥体区域的分辨率。
+视区中摄像机视锥体区域的分辨率。
 
 Render Settings Prim  渲染设置图元
 
-Take the resolution from the current <strong>Render Settings Primitive</strong>. If there isn’t a current primitive, use the <strong>Viewport Size</strong> instead. 从当前 Render Settings Primitive 中获取分辨率。如果没有当前基本体，请改用 Viewport Size （视区大小）。
+从当前 Render Settings Primitive 中获取分辨率。如果没有当前基本体，请改用 Viewport Size （视区大小）。
 
 Fixed Size  固定大小
 
-Specify a resolution in the next parameter. This can only be used in the <strong>Image</strong> viewport. 在下一个参数中指定分辨率。这只能在 Image 视区中使用。
+在下一个参数中指定分辨率。这只能在 Image 视区中使用。
 
-The resolution from any of these sources can then be scaled down by fractions, from full resolution to 1/16. 然后，这些来源中的任何一个的分辨率都可以按分数缩小，从全分辨率到 1/16。
+然后，这些来源中的任何一个的分辨率都可以按分数缩小，从全分辨率到 1/16。
 
-The <strong>Image</strong> viewport displays the renderer output in much the same way as <strong>MPlay</strong> or the <strong>Render View</strong> - as a 2D image with specific resolution. You can zoom in to inspect individual pixels and select an area of interest to speed up rendering (LMB drag in the view state). 3D navigation is not available in this viewport mode, so viewing through cameras is recommended. All 3D handles, guides, grids, and selections are also not displayed for a clear view of the image. Image （图像） 视口以与 MPlay 或 Render View （渲染视图） 大致相同的方式显示渲染器输出 - 作为具有特定分辨率的 2D 图像。你可以放大以检查单个像素，并选择感兴趣的区域以加快渲染速度（LMB 在视图状态中拖动）。3D 导航在此视口模式下不可用，因此建议通过摄像机查看。也不会显示所有 3D 手柄、参考线、网格和选区，以便清晰地查看图像。
+Image （图像） 视口以与 MPlay 或 Render View （渲染视图） 大致相同的方式显示渲染器输出 - 作为具有特定分辨率的 2D 图像。你可以放大以检查单个像素，并选择感兴趣的区域以加快渲染速度（LMB 在视图状态中拖动）。3D 导航在此视口模式下不可用，因此建议通过摄像机查看。也不会显示所有 3D 手柄、参考线、网格和选区，以便清晰地查看图像。
 
 <a name="s-974b19632"></a>
 
@@ -406,19 +406,19 @@ Wire Blend
 
 Interior Wire Alpha  内部线 Alpha
 
-The visibility of “interior” wireframes (such as inside tetrahedrons), from 0 (not visible) to 1 (drawn the same as exterior wireframe). “内部”线框 （例如内部四面体） 的可见性，从 0 （不可见） 到 1 （与外部线框绘制相同）。
+“内部”线框 （例如内部四面体） 的可见性，从 0 （不可见） 到 1 （与外部线框绘制相同）。
 
 Shade Open Curves  对开放曲线进行着色
 
-Apply lighting to curves. This is useful when using curves to represent hair. 将光照应用于曲线。这在使用曲线表示头发时非常有用。
+将光照应用于曲线。这在使用曲线表示头发时非常有用。
 
 Select wireframe surfaces as if solid 选择线框曲面，就像实体一样
 
-Lets you select surfaces in wireframe mode by clicking where the surface would be if it was drawn. 允许您通过单击绘制曲面时所在的位置来选择线框模式下的曲面。
+允许您通过单击绘制曲面时所在的位置来选择线框模式下的曲面。
 
 Wire over packed geometry 在填充几何体上布线
 
-Show polygon outlines on meshes in packed geometry when drawing a wire-over-shaded mode. Disabling this hides the outlines on packed geometry, making meshes appear as a single shape, which packed geometry technically is. 在绘制 wire-over-shaded 模式时，在紧缩几何体中的网格上显示多边形轮廓。禁用此选项将隐藏紧缩几何体上的轮廓，使网格显示为单个形状，而紧缩几何体在技术上就是这样。
+在绘制 wire-over-shaded 模式时，在紧缩几何体中的网格上显示多边形轮廓。禁用此选项将隐藏紧缩几何体上的轮廓，使网格显示为单个形状，而紧缩几何体在技术上就是这样。
 
 <a name="s-65839c81c"></a>
 
@@ -426,47 +426,47 @@ Show polygon outlines on meshes in packed geometry when drawing a wire-over-shad
 
 Display particles  显示粒子
 
-How Houdini draws particles and disconnected points. Houdini 如何绘制粒子和断开连接的点。
+Houdini 如何绘制粒子和断开连接的点。
 
 Point  点
 
-Draw points as uniform dots, controlled by <strong>Point Size</strong> (in pixels). In this mode, close and far points are drawn at the same size. 将点绘制为均匀的点，由 Point Size （以像素为单位） 控制。在此模式下，近距离点和远点以相同的大小绘制。
+将点绘制为均匀的点，由 Point Size （以像素为单位） 控制。在此模式下，近距离点和远点以相同的大小绘制。
 
 Pixel  像素
 
-Draw points as single pixels. This may be useful for very dense particle simulations. 将点绘制为单个像素。这对于非常密集的粒子模拟可能很有用。
+将点绘制为单个像素。这对于非常密集的粒子模拟可能很有用。
 
 Line  线
 
-Draw particles as streaks. This only affects particles (disconnected points are drawn as dots). 将粒子绘制为条纹。这仅影响粒子（断开连接的点绘制为点）。
+将粒子绘制为条纹。这仅影响粒子（断开连接的点绘制为点）。
 
 Disc  碟片
 
-Draw particles as filled circles, with the radius controlled by <strong>Disc size</strong> (in world space units). In this mode, particles are drawn as actual geometry, so closer particles appear bigger than far particles. This only affects particles (disconnected points are drawn as dots). 将粒子绘制为实心圆，半径由 Disc size（圆盘大小）控制（以世界空间单位为单位）。在此模式下，粒子被绘制为实际几何体，因此较近的粒子看起来比较远的粒子大。这仅影响粒子（断开连接的点绘制为点）。
+将粒子绘制为实心圆，半径由 Disc size（圆盘大小）控制（以世界空间单位为单位）。在此模式下，粒子被绘制为实际几何体，因此较近的粒子看起来比较远的粒子大。这仅影响粒子（断开连接的点绘制为点）。
 
 Lit Spheres  光照球体
 
-Draw particles as spheres which are lit by the lights in the scene and respect material properties. 将粒子绘制为由场景中的灯光照亮的球体，并遵循材质属性。
+将粒子绘制为由场景中的灯光照亮的球体，并遵循材质属性。
 
 Display Sprites  显示 Sprite
 
-If particles have sprite attributes (see the [Sprite node](https://www.sidefx.com/docs/houdini/nodes/dop/popsprite.html "A POP node that sets the sprite display for particles.")), draw the sprite image at the particle location. 如果粒子具有 sprite 属性（请参阅 Sprite 节点），请在粒子位置绘制 sprite 图像。
+如果粒子具有 sprite 属性（请参阅 Sprite 节点），请在粒子位置绘制 sprite 图像。
 
 Point Size  磅值
 
-The size (in pixels) of particle and unconnected points, when <strong>Display particles</strong> is “Point”. 当 Display particles （显示粒子） 为 “Point” 时，粒子和未连接点的大小 （以像素为单位）。
+当 Display particles （显示粒子） 为 “Point” 时，粒子和未连接点的大小 （以像素为单位）。
 
 Disc Size  光盘尺寸
 
-The size (in Houdini units), of the filled circles, when <strong>Display particles</strong> is “Disc”. 当 Display particles （显示粒子） 为 “Disc” （圆盘） 时，实心圆的大小 （以 Houdini 单位为单位）。
+当 Display particles （显示粒子） 为 “Disc” （圆盘） 时，实心圆的大小 （以 Houdini 单位为单位）。
 
 Orient Discs/Sprites to N 将光盘/精灵定向到 N
 
-When <strong>Display particles</strong> is “Disc” or “Sprite”, this orients the discs with the particle’s normal. If the particle doesn’t have a normal, it uses the particle’s velocity. 当 Display particles 为 “Disc” 或 “Sprite” 时，这将使光盘的方向与粒子的法线相符。如果粒子没有法线，则使用粒子的速度。
+当 Display particles 为 “Disc” 或 “Sprite” 时，这将使光盘的方向与粒子的法线相符。如果粒子没有法线，则使用粒子的速度。
 
 Sprite Texture Limit  Sprite 纹理限制
 
-The minimum and maximum display size of a [sprite](https://www.sidefx.com/docs/houdini/nodes/pop/sprite.html) texture. Sprite 纹理的最小和最大显示大小。
+Sprite 纹理的最小和最大显示大小。
 
 <a name="s-353c479e4"></a>
 
@@ -474,13 +474,13 @@ The minimum and maximum display size of a [sprite](https://www.sidefx.com/docs/h
 
 Point Instancing  点实例化
 
-Use OpenGL point instancing to replace the points of [Instance objects](https://www.sidefx.com/docs/houdini/nodes/obj/instance.html "Instance Objects can instance other geometry, light, or even subnetworks of objects.") (and any other objects with the proper instancing properties) with the instanced geometry in the viewport. See [instancing](https://www.sidefx.com/docs/houdini/copy/instancing.html) for more information. 使用 OpenGL 点实例化将实例对象的点（以及具有适当实例化属性的任何其他对象）替换为视区中的实例化几何体。有关更多信息，请参阅 实例化 。
+使用 OpenGL 点实例化将实例对象的点（以及具有适当实例化属性的任何其他对象）替换为视区中的实例化几何体。有关更多信息，请参阅 实例化 。
 
-To increase viewport performance, you can lower the percentage of the total number of points that are replaced with referenced geometry. For example, setting it to `50` will only replace half the points with the instanced geometry. The other half will instance the <strong>Stand-in geometry</strong>. 要提高视口性能，可以降低替换为引用几何体的点总数的百分比。例如，将其设置为 50 只会将一半的点替换为实例化几何体。另一半将实例化 Stand-in 几何体。
+要提高视口性能，可以降低替换为引用几何体的点总数的百分比。例如，将其设置为 50 只会将一半的点替换为实例化几何体。另一半将实例化 Stand-in 几何体。
 
 Stand-In Geometry  替代几何体
 
-What to draw for points that can’t be replaced with the referenced geometry (when the <strong>Point Instancing</strong> percentage is less than 100, or the number of points to instance exceeds the <strong>Instancing Limit</strong>). “Display off” draws nothing, “Location marker” draws a dot, and “Bounding box” draws the bounding box of the referenced geometry. 为无法替换为引用几何体的点绘制什么（当 Point Instancing 百分比小于 100 或要实例的点数超过 Instancing Limit 时）。“Display off” 不绘制任何内容，“Location marker” 绘制一个点，“Bounding box” 绘制引用几何体的边界框。
+为无法替换为引用几何体的点绘制什么（当 Point Instancing 百分比小于 100 或要实例的点数超过 Instancing Limit 时）。“Display off” 不绘制任何内容，“Location marker” 绘制一个点，“Bounding box” 绘制引用几何体的边界框。
 
 <a name="s-86ccb54c8"></a>
 
@@ -488,39 +488,39 @@ What to draw for points that can’t be replaced with the referenced geometry (w
 
 Auto Generate Normals  自动生成法线
 
-The type of normal to generate when no normals exist on the geometry. 当几何体上不存在法线时要生成的法线类型。
+当几何体上不存在法线时要生成的法线类型。
 
 Point Normals  点法线
 
-Normals are generated on points, which is fast but cannot visualize cusps on sharp edges (such as boxes). 法线是在点上生成的，这很快，但无法在锐边（如框）上可视化尖点。
+法线是在点上生成的，这很快，但无法在锐边（如框）上可视化尖点。
 
 Vertex Normals  顶点法线
 
-Normals are generated on vertices which can visualize sharp edges. The surface will be smoothly shaded as long as the angle between two polygons is less than the cusp angle (below). Vertex normals are slower to generate and display than point normals. 法线是在可以显示锐边的顶点上生成的。只要两个多边形之间的角度小于尖锐角度（下图），表面就会平滑着色。顶点法线的生成和显示速度比点法线慢。
+法线是在可以显示锐边的顶点上生成的。只要两个多边形之间的角度小于尖锐角度（下图），表面就会平滑着色。顶点法线的生成和显示速度比点法线慢。
 
 Cusp Angle
 
-The angle, in degrees, at which the surface stops smoothly shading and instead creates a cusp. The angle is measured between neighboring polygons. This has no effect if <strong>Point Normals</strong> are auto-generated. 表面停止平滑着色并创建尖点的角度（以度为单位）。该角度是在相邻多边形之间测量的。如果自动生成 Point Normals，则这不起作用。
+表面停止平滑着色并创建尖点的角度（以度为单位）。该角度是在相邻多边形之间测量的。如果自动生成 Point Normals，则这不起作用。
 
 Vertex Normal Limit  顶点法线限制
 
-The upper limit, in millions of polygons, where normal auto-generation will switch from <strong>Vertex Normals</strong> to <strong>Point Normals</strong>. Large models often take too long to generate vertex normals and display speed is affected as well. In this case, it is better to use a [Normal SOP](https://www.sidefx.com/docs/houdini/nodes/sop/normal.html "Computes surface normal attribute.") to generate vertex normals on the geometry if vertex normals are desired, rather than have the viewport continually recalculate them. 上限（以数百万个多边形为单位），其中法线自动生成将从 Vertex Normals 切换到 Point Normals。大型模型通常需要很长时间才能生成顶点法线，并且显示速度也会受到影响。在这种情况下，如果需要顶点法线，最好使用 Normal SOP 在几何体上生成顶点法线，而不是让视区不断重新计算它们。
+上限（以数百万个多边形为单位），其中法线自动生成将从 Vertex Normals 切换到 Point Normals。大型模型通常需要很长时间才能生成顶点法线，并且显示速度也会受到影响。在这种情况下，如果需要顶点法线，最好使用 Normal SOP 在几何体上生成顶点法线，而不是让视区不断重新计算它们。
 
 Auto Generate Tangents  自动生成切线
 
-If tangent-space normal maps are used in a material, the viewer requires that tangents are present. It can auto-generate them if they don’t exist in the geometry. The material may have artifacts if the tangents used to generate the tangent space normal map don’t match the tangents generated by the viewer method. 如果在材质中使用切线空间法线贴图，则查看器要求存在切线。如果几何体中不存在它们，它可以自动生成它们。如果用于生成切线空间法线贴图的切线与 viewer 方法生成的切线不匹配，则材质可能存在瑕疵。
+如果在材质中使用切线空间法线贴图，则查看器要求存在切线。如果几何体中不存在它们，它可以自动生成它们。如果用于生成切线空间法线贴图的切线与 viewer 方法生成的切线不匹配，则材质可能存在瑕疵。
 
 MikkT  米克T
 
-Uses the MikkT algorithm to generate a uniform tangent space. This is a good tangent space but is very slow to generate, especially if the geometry is deforming. 使用 MikkT 算法生成均匀的切线空间。这是一个很好的切线空间，但生成速度非常慢，尤其是在几何体变形时。
+使用 MikkT 算法生成均匀的切线空间。这是一个很好的切线空间，但生成速度非常慢，尤其是在几何体变形时。
 
 Fast  快
 
-Uses a fast implementation taken from the Polyframe SOP (Two Edges). 使用从 Polyframe SOP （Two Edges） 获取的快速实现。
+使用从 Polyframe SOP （Two Edges） 获取的快速实现。
 
 Disable  禁用
 
-Don’t generate tangents. Disable normal mapping for tangent space normal maps. 不生成切线。禁用切线空间法线贴图的法线贴图。
+不生成切线。禁用切线空间法线贴图的法线贴图。
 
 <a name="s-bb210a2fc"></a>
 
@@ -845,45 +845,45 @@ Houdini 会在光源的位置、方向或投影发生变化时重新计算光源
 
 Use Materials  使用材质
 
-Color objects in the view using their assigned materials. When this is off, Houdini draws objects using the <strong>Default Diffuse</strong>, <strong>Default Specular</strong>, <strong>Default Ambient</strong>, and <strong>Default Emission</strong> below. 使用指定的材质为视图中的对象着色。关闭此选项后，Houdini 会使用下面的 Default Diffuse、Default Specular、Default Ambient 和 Default Emission 来绘制对象。
+使用指定的材质为视图中的对象着色。关闭此选项后，Houdini 会使用下面的 Default Diffuse、Default Specular、Default Ambient 和 Default Emission 来绘制对象。
 
 Show Geometry Color  显示几何体颜色
 
-The `Cd` attribute on geometry is multiplied into the material color when this is on. 启用此选项后，几何体上的 Cd 属性将乘以材质颜色。
+启用此选项后，几何体上的 Cd 属性将乘以材质颜色。
 
 Transparency  透明度
 
-Draw objects with per-pixel alpha, texture maps with alpha, or material transparency using alpha blending. When this is off, Houdini draws any pixels with non-zero alpha as opaque. 使用 Alpha 混合绘制具有逐像素 Alpha 的对象、具有 Alpha 的纹理贴图或使用材质透明度。关闭此选项后，Houdini 会将任何具有非零 Alpha 的像素绘制为不透明像素。
+使用 Alpha 混合绘制具有逐像素 Alpha 的对象、具有 Alpha 的纹理贴图或使用材质透明度。关闭此选项后，Houdini 会将任何具有非零 Alpha 的像素绘制为不透明像素。
 
 Cutout  剪影
 
-Transparent objects are rendered as opaque if the alpha is greater than zero. This doesn’t require an additional pass or blending, and is well suited to rendering billboards. 如果 Alpha 大于零，则透明对象将呈现为不透明。这不需要额外的通道或混合，非常适合渲染公告板。
+如果 Alpha 大于零，则透明对象将呈现为不透明。这不需要额外的通道或混合，非常适合渲染公告板。
 
 Low  低
 
-Transparent objects are only sorted by object order. Overlapping surfaces within an object may be rendered incorrectly, unless objects are sorted manually in the scene hierarchy list or a [Sort SOP](https://www.sidefx.com/docs/houdini/nodes/sop/sort.html "Reorders points and primitives in different ways, including randomly.") is used at the end of the object’s geometry network. 透明对象仅按对象顺序排序。对象中的重叠曲面可能无法正确渲染，除非在场景层次结构列表中手动对对象进行排序，或者在对象的几何体网络末尾使用 Sort SOP。
+透明对象仅按对象顺序排序。对象中的重叠曲面可能无法正确渲染，除非在场景层次结构列表中手动对对象进行排序，或者在对象的几何体网络末尾使用 Sort SOP。
 
 Medium  中等
 
-Transparent objects are sorted per-pixel, producing a more realistic display of complex transparent objects. 透明对象按像素排序，从而更逼真地显示复杂的透明对象。
+透明对象按像素排序，从而更逼真地显示复杂的透明对象。
 
 High  高
 
-Transparent objects are sorted per-pixel and are shadowed, if shadows are enabled. More render passes are used to resolve transparent layering issues, if they are needed. 透明对象按像素排序，如果启用了阴影，则会产生阴影。如果需要，可以使用更多的渲染过程来解决透明分层问题。
+透明对象按像素排序，如果启用了阴影，则会产生阴影。如果需要，可以使用更多的渲染过程来解决透明分层问题。
 
 Displacement  位移
 
-Draw geometry with materials that have a displacement map as displaced surfaces using adaptive tessellation. This may cause a reduction in performance, which can be adjusted with the <strong>Level</strong> slider. 使用自适应细分绘制具有置换贴图的材质的几何体作为置换表面。这可能会导致性能降低，这可以通过 Level 滑块进行调整。
+使用自适应细分绘制具有置换贴图的材质的几何体作为置换表面。这可能会导致性能降低，这可以通过 Level 滑块进行调整。
 
-OpenGL 4.0 is required for this feature. This option will be disabled if OpenGL 4.0 is not available. 此功能需要 OpenGL 4.0。如果 OpenGL 4.0 不可用，则此选项将被禁用。
+此功能需要 OpenGL 4.0。如果 OpenGL 4.0 不可用，则此选项将被禁用。
 
 Level  水平
 
-Lower values produce fewer tessellated triangles, resulting better performance but lower quality results. Values greater than one produce more triangles than recommended by the adaptive tessellation, up to the OpenGL tessellation limit which is hardware-dependent. 值越低，生成的镶嵌三角形越少，性能越好，但结果质量越低。大于 1 的值生成的三角形数超过自适应分割建议的三角形，最高可达 OpenGL 分割限制，具体取决于硬件。
+值越低，生成的镶嵌三角形越少，性能越好，但结果质量越低。大于 1 的值生成的三角形数超过自适应分割建议的三角形，最高可达 OpenGL 分割限制，具体取决于硬件。
 
 Tip 提示
 
-Displacement should be turned off when attempting to select edges or polygons on a surface with a displacement material. Selection does not take the displacement into account so it will be difficult to accurately select components with displacement on. 尝试在具有置换材质的曲面上选择边或多边形时，应关闭置换。选择时不考虑位移，因此很难准确选择启用了位移的组件。
+尝试在具有置换材质的曲面上选择边或多边形时，应关闭置换。选择时不考虑位移，因此很难准确选择启用了位移的组件。
 
 <a name="s-47f8dfc11"></a>
 
@@ -891,45 +891,45 @@ Displacement should be turned off when attempting to select edges or polygons on
 
 Material  材料
 
-Selects the type of material used when the default material is applied to geometry (no material is assigned). Simple 选择将默认材质应用于几何体时使用的材质类型（未分配材质）。简单
+Simple 选择将默认材质应用于几何体时使用的材质类型（未分配材质）。简单
 
-An untextured material with variable roughness and color settings for diffuse, specular, emission, and ambient values. 一种无纹理的材质，具有可变的粗糙度和颜色设置，用于漫反射、镜面反射、发射和环境值。
+一种无纹理的材质，具有可变的粗糙度和颜色设置，用于漫反射、镜面反射、发射和环境值。
 
 MatCap  垫帽
 
-A material that uses a MatCap texture (Material Capture) to define the lighting and shading of the surface rather than the lights in the scene. 一种材质，它使用 MatCap 纹理 （Material Capture） 来定义表面的照明和着色，而不是场景中的灯光。
+一种材质，它使用 MatCap 纹理 （Material Capture） 来定义表面的照明和着色，而不是场景中的灯光。
 
 Diffuse  弥漫 性
 
-Diffuse color to use for surfaces that have no material. 用于没有材质的表面的漫反射颜色。
+用于没有材质的表面的漫反射颜色。
 
 Specular  镜面
 
-Specular color to use for surfaces that have no material. 用于没有材质的表面的镜面反射颜色。
+用于没有材质的表面的镜面反射颜色。
 
 Ambient  氛围
 
-Ambient color to use for surfaces that have no material. 用于没有材质的表面的环境光颜色。
+用于没有材质的表面的环境光颜色。
 
 Emission  排放
 
-Emission color for surfaces that have no material. This produces a constant shading effect. 没有材质的曲面的发光颜色。这将产生恒定的着色效果。
+没有材质的曲面的发光颜色。这将产生恒定的着色效果。
 
 Diffuse Rough  漫反射粗糙
 
-Diffuse roughness to use for surfaces that have no material. 用于没有材质的表面的漫反射粗糙度。
+用于没有材质的表面的漫反射粗糙度。
 
 Specular Rough
 
-Specular roughness to use for surfaces that have no material. 用于没有材质的表面的镜面粗糙度。
+用于没有材质的表面的镜面粗糙度。
 
 MatCap Texture  MatCap 纹理
 
-The file path to a Material Capture (MatCap) texture for the MatCap default material. A MatCap texture encodes lighting and shading information, much like a lat-long environment map. MatCap 默认材质的材质捕获 （MatCap） 纹理的文件路径。MatCap 纹理对光照和着色信息进行编码，这与纬度和环境贴图非常相似。
+MatCap 默认材质的材质捕获 （MatCap） 纹理的文件路径。MatCap 纹理对光照和着色信息进行编码，这与纬度和环境贴图非常相似。
 
 Intensity  强度
 
-The intensity multiplier for a MatCap texture. MatCap 纹理的强度乘数。
+MatCap 纹理的强度乘数。
 
 <a name="s-ab56ce02e"></a>
 
@@ -937,47 +937,47 @@ The intensity multiplier for a MatCap texture. MatCap 纹理的强度乘数。
 
 Apply Material Stylesheets 应用 Material 样式表
 
-Evaluate and apply material assignments and overrides based on material stylesheets affecting the object and geometry. When disabled, the effects of any stylesheets will not be scene but the scene may update and draw faster. 根据影响对象和几何图形的材料样式表评估和应用材料指定和替代。禁用后，任何样式表的效果都不会是 scene，但 scene 可能会更新和绘制得更快。
+根据影响对象和几何图形的材料样式表评估和应用材料指定和替代。禁用后，任何样式表的效果都不会是 scene，但 scene 可能会更新和绘制得更快。
 
 Apply Per-primitive Stylesheets Apply Per-primitive 样式表
 
-Allow material stylesheets to be evaluated on a per-primitive basis when applied to geometry. When off, only the object assignment is used. 允许将材质样式表应用于几何图形时，基于每个基元进行评估。关闭时，仅使用对象分配。
+允许将材质样式表应用于几何图形时，基于每个基元进行评估。关闭时，仅使用对象分配。
 
 Apply Stylesheets to Packed Geometry 将样式表应用于 Packed Geometry
 
-Allow material stylesheets to be applied to portions of geometry that is packed inside a packed primitive. When off, only the packed primitive assignment or object assignment will be used. 允许将材质样式表应用于打包在打包基元内的几何体部分。关闭时，将仅使用打包的 primitive assignment 或 object assignment。
+允许将材质样式表应用于打包在打包基元内的几何体部分。关闭时，将仅使用打包的 primitive assignment 或 object assignment。
 
 Use Material Overrides  使用材质覆盖
 
-Allow material overrides from material stylesheets or the `material_override` attribute. When off, material overrides are ignored. 允许从材质样式表或 material_override 属性进行材质覆盖。禁用时，将忽略材质覆盖。
+允许从材质样式表或 material_override 属性进行材质覆盖。禁用时，将忽略材质覆盖。
 
 Single Object Material Limit 单个对象材质限制
 
-The maximum number of materials and material variants allowed to be assigned to a single object by material stylesheets, overrides, or `shop_materialpath` attribute. When this is exceeded, the remaining primitives will be assigned either the default material, object material, or the packed primitive material. A note is made of this in the viewport information button on the right toolbar. 允许通过材质样式表、覆盖或shop_materialpath属性分配给单个对象的材质和材质变体的最大数量。超过此值时，将为其余基本体分配默认材质、对象材质或打包的基本体材质。在右侧工具栏上的 viewport information 按钮中对此进行了注释。
+允许通过材质样式表、覆盖或shop_materialpath属性分配给单个对象的材质和材质变体的最大数量。超过此值时，将为其余基本体分配默认材质、对象材质或打包的基本体材质。在右侧工具栏上的 viewport information 按钮中对此进行了注释。
 
 Material Assignments  材质分配
 
-Limit when material assignments are updated, as this can be expensive. 限制更新材质分配的时间，因为这可能会很昂贵。
+限制更新材质分配的时间，因为这可能会很昂贵。
 
 Always Update  始终更新
 
-Update whenever material assignments need to be updated. 每当需要更新材质分配时更新。
+每当需要更新材质分配时更新。
 
 Disable during Playback  播放期间禁用
 
-Update when material assignments need to be updated unless Houdini is playing or scrubbing. 当需要更新素材分配时更新，除非 Houdini 正在播放或拖动。
+当需要更新素材分配时更新，除非 Houdini 正在播放或拖动。
 
 Manual  手动
 
-Do not update unless <strong>Update Materials</strong> is manually clicked. 除非手动单击“更新材质”，否则不要更新。
+除非手动单击“更新材质”，否则不要更新。
 
 Interactively Update Materials 交互式更新材质
 
-Update materials when they change. When disabled, changes to the materials themselves will not be reflected in the viewport unless <strong>Update Materials</strong> is pressed. 在材质更改时更新材质。禁用后，对材质本身的更改不会反映在视口中，除非按下 Update Materials （更新材质）。
+在材质更改时更新材质。禁用后，对材质本身的更改不会反映在视口中，除非按下 Update Materials （更新材质）。
 
 Update Materials  更新材质
 
-Forcibly update all material assignments, stylesheets, and materials. This is useful for stylesheets with external script files when those files change (they are not monitored for changes), or when automatic updates have been disabled. 强制更新所有材料分配、样式表和材料。这对于带有外部脚本文件的样式表非常有用，当这些文件发生更改时（它们不会受到更改的监控），或者当自动更新已被禁用时。
+强制更新所有材料分配、样式表和材料。这对于带有外部脚本文件的样式表非常有用，当这些文件发生更改时（它们不会受到更改的监控），或者当自动更新已被禁用时。
 
 <a name="s-bb205e43d"></a>
 
@@ -1030,58 +1030,57 @@ Note 注意
 
 Volumetric Fog  体积雾
 
-Simulates volumetric lighting/shadows through a single volume, aligned to the camera frustum. Where uniform fog is a post-processing pixel effect, volumetric fog simulates an actual volume, with the lights and geometry in the scene creating light rays and shadow shafts. 通过单个体积模拟体积光照/阴影，与摄像机视锥体对齐。均匀雾是后处理像素效果，而体积雾是模拟实际体积，场景中的灯光和几何体会产生光线和阴影轴。
+通过单个体积模拟体积光照/阴影，与摄像机视锥体对齐。均匀雾是后处理像素效果，而体积雾是模拟实际体积，场景中的灯光和几何体会产生光线和阴影轴。
 
-You must have [high quality lighting](https://www.sidefx.com/docs/houdini/basics/view.html#display_toolbar) turned on in the viewer to see this effect. 您必须在查看器中打开高质量照明才能看到此效果。
+您必须在查看器中打开高质量照明才能看到此效果。
 
 Tip 提示
 
-You can control volumetric fog display using the ![Volumetric Fog  体积雾](../../media/f5e55f194bda33.svg)
-RMB menu on the ![Volumetric Fog  体积雾](../../media/e7579494a6961f.svg) High Quality Lighting button on the \[display toolbar||/basics/view#display\_toolbar\] on the right side of the viewer. 您可以使用   \[显示工具栏||/basics/view#display_toolbar\] 的查看器右侧。
+可通过查看器右侧显示工具栏上的 ![Volumetric Fog  体积雾](../../media/f5e55f194bda33.svg) / ![Volumetric Fog  体积雾](../../media/e7579494a6961f.svg) `High Quality Lighting` 按钮右键菜单控制体积雾显示。
 
-This is only available if the GPU and operating system support OpenGL 4.4. 仅当 GPU 和操作系统支持 OpenGL 4.4 时，此选项才可用。
+仅当 GPU 和操作系统支持 OpenGL 4.4 时，此选项才可用。
 
 Mac 苹果电脑
 
-The volumetric fog effect is not currently supported on macOS. macOS 目前不支持体积雾效果。
+macOS 目前不支持体积雾效果。
 
 Note 注意
 
-Currently the volume created by this effect does not blend well with, and is not shadowed by, actual volume objects in the scene. This should be improved in a future version of Houdini. 目前，此效果创建的体积不能很好地与场景中的实际体积对象混合，并且不会被它们遮挡。这应该在 Houdini 的未来版本中得到改进。
+目前，此效果创建的体积不能很好地与场景中的实际体积对象混合，并且不会被它们遮挡。这应该在 Houdini 的未来版本中得到改进。
 
 Fog Color  雾颜色
 
-Tints the volume. You can use this to look it look more like smog, haze, or dust. 为体积着色。您可以使用它来使其看起来更像烟雾、阴霾或灰尘。
+为体积着色。您可以使用它来使其看起来更像烟雾、阴霾或灰尘。
 
 Density  密度
 
-Controls how dense the fog volume is. This is not the same as the density setting on a volume object (where `1` would be opaque). Instead it has a similar range to <strong>Density</strong> for uniform fog, generally from `1` to `100` for meter-scale scenes. This value is scale-dependent, so if you are working with, for example, a centimeter-scale scene you will need to adjust this value. 控制雾体积的密度。这与体积对象上的密度设置不同（其中 1 表示不透明）。相反，它与均匀雾的 Density 范围相似，对于米比例的场景，通常从 1 到 100。此值与比例相关，因此，如果您正在处理厘米比例的场景，则需要调整此值。
+控制雾体积的密度。这与体积对象上的密度设置不同（其中 1 表示不透明）。相反，它与均匀雾的 Density 范围相似，对于米比例的场景，通常从 1 到 100。此值与比例相关，因此，如果您正在处理厘米比例的场景，则需要调整此值。
 
 Quality  质量
 
-This controls the resolution of the volume. Low quality is fast but coarse, Medium is a balance between performance and quality, and High and Very High quality are more accurate but much slower. 这将控制音量的分辨率。“低质量”表示快速但粗糙，“中等”表示性能和质量之间的平衡，“高”和“非常高”质量更准确，但速度要慢得多。
+这将控制音量的分辨率。“低质量”表示快速但粗糙，“中等”表示性能和质量之间的平衡，“高”和“非常高”质量更准确，但速度要慢得多。
 
 Opacity  不透明度
 
-An additional scale factor on the final fog result to make it heavier (greater than `1.0`) or lighter (less than `1.0`). 最终雾化结果上的附加比例因子，使其更重（大于 1.0）或更轻（小于 1.0）。
+最终雾化结果上的附加比例因子，使其更重（大于 1.0）或更轻（小于 1.0）。
 
 Depth Range  深度范围
 
-The portion of the view frustum that will have lit fog, in <em>Houdini distance units from the camera</em>. Set this so the depth range is as tight as possible to the lights you want to light the fog. (This is to avoid wasting precision on areas without lights.) 视图视锥体中将点亮雾的部分，以 Houdini 距离单位表示。设置此选项，使深度范围尽可能紧密地接近要照亮雾的灯光。（这是为了避免在没有灯光的区域上浪费精度。
+视图视锥体中将点亮雾的部分，以 Houdini 距离单位表示。设置此选项使深度范围尽可能贴近要照亮雾的灯光，避免在没有灯光的区域浪费精度。
 
 Light Intensity  光强度
 
-This effect uses the (rendered) light intensity of the scene lights by default. However, physically correct lighting may look too subtle or too blown out in OpenGL. This is a global scale on the intensity of the scene lights. The view will also look for a `gl_fogintensity` property on each light. If that property exists, it is used <em>instead of</em> this value. 默认情况下，此效果使用场景灯光的（渲染的）光强度。但是，在 OpenGL 中，物理上正确的光照可能看起来太微妙或太过夸张。这是场景灯光强度的全局比例。视图还将在每个光源上查找 gl_fogintensity 属性。如果该属性存在，则使用它而不是此值。
+默认情况下，此效果使用场景灯光的（渲染的）光强度。但是，在 OpenGL 中，物理上正确的光照可能看起来太微妙或太过夸张。这是场景灯光强度的全局比例。视图还将在每个光源上查找 gl_fogintensity 属性。如果该属性存在，则使用它而不是此值。
 
-The default for this scale is `1`. It may be useful to set this to `0`, so only the lights you specifically add the `gl_fogintensity` property to will affect the fog. 此比例的默认值为 1。将此设置为 0 可能很有用，因此只有您专门添加 gl_fogintensity 属性的灯光才会影响雾。
+此比例的默认值为 1。将此设置为 0 可能很有用，因此只有您专门添加 gl_fogintensity 属性的灯光才会影响雾。
 
 Light Scattering  光散射
 
-The first value controls the intensity of the lit fog when the light ray is parallel to the viewing direction. The second controls the intensity when the light ray is perpendicular to the viewing direction. 第一个值控制光线平行于观察方向时点亮的雾的强度。第二个选项控制光线垂直于观察方向时的强度。
+第一个值控制光线平行于观察方向时点亮的雾的强度。第二个选项控制光线垂直于观察方向时的强度。
 
-To reduce bright light blooms while still keeping god rays visible, lower the first value. 要减少明亮的光晕，同时仍保持圣光可见，请降低第一个值。
+要减少明亮的光晕，同时仍保持圣光可见，请降低第一个值。
 
-You can set this value per-light by adding the `gl_fogscattering` property to the light node. 您可以通过将 gl_fogscattering 属性添加到光源节点来按光源设置此值。
+您可以通过将 gl_fogscattering 属性添加到光源节点来按光源设置此值。
 
 <a name="s-94d4e26a3"></a>
 
@@ -1093,7 +1092,7 @@ Bloom  绽放
 
 Bloom Intensity  泛光强度（Bloom Intensity）
 
-Brighten or darken the blooms. 使花朵变亮或变暗。
+使花朵变亮或变暗。
 
 Bloom Threshold  泛光阈值（Bloom Threshold）
 
@@ -1120,7 +1119,7 @@ Node  节点
 这些选项控制栅格在正交视口中的显示。要在透视视口中显示网格，请使用 Guides（参考线）选项卡上的 XZ、XY 和 YZ Reference Plane（参考平面）选项。
 
 - Display Ortho Grid  显示正交栅格
-- Show a grid in orthographic viewports. 在正交视口中显示栅格。
+- 在正交视口中显示栅格。
 - Grid Offset  网格偏移
 
   栅格原点和世界空间原点之间的 X、Y 和 Z 距离。
@@ -1138,7 +1137,7 @@ Node  节点
 这些选项控制栅格在 UV 编辑器视口中的显示。
 
 - Display Reference Grid  显示参考栅格
-- Show a grid using the given <strong>Grid spacing</strong>. 使用给定的 Grid spacing 显示网格。
+- 使用给定的 Grid spacing 显示网格。
 - Grid Spacing  网格间距
 
   网格线之间的距离，以 UV 坐标值表示。
@@ -1388,7 +1387,7 @@ Node  节点
     始终显示剔除几何体的着色边界框，而不管主视口着色模式如何。
   - Current Shading Mode  当前着色模式
 
-    Use wireframe bounding boxes when the geometry is being wireframe, or shaded if the geometry is being drawn shaded. 当几何体为线框时，使用线框边界框，如果几何体绘制为阴影，则使用 shanished。
+    当几何体为线框时，使用线框边界框，如果几何体绘制为阴影，则使用 shanished。
 - Optimize Packed Geometry  优化填充几何体
 
   对打包的几何体执行一系列优化，使其显示速度更快。这样做的缺点是线框表示将不再与原始几何体的拓扑匹配，并且初始处理几何体所需的时间会稍长一些。
@@ -1419,7 +1418,7 @@ Single Bone Deform
 
 Disabled  禁用
 
-Always use full deformation (best quality). 始终使用完全变形 （最佳质量）。
+始终使用完全变形 （最佳质量）。
 
 Reduced LOD Agents Only  仅减少 LOD 代理
 
@@ -1427,23 +1426,23 @@ Reduced LOD Agents Only  仅减少 LOD 代理
 
 Always Enabled  始终启用
 
-Always use single bone deformation (fastest). 始终使用单骨骼变形 （最快）。
+始终使用单骨骼变形 （最快）。
 
 Wireframe Display  线框显示
 
-Agent rigs can be displayed in several ways when in wireframe mode. 在线框模式下，代理远程测试机组 （Agent Rig） 可以通过多种方式显示。
+在线框模式下，代理远程测试机组 （Agent Rig） 可以通过多种方式显示。
 
 Line  线
 
-Rig joints are connected with a line segment. This can be faster than the <strong>Bone</strong> display, depending on the graphics hardware. 装备关节通过线段连接。这可能比 Bone 显示更快，具体取决于图形硬件。
+装备关节通过线段连接。这可能比 Bone 显示更快，具体取决于图形硬件。
 
 Bone  骨
 
-Rig joints are connected with shaded bones (default). 装备关节与着色骨骼连接（默认）。
+装备关节与着色骨骼连接（默认）。
 
 Enable Blend Shapes  启用 Blend Shapes
 
-Turns on blend shape deformation for agent shapes at the primary level of detail. This can be turned off to improve performance. 在主要细节级别为代理形状启用混合变形。可以关闭此选项以提高性能。
+在主要细节级别为代理形状启用混合变形。可以关闭此选项以提高性能。
 
 <a name="s-66dddf671"></a>
 

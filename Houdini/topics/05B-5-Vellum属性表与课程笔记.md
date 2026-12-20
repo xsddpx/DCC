@@ -180,204 +180,190 @@ f@attractionweight  //关闭时粒子自然粘在一起的程度，零禁用聚�
 
 <a name="s-d27ec28d5"></a>
 
-#### Setup attributes
+#### 初始设置属性（Setup）
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `vector` | `materialuv` | (Point) Set by the[Planar Patch](https://www.sidefx.com/docs/houdini/nodes/sop/planarpatch.html "Creates a planar polygonal patch.")or[Planar Patch from Curve](https://www.sidefx.com/docs/houdini/nodes/sop/planarpatchfromcurves.html "Fills in a 2d curve network with triangles.")SOPs. Used to determine warp/woof directions for anistropy. |
-| `float` | `bend`,`stretch` | <strong>Scale by Attribute</strong>in[Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html "Configure constraints on geometry for the Vellum solvers.")defaults to these sorts to adjust the scale. Should be`0..1`, note exponential map. |
+| `vector` | `materialuv` | (Point) 由 [Planar Patch](https://www.sidefx.com/docs/houdini/nodes/sop/planarpatch.html) 或 [Planar Patch from Curve](https://www.sidefx.com/docs/houdini/nodes/sop/planarpatchfromcurves.html) 生成，用于确定布料各向异性的经纬方向。 |
+| `float` | `bend`, `stretch` | [Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html) 中 `Scale by Attribute` 默认读取的缩放属性（建议 `0..1`，按指数映射生效）。 |
 
 <a name="s-7c4bc986c"></a>
 
-#### Sim attributes: geometry
+#### 解算属性：几何体（Geometry）
 
-> 几何体也被视为粒子，因此所有 [POP 属性都](https://www.sidefx.com/docs/houdini/dopparticles/attributes.html)适用。
+> 几何体点同样被视为粒子，因此所有 [POP 属性](https://www.sidefx.com/docs/houdini/dopparticles/attributes.html)均适用。
 
 <a name="s-325333847"></a>
 
-##### Dynamics: parameters
+##### 动力学参数
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `float` | `dragnormal`,`dragtangent` | (Point) How much to scale wind effects when the face of the cloth is heading straight into the wind versus sliding parallel to it. For hair,`normal`is cross-wise to the hair and`tangent`is along the hair direction.  Note This controls the innate behavior of the cloth property, the strength of the wind is controlled with`airresist`. |
-| `float` | `inertia` | (Point) The resistance of a particle to rotational hair constraints. If this is zero, the particle will not rotate. |
-| `integer` | `weld`,`branchweld`,`collisionweld` | (Point) Default -1. A value of 1 or a reference to itself means not welded, but something might be welded<strong>to</strong>this point.        The value is a point number, unless there is an`@id`attribute. Then it is a point id. `@weld`is the user accessible option.`@branchweld`is built by the hair constraints when it is forced to split points for hair simulation.`@collisionweld`is generated on demand to provide a single weld to the detangle algorithm. |
-| `float` | `friction`,`dynamicfriction` | (Point, Detail) How much to scale the static friction (`friction`) and dynamic friction scale (`dynamicfriction`) settings by.  Note These are combined by multiplication.  So if two objects have a`friction`of`0.5`, the applied friction will be`0.25`. |
-| `float` | `pressurescale` | (Point) How much to scale the effect of a Pressure constraint on a per-point basis, from`0`to`1`.  Note This attribute can be used for interesting inflation effects, but should be used with care as it can also lead to unbalanced forces if the`pressurescale`is near zero on only one side of an un-pinned balloon, for example. |
+| `float` | `dragnormal`, `dragtangent` | (Point) 控制风阻沿法向（迎风）与切向（顺风）的缩放比例；对毛发而言分别代表垂直与沿毛发方向。风力总强度由 `airresist` 控制。 |
+| `float` | `inertia` | (Point) 粒子对毛发旋转约束的转动惯量；设为 `0` 时粒子不旋转。 |
+| `integer` | `weld`, `branchweld`, `collisionweld` | (Point) 默认 `-1`（`1` 或指向自身表示未焊接到他点，但仍可被他点焊接）。值为目标点号（若存在 `@id` 则为点 ID）。`@weld` 供用户使用，`@branchweld` 用于毛发分叉拆点，`@collisionweld` 供防缠绕算法临时焊接。 |
+| `float` | `friction`, `dynamicfriction` | (Point, Detail) 静摩擦与动摩擦缩放系数；两物体接触时系数相乘（如双方均为 `0.5` 则实际摩擦为 `0.25`）。 |
+| `float` | `pressurescale` | (Point) 逐点缩放 Pressure 气压约束强度（`0..1`）；可用于局部充气效果，但单侧接近 `0` 可能导致未固定气球受力失衡。 |
 
 <a name="s-8930f44b1"></a>
 
-##### Dynamics: state
+##### 动力学状态
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `vector` | `P`,`pprevious`,`plast`,`v`,`vprevious`,`vlast` | (Point) For 2nd order we need the previous frames position and velocity (`pprevious`,`vprevious`), and the frame before that, two frames ago`(plast`,`vlast`). |
-| `point`,`vector` | `orient`,`orientprevious`,`orientlast`,`w`,`wprevious`,`wlast` | (Point) Hair requires point orientations and the corresponding angular velocity (w). Same previous/last. |
-| `integer` | `stopped` | (Point) This is a standard POP attribute, but it is used and respected by Vellum. Auto-sleep and awaken will manipulate the stopped attribute. Pins that are to be released can be controlled using stopped rather than setting the mass to zero. <br>Stopped controls both orientation and position updates via bits 0 and 1. <br><em>🔹 0 - Particle is free.</em> 1 - Particle can rotate, but is fixed in space.<br><em>🔹</em> 2 - Particle can’t rotate, but is free to move in space.<br><em>🔹</em> 3 - Particle can’t rotate or move.<br> |
-| `integer` | `dead` | (Point) This is a standard POP attribute, but it is used and respected by Vellum. If set to 1 the point and any associated constraints will be removed from the simulation.  This attribute can be set easily with the![Dynamics: state](../../media/8f5f48c1c33eb1.svg)[POP Kill](https://www.sidefx.com/docs/houdini/nodes/dop/POPkill.html "A POP node that kills particles.")DOP. |
+| `vector` | `P`, `pprevious`, `plast`, `v`, `vprevious`, `vlast` | (Point) 二阶求解所需的前一帧（`previous`）与前两帧（`last`）位置和速度。 |
+| `point`, `vector` | `orient`, `orientprevious`, `orientlast`, `w`, `wprevious`, `wlast` | (Point) 毛发所需的点朝向四元数及角速度（含前两帧缓存）。 |
+| `integer` | `stopped` | (Point) 标准 POP 属性，Vellum 同样识别（休眠/唤醒与可释放固定点常用此属性而非将 `mass` 设为 0）。按位控制位置与旋转：`0`=完全自由；`1`=锁定位置、可旋转；`2`=锁定旋转、可移动；`3`=位置与旋转均锁定。 |
+| `integer` | `dead` | (Point) 设为 `1` 时从模拟中移除该点及关联约束，可用 ![Dynamics: state](../../media/8f5f48c1c33eb1.svg) [POP Kill](https://www.sidefx.com/docs/houdini/nodes/dop/POPkill.html) 设置。 |
 
 <a name="s-92b493e1f"></a>
 
-##### Collision
+##### 碰撞（Collision）
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `float` | `pscale` | (Point) Radius at each point. Triangles are fattened at their corners by spheres of the corner`pscales`, tapered tubes on edges, and sloped planes in center. |
-| `integer` | `layer` | (Point) Controls soft priority of collisions. Only greater/less matters, not magnitude of difference. |
-| `integer` | `disableself`,`disableexternal` | (Point) A value of 0 means this point will use self collisions or external collisions.   `0`  This point will use self collisions or external collisions. (<strong>Note the double negative</strong>: setting`disableself`to 0 (off) means that point collisions are<strong>enabled</strong>.)   `1`(or any other value) Collisions are disabled for this point.  If any points in an edge or triangle are disabled (not`0`), the whole edge/tri is fully disabled. Auto-enable/disable does bitwise tricks with this value: \* When Houdini auto-disables points: \* If`disableself`was`0`Houdini will change it to`2`(disables collisions).\* If it was`1`Houdini will change it to`3`(still disabled).\* If it was`2`, it will not be changed. (Technically, Houdini bitwise ORs the value with 2).\* When Houdini auto-enables points: \* If`disableself`was`0`or`1`it doesn’t change.\* If it was`2`Houdini changes it to`0`(enables collisions).\* If it was`3`Houdini changes it to`1`(still enabled). (Technically, Houdini turns the second bit off.) This trick means that to disable a point<em>independent of auto-detection</em>, you should set the value to`1`. However, if you want to re-enable something but aren’t sure if it is still tangled, you can set to`2`rather than`0`to delay enabling collisions until it is detected clean. |
-| `float` | `overlap_self`,`overlap_external` | (Point) The default value is 10000. Stores how much of the original`pscale`is overlapped. So 0 means that the`pscale`is fully used. This avoids first-frame explosion by effectively reducing the effective`pscale`by`overlap_foo`for collisions, so points don’t start overlapping. Visualizing thickness will draw cyan rather than green for points modified this way. As points separate, this will decrease to grab any exposed room. Thus a`pscale`that is too high will become unsteady as points grow and then fight distance constraints. |
-| `string` | `collisionignore` | (Point) The default value is “”. Stores a pattern for the objects and collision groups to not collide with.  This means the default empty string will enable all collisions.  To disable all collisions, use the string`*`.  This supports the common Houdini matching rules, so`foo*`will collide against the objects whose name doesn’t start with`foo`.  Exclusion parameters such as`* ^foo`are not currently supported. The currently solving Vellum object always uses the object name`self`.  The Vellum Solver SOP has the default object names of`groundplane`for any ground plane added, and`external`for any collisions in the third input.   If packed primitives are in the third input, and they have a primitive attribute`objname`, that is used for those primitives implied object name. Note that this will match against both the object name and the collision group.  The latter is specified with the string`collisiongroup`point attribute.  To match a specific object/collision group pair, use a slash.  For example,`external/bar`will match only the collision group bar of the external object. |
-| `string` | `collisiongroup` | (Point) The default value is “”. Gives the collision group that this point belongs to.  If this matches a collision ignore label, it will not engage in collision detection. The default empty string will only match against the`*`pattern. |
+| `float` | `pscale` | (Point) 点碰撞半径；三角形角点按 `pscale` 球体、边按锥管、面心按斜面加厚计算碰撞厚度。 |
+| `integer` | `layer` | (Point) 碰撞软优先级，仅比较大小关系而非差值幅度。 |
+| `integer` | `disableself`, `disableexternal` | (Point) `0` 表示**启用**自碰撞/外部碰撞，`1`（或非零）表示禁用；边/面只要有任一点禁用即整条边/面禁用。自动防穿插按位操作：`0→2` / `1→3` 为自动禁用，恢复时清掉第 2 位（`2→0`、`3→1`）。因此手动强制禁用设 `1`，若不确定是否仍穿插想延迟恢复可设 `2`。 |
+| `float` | `overlap_self`, `overlap_external` | (Point) 默认 `10000`，记录初始穿透重叠量以扣减有效 `pscale`，防止首帧爆炸（厚度可视化呈青色）；随点分离逐步减小并恢复正常厚度。 |
+| `string` | `collisionignore` | (Point) 默认空串（允许所有碰撞），填 `*` 禁用全部碰撞；支持通配符（如 `foo*`，暂不支持 `* ^foo` 排除写法）。当前 Vellum 对象名为 `self`，地面为 `groundplane`，三号口外部碰撞为 `external`（打包图元读 `objname`）；可用 `对象名/碰撞组`（如 `external/bar`）精确匹配。 |
+| `string` | `collisiongroup` | (Point) 默认空串，指定该点所属碰撞组名，与 `collisionignore` 匹配时跳过碰撞。 |
 
 <a name="s-c4ac40d44"></a>
 
-##### Targeting
+##### 目标跟随（Targeting）
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `string`,`integer` | `target_path`,`target_pt`,`pintoanimation`,`gluetoanimation` | (Point) The target path and point number for any pins when the<strong>Target</strong>parameter is set in[Vellum Source](https://www.sidefx.com/docs/houdini/nodes/dop/vellumsource.html "A Vellum node that creates Vellum patches."). If`pintoanimation`is 1, the pinned points' position will be updated to match the specified target point on the target path geometry. If`gluetoanimation`is 1, both the position and orientation will be updated. |
-| `float` | `targetweight` | (Point) Affect the strength of the pinned points using a 0..1 weighting value. |
+| `string`, `integer` | `target_path`, `target_pt`, `pintoanimation`, `gluetoanimation` | (Point) 在 [Vellum Source](https://www.sidefx.com/docs/houdini/nodes/dop/vellumsource.html) 设置 Target 时的目标路径与点号；`pintoanimation=1` 同步位置，`gluetoanimation=1` 同时同步位置与朝向。 |
+| `float` | `targetweight` | (Point) `0..1` 权重，控制固定点跟随强度。 |
 
 <a name="s-28cb1797e"></a>
 
-##### Breaking
+##### 断裂（Breaking）
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `float`,`string` | `breakthreshold`,`breaktype` | (Point) The threshold for breaking welds and branch welds, measured against the breaktype, which can be one of the following:`stretchstress`,`bendstress`,`stretchdistance`,`stretchratio`, or`bendangle`. If`breakthreshold`is less than zero, no breaking will occur. |
+| `float`, `string` | `breakthreshold`, `breaktype` | (Point) 焊接点断裂阈值及判定指标（`stretchstress`、`bendstress`、`stretchdistance`、`stretchratio`、`bendangle`）；阈值 `< 0` 时不断裂。 |
 
 <a name="s-d1222178e"></a>
 
-##### Pressure
+##### 气压（Pressure）
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `vector`,`integer` | `pressuregradient`,`volumepts`,`volume` | (Point) When a point is part of a Pressure constraint, these attributes hold values computed during constraint evaluation. The`pressuregradient`is a vector pointing outwards along the direction of greatest volume gain, usually very close to a point normal. The`volumepts`array contains the points needed to compute the volume attribute for each point, which are added together to compare against the Pressure constraint’s`restlength`. |
+| `vector`, `integer` | `pressuregradient`, `volumepts`, `volume` | (Point) Pressure 约束求解期间写入：`pressuregradient` 指向体积增大最快的法向方向，`volumepts` 与 `volume` 用于汇总体积并与约束 `restlength` 比较。 |
 
 <a name="s-c8a9f5e59"></a>
 
-##### Internal worker variables
+##### 内部工作变量
 
-Removing/adding attributes every frame is expensive, so we have a few internal things that leak out.
+为避免逐帧增删属性带来开销，求解器会保留少量内部工作属性：
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `float` | `dP`,`dPw` | (Point) Constraint displacements/weights. Likely of last iteration, so out of date. |
-| `string` | `patchname` | (Point) Identifies each generated patch in a simulation so it can be updated/replaced. |
+| `float` | `dP`, `dPw` | (Point) 上次迭代的约束位移与权重（通常已过时）。 |
+| `string` | `patchname` | (Point) 标识模拟中生成的每个 Patch，便于更新或替换。 |
 
 <a name="s-ec526f2e5"></a>
 
-#### Sim attributes: constraints
+#### 解算属性：约束（Constraints）
 
-There are many types of constraints, so the meaning of these variables is often dependent on the constraint type. They usually live on the primitive.
+约束属性通常位于 **Primitive 层级**，具体含义取决于约束类型。
 
-##### Dynamics: parameters
+##### 动力学参数
 
-| Type | Name | Description |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `float` | `dampingratio` | (Prim)`0..1`damping ratio.  Note Higher than`0.1`likely stops the constraint from converging. Helps suck energy from system. |
-| `float` | `restlength`,`restlengthorig` | (Prim) The initial “distance” of the constraint. The units are variable. Distance constraints use distance, bend constraints use angle in degrees, volume and pressure constraints use volume. The actual dynamics use only`restlength`.`restlengthorig`is for convenience so you can animate scaling effects without extra math. |
-| `point` | `restvector` | (Prim) Orientation constraints need a rest orientation, so store a quaternion here. This vector is also used to store target positions for pin constraints. |
-| `vector` | `rest` | (Point) The original point position in rest space, used by`shapematch`constraints. |
-| `float` | `stiffness` | (Prim)`0..1e10`. How strongly to enforce the constraint. High values may not be achieved with a given iteration count, but low values should stop getting stronger at a certain iteration level. |
-| `float` | `compressionstiffness` | (Prim)`0..1e10`. How strongly to enforce the constraint when it is being compressed. High values may not be achieved with a given iteration count, but low values should stop getting stronger at a certain iteration level. |
-| `float` | `stiffnessdropoff` `stiffnessscaled` `stiffnessdropoffmin` | (Prim) The distance from the rest state at which the stiffness of the constraint drops off to zero, or increases from zero to full stiffness, depending on the direction of the dropoff.  A negative values indicates a decreasing dropoff, where the stiffness starts at full strength and decreases to zero at the Dropoff distance from the rest state.  A positive value indicates an increasing dropoff, where the stiffness starts at zero and increases to full stiffness at the specified distance from rest.  For stretch constraints this value is in length units; for bend constraints it is stored in degrees. The effective stiffness value used in constraint solving will be stored in`stiffnessscaled`when`stiffnessdropoff`is in effect. If the`stiffnessdropoffmin`attribute exists and is greater than zero, its value will be used as the minimum stiffness when calculating the final stiffness value due to dropoff. |
-| `string` | `type` | (Prim) Type of the constraint.   `distance`,`stitch`,`branchstitch`  Constraints the points to be`restlength`apart.`distance`is used for intrinsic distance constraints, like the edges of triangles or hairs.`stitch`is an alias for distance. It acts the same, but semantically is used for non-topological elastics added to the sim.`branchstitch`is used for the automatic branch welding.   `ptprim`  Constraint between a point and a location on a primitive, usually created with the<strong>\_Use Closest Location on Primitive</strong>option on the![Dynamics: parameters](../../media/8d254ce581c523.svg)[Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html "Configure constraints on geometry for the Vellum solvers.")SOP.  In that case`restvector`stores the UV coordinates of the location on the primitive.  The primitive can be a line segment, triangle, or quadrilateral, meaning the constraint can contain 3, 4, or 5 points, respectively.   `bend`  A four-point constraint. The points represent the 4 points of two triangles that share an edge. The constraint is applied to maintain an angle along the shared edge.   `trianglebend`  A three-point constraint. The constraint maintains the distance between the middle point and the centroid of the triangle. This maintains the bend of lines.   `angle`  A three-point constraint. Maintains the dihedral angle measured at the middle points. This is used by the String constraint types.   `tetvolume`  A four-point constraint. Maintains the volume of the tetrahedron described by the four points.   `pressure`  A many-point constraint. All the points represent a surface of a mesh. Volume is computed on the mesh and stored on the points, and then all the points are inflated or deflated to maintain that volume.   `attach`,`pin`  Pins a point to a certain world space location.`attach`implies updating the target location from the target attributes per-substep.`pin`by contrast is updated according to the`matchanimation`attribute.   `attachnormal`  An additional constraint created for Attach to Geometry constraints when \__Tangent Stiffness\_ is enabled.  This constraint keeps the constrained point aligned with                the target object normal, as specified in the`restdir`attribute.   `pinorient`  Pins the orientation of the point to match the rest orientation.   `bendtwist`  Two point constraint. Constrains the orientation of points on an edge to be consistent, thereby creating torsion effects along hairs.   `stretchshear`  Two point constraint. Combination of both a distance constraint and a bend constraint for edges. This is used by hair.   `tetfiber`  A tetrahedral constraint that allows compressing the tetrahedron along the local space direction specified in its points'`materialW`attribute.   `triarap`  An As-Rigid-As-Possible stretch constraint on triangles that minimizes deviation from the triangle’s rest shape, stored in`restvector`.   `tetarap*`  An As-Rigid-As-Possible stretch constraint on tetrahedra that minimizes deviation from the tetrahedron’s rest shape, stored in`restmatrix`.  There are variations of this constraint type for linear vs. non-linear and whether it is volume-preserving.   `shapematch`  A constraint that attempts to keep the original shape of the constrained points, as stored in the constraint geometry’s`rest`point attribute. |
+| `float` | `dampingratio` | (Prim) `0..1` 阻尼比，用于消耗系统能量；高于 `0.1` 往往导致约束难以收敛。 |
+| `float` | `restlength`, `restlengthorig` | (Prim) 约束初始静止量（距离约束为长度、弯曲为角度、体积/气压为体积）；求解仅读取 `restlength`，`restlengthorig` 便于直接做缩放动画。 |
+| `point` | `restvector` | (Prim) 朝向约束存静止四元数，Pin 约束存目标位置，点面约束存图元 UV。 |
+| `vector` | `rest` | (Point) `shapematch` 约束使用的静止空间原始点位。 |
+| `float` | `stiffness` | (Prim) `0..1e10` 约束刚度；迭代次数有限时极高刚度未必能完全收敛。 |
+| `float` | `compressionstiffness` | (Prim) `0..1e10` 压缩方向刚度。 |
+| `float` | `stiffnessdropoff`, `stiffnessscaled`, `stiffnessdropoffmin` | (Prim) 刚度衰减距离（拉伸用长度单位，弯曲用角度）：负值表示离开静止态后从满刚度衰减到 0，正值表示从 0 递增到满刚度。生效后的实际刚度存于 `stiffnessscaled`，`stiffnessdropoffmin`（>0）为最小刚度下限。 |
+| `string` | `type` | (Prim) 约束类型：`distance`/`stitch`/`branchstitch`（距离/缝合/分叉焊缝）；`ptprim`（点到图元最近位置，![Dynamics: parameters](../../media/8d254ce581c523.svg) [Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html) 生成，`restvector` 存 UV）；`bend`（四点跨边折角）；`trianglebend`（三点折线弯曲）；`angle`（三点二面角，用于 String）；`tetvolume`（四面体体积）；`pressure`（封闭网格气压体积）；`attach`/`pin`（固定到空间位置，前者每子步更新、后者按 `matchanimation` 更新）；`attachnormal`（启用 Tangent Stiffness 时按 `restdir` 对齐目标法线）；`pinorient`（锁定朝向）；`bendtwist`（毛发扭转）；`stretchshear`（毛发拉伸+剪切）；`tetfiber`（沿 `materialW` 方向纤维压缩）；`triarap`/`tetarap*`（三角形/四面体尽量保持刚性拉伸）；`shapematch`（依据点属性 `rest` 维持整体形状）。 |
 
-##### Dynamics: state
+##### 动力学状态
 
-| `float` | `stress` | The amount of stress applied by the constraint. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
+| `float` | `stress` | (Prim) 当前约束承受的应力值。 |
 
 <a name="s-541383d9a"></a>
 
-###### Sliding
+###### 滑动（Sliding）
 
-| `float`,`string`,`string`,`string` | `slidingrate`,`target_group`,`slidingattrib`,`attribpromote` | (Prim) The rate at which the target location should slide along the primitives specified by`target_path`within`target_group`.  If there is a point attribute set to scale the rate, then its name is stored in`slidingattrib`. The method for promoting attribute values to scale the rate is stored in`attribpromote`. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
+| `float`, `string` | `slidingrate`, `target_group`, `slidingattrib`, `attribpromote` | (Prim) 目标点沿 `target_path` / `target_group` 表面滑动的速率，以及用于缩放速率的点属性名（`slidingattrib`）与提升方式（`attribpromote`）。 |
 
-###### Breaking
+###### 断裂（Breaking）
 
-| `float`,`string` | `breakthreshold`,`breaktype` | (Prim) The threshold for breaking the constraint, measured against the`breaktype`, which can be one of the following:`stretchstress`,`bendstress`,`stretchdistance`,`stretchratio`,`bendangle`. If`breakthreshold`is less than zero, no breaking will occur. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
+| `float`, `string` | `breakthreshold`, `breaktype` | (Prim) 约束断裂阈值及指标（`stretchstress`、`bendstress`、`stretchdistance`、`stretchratio`、`bendangle`）；`< 0` 不断裂。 |
 
 <a name="s-e8532f37e"></a>
 
-###### Plasticity
+###### 塑性形变（Plasticity）
 
-| `float` | `plasticthreshold`,`plasticrate`,`plastichardening`,`plasticflow` | The threshold for applying plasticity to the constraint, which modifies the constraint’s`restlength`to match the current state, at a rate specified by`plasticrate`. If`plastichardening`is &gt; 1, the constraint’s stiffness will be scaled higher at the same rate; if &lt; 1 it will be scaled lower. The amount of plastic flow that occurs for a constraint is stored in`plasticflow`. Setting`plasticrate`to zero is the easiest way to disable plasticity for a constraint. If the`plasticthreshold`is negative for a stretch constraint, it is treated as a ratio of the current`restlength`. For example,`-0.1`means plasticity occurs when the current length has deformed over 10% from the`restlength`. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
+| `float` | `plasticthreshold`, `plasticrate`, `plastichardening`, `plasticflow` | (Prim) 超过阈值后以 `plasticrate` 将 `restlength` 改向当前状态（设 `plasticrate=0` 即可禁用）；`plastichardening > 1` 同步硬化，`< 1` 软化；累计塑变量记录在 `plasticflow`。拉伸约束阈值设负值表示按比例判定（如 `-0.1` 表示形变超 10% 触发）。 |
 
-###### Targeting
+###### 目标动画跟随
 
-| `integer` | `matchanimation` | (Prim) If set to 1 for pin constraints, the solver will lookup the constrained point’s`target_path`and`target_pt`, and update the constraint`restvector`to the specified point position, so that the pin constraint follows the target animation. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
+| `integer` | `matchanimation` | (Prim) 对 Pin 约束设为 `1` 时，求解器按 `target_path` 与 `target_pt` 实时更新 `restvector` 以跟随目标动画。 |
 
-###### Internal worker variables
+###### 内部工作变量
 
-| `vector` | `L` | (Prim) The amount of work done by a constraint, possibly along different stiffness or compression stiffness axes. Generally you should use the stress attribute instead to determine how much work a constraint is doing. |
+| 类型 | 属性名 | 说明 |
 | --- | --- | --- |
-| `integer` | `pts` | (Prim) Array of points affected by this constraint. |
+| `vector` | `L` | (Prim) 约束沿各刚度轴所做的功；日常检测受力强度优先使用 `stress`。 |
+| `integer` | `pts` | (Prim) 该约束影响的点号数组。 |
 
 ---
 
 <a name="s-358af8574"></a>
 
-## Vellum
+## Vellum 官方文档目录
 
-- [https://www.sidefx.com/docs/houdini/vellum/index.html](https://www.sidefx.com/docs/houdini/vellum/index.html)
-- Vellum uses a Position Based Dynamics approach to cloth, hair, grains, fluids, and softbody objects.
+参考主页：[SideFX Vellum 文档](https://www.sidefx.com/docs/houdini/vellum/index.html)（基于位置动力学 PBD 的布料、毛发、颗粒、流体与软体解算体系）。
 
 ---
 
 <a name="s-3333a05ac"></a>
 
-#### SUBTOPICS
+#### 概览
 
-- [Overview](https://www.sidefx.com/docs/houdini/vellum/overview.html)
+- [Vellum 概览](https://www.sidefx.com/docs/houdini/vellum/overview.html)
 
 <a name="s-6169afc01"></a>
 
-#### CLOTH
+#### 布料（Cloth）
 
-- [Breaking and tearing](https://www.sidefx.com/docs/houdini/vellum/breaking_tearing.html)
-- [Paneling and draping](https://www.sidefx.com/docs/houdini/vellum/paneling_draping.html)
-- [Cloth simulation](https://www.sidefx.com/docs/houdini/vellum/clothsimulation.html)
-- [Calculating mass and thickness](https://www.sidefx.com/docs/houdini/vellum/mass_thickness.html)
-- [Working with low res and high res cloth](https://www.sidefx.com/docs/houdini/vellum/lowreshighres.html)
-- [Quick moving cloth](https://www.sidefx.com/docs/houdini/vellum/quickmovingcloth.html)
-- [Downloadable fabrics](https://www.sidefx.com/docs/houdini/vellum/fabric.html)
+- [断裂与撕裂](https://www.sidefx.com/docs/houdini/vellum/breaking_tearing.html) · [裁片与垂坠](https://www.sidefx.com/docs/houdini/vellum/paneling_draping.html) · [布料模拟](https://www.sidefx.com/docs/houdini/vellum/clothsimulation.html) · [质量与厚度计算](https://www.sidefx.com/docs/houdini/vellum/mass_thickness.html) · [高低模工作流](https://www.sidefx.com/docs/houdini/vellum/lowreshighres.html) · [高速运动布料](https://www.sidefx.com/docs/houdini/vellum/quickmovingcloth.html) · [可下载布料预设](https://www.sidefx.com/docs/houdini/vellum/fabric.html)
 
 <a name="s-05d2ae70f"></a>
 
-#### SOFTBODY
+#### 软体（Softbody）
 
-- [Vellum softbodies](https://www.sidefx.com/docs/houdini/vellum/softbody.html)
-- [Plasticity with softbodies](https://www.sidefx.com/docs/houdini/vellum/softbody_plasticity.html)
+- [Vellum 软体](https://www.sidefx.com/docs/houdini/vellum/softbody.html) · [软体塑性形变](https://www.sidefx.com/docs/houdini/vellum/softbody_plasticity.html)
 
 <a name="s-6441b55ab"></a>
 
-#### FLUID
+#### 流体（Fluid）
 
-- [Vellum fluids setups](https://www.sidefx.com/docs/houdini/vellum/fluidsetups.html)
-- [Emission methods](https://www.sidefx.com/docs/houdini/vellum/fluidemission.html)
-- [Emission direction](https://www.sidefx.com/docs/houdini/vellum/fluiddirection.html)
-- [Fluid tips and troubleshooting](https://www.sidefx.com/docs/houdini/vellum/fluidtips.html)
-- [Fluid phases](https://www.sidefx.com/docs/houdini/vellum/fluidphases.html)
-- [Vellum fluids and soft bodies](https://www.sidefx.com/docs/houdini/vellum/fluidsoftbodies.html)
-- [Surfacing Vellum fluids](https://www.sidefx.com/docs/houdini/vellum/fluidsurfacing.html)
-- [Vellum fluid vs FLIP fluid](https://www.sidefx.com/docs/houdini/vellum/vellumvsflip.html)
+- [流体搭建](https://www.sidefx.com/docs/houdini/vellum/fluidsetups.html) · [发射方式](https://www.sidefx.com/docs/houdini/vellum/fluidemission.html) · [发射方向](https://www.sidefx.com/docs/houdini/vellum/fluiddirection.html) · [流体排错](https://www.sidefx.com/docs/houdini/vellum/fluidtips.html) · [多相混合](https://www.sidefx.com/docs/houdini/vellum/fluidphases.html) · [流体与软体交互](https://www.sidefx.com/docs/houdini/vellum/fluidsoftbodies.html) · [流体网格化](https://www.sidefx.com/docs/houdini/vellum/fluidsurfacing.html) · [Vellum 流体 vs FLIP](https://www.sidefx.com/docs/houdini/vellum/vellumvsflip.html)
 
 <a name="s-61ed10966"></a>
 
-#### CONSTRAINTS
+#### 约束（Constraints）
 
-- [Stitch and sliding constraints](https://www.sidefx.com/docs/houdini/vellum/slidingconstraints.html)
-- [Plasticity](https://www.sidefx.com/docs/houdini/vellum/plasticity.html)
-- [Triangle and tetrahedral stretch constraints](https://www.sidefx.com/docs/houdini/vellum/arap.html)
-- [Animated pressure constraints](https://www.sidefx.com/docs/houdini/vellum/pressure.html)
-- [Dynamic constraints](https://www.sidefx.com/docs/houdini/vellum/dynamicconstraints.html)
-- [Shape matching](https://www.sidefx.com/docs/houdini/vellum/shapematching.html "Create rigid-body-like Vellum objects through packed spheres.")
+- [缝合与滑动约束](https://www.sidefx.com/docs/houdini/vellum/slidingconstraints.html) · [塑性](https://www.sidefx.com/docs/houdini/vellum/plasticity.html) · [三角形与四面体 ARAP 拉伸](https://www.sidefx.com/docs/houdini/vellum/arap.html) · [动画气压约束](https://www.sidefx.com/docs/houdini/vellum/pressure.html) · [动态约束](https://www.sidefx.com/docs/houdini/vellum/dynamicconstraints.html) · [形状匹配 Shape Matching](https://www.sidefx.com/docs/houdini/vellum/shapematching.html)
   Create rigid-body-like Vellum objects through packed spheres.
 - [Constraint Browser pane](https://www.sidefx.com/docs/houdini/ref/panes/constraintbrowser.html)
 

@@ -15,32 +15,16 @@
 
 ---
 
-From cgwiki
+CGWiki 入门建议（从 Maya 转 Houdini 可先看 [MayaToHoudini](https://www.tokeru.com/cgwiki/MayaToHoudini)）：
 
-```
-                Jump to:					[navigation](https://www.tokeru.com/cgwiki/HoudiniGettingStarted#mw-navigation), 					[search](https://www.tokeru.com/cgwiki/HoudiniGettingStarted#p-search)
-```
-
-So you've decided to take a look at Houdini? Good for you! If you're <em>still</em> not sure and you're a competent Maya user, maybe skim the [MayaToHoudini](https://www.tokeru.com/cgwiki/MayaToHoudini "MayaToHoudini") page, it might convince you.
-
-This site assumes you can navigate around Houdini and know the basics. If you don't, don't worry, the core UI is very simple, and shouldn't take more than an hour to learn. If that's you, then you probably want to do these steps first:
-
-1. [Download Houdini Apprentice](http://www.sidefx.com/index.php?option=com_download&task=apprentice&Itemid=208). It's free, and gives you access to everything you need.
-2. [Check out the Sidefx Learning Paths](https://www.sidefx.com/learn/getting_started/), clear quickstart guides to show you the basics.
-
-If you like video tutorials, but want to play long, maybe watch me blather on in a webinar I recorded for sidefx. There's a download link in the description to get the same file I'm demonstrating with, gives a bit of an insight to how Houdini is used (skip to about 10 mins in if you don't want to hear my life story):
-
-[https://www.youtube.com/watch?v=4d0q-iNXHIo](https://www.youtube.com/watch?v=4d0q-iNXHIo)
-
-Once you can move the viewport and get into a SOP network, you can start working through this site, I suggest in this order:
-
-1. [Houdini](https://www.tokeru.com/cgwiki/Houdini "Houdini") - lots of quick examples
-2. [HoudiniTutorials](https://www.tokeru.com/cgwiki/HoudiniTutorials "HoudiniTutorials") - conversational, borderline rambling tutorials. Like a text based, hour long vimeo tutorial you'd play at 2x speed
-3. [Houdini_Lighting_Shading](https://www.tokeru.com/cgwiki/Houdini_Lighting_Shading "Houdini Lighting Shading") - how to place lights, assign materials, create an image
-4. [HoudiniVolumes](https://www.tokeru.com/cgwiki/HoudiniVolumes "HoudiniVolumes")
-5. [JoyOfVex](https://www.tokeru.com/cgwiki/JoyOfVex "JoyOfVex")
-6. [HoudiniDops](https://www.tokeru.com/cgwiki/HoudiniDops "HoudiniDops")
-7. The rest. :)
+- **前期准备**：下载免费学习版 [Houdini Apprentice](https://www.sidefx.com/products/houdini-apprentice/)，先用 [SideFX 官方入门路径](https://www.sidefx.com/learn/getting_started/) 或 [SideFX 入门网络研讨会视频](https://www.youtube.com/watch?v=4d0q-iNXHIo) 熟悉视口操作与 SOP 网络。
+- **CGWiki 推荐阅读顺序**：
+  1. [Houdini 基础速查](https://www.tokeru.com/cgwiki/Houdini)（大量短小示例）
+  2. [HoudiniTutorials](https://www.tokeru.com/cgwiki/HoudiniTutorials)（实战向图文教程）
+  3. [Houdini_Lighting_Shading](https://www.tokeru.com/cgwiki/Houdini_Lighting_Shading)（布光、材质与出图）
+  4. [HoudiniVolumes](https://www.tokeru.com/cgwiki/HoudiniVolumes)（体积与 VDB）
+  5. [JoyOfVex](https://www.tokeru.com/cgwiki/JoyOfVex)（VEX 入门主线）
+  6. [HoudiniDops](https://www.tokeru.com/cgwiki/HoudiniDops)（动力学解算）
 
 ---
 
