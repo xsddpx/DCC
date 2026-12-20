@@ -122,8 +122,8 @@
 20. **矩阵 vs 四元数顺序**：矩阵复合变换是**顺序**，四元数（`qmultiply`）是**逆序**。
 21. **插值选型**：浮点数与位置向量用 `lerp()`，方向向量用 **`slerp()`**。
 22. **变换方向向量**：不同于坐标点，方向向量不能加位移（需分别变起终点求差或乘 `Matrix3`）。
-23. **`noise` 整数归零**：`noise()`/`onoise()`/`turb()` 对整数采样归零（HScript 明显），改用 **`snoise()`/`anoise()`/`xnoise()`**。
-24. **`chramp` 范围差异**：Wrangle 中 `chramp()` **无 0–1 输入限制**；VOP 中有 0–1 限制。
+23. **噪波整数格点**：VEX `noise()` 在整数格点可能恒为 0.5，`onoise()` 可能为 0；避免只在整数格点采样，并区分 HScript 与 VEX 的函数。
+24. **`chramp` 范围**：Wrangle 中 `chramp()` 的采样位置钳制到 0–1；输出值取决于 Ramp 控制点。
 25. **`pcfilter` 禁读整型**：用点云读整型属性会错，改用 **`pcimportbyidxi()`**。
 26. **`pcimport` 内置数据**：直接内置 `point.number` 和 `point.distance`，无需手动算距离。
 27. **`primuv` 禁读字符串**：先存点号属性，用 `primuv` 读点号再 `point()` 取字符串。
@@ -140,7 +140,7 @@
 <a name="s-75e3822bb"></a>
 
 ### C. DOP、POP、RBD、Vellum、Pyro 与 FLIP（27 条）
-37. **Sim 缓存变量**：导入 `.sim` 缓存必须用 **`$SF`**，严禁用 `$F`。
+37. **Sim 缓存变量**：Dynamics ROP 逐模拟步写 `.sim` 使用 `$SF`；读取时匹配写入的编号和时间映射，普通逐帧缓存可使用 `$F`。
 38. **DOP `Apply Data` 顺序**：从左到右提供顺序，重名数据时**左边覆盖右边**。
 39. **`SOP Geometry` 覆盖坑**：用其内部几何体覆盖 `Geometry` 时 `Set Always` 会报错，应导入外部 SOP 几何体。
 40. **`SOP Solver` 锁出口**：内部加 **`Output`** 节点锁定出口，不依赖蓝点显示切换（同 HDA/Subnet）。

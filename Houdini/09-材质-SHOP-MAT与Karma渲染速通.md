@@ -25,7 +25,7 @@
 > [!WARNING]
 > **渲染后端：Karma CPU vs Karma XPU**
 > - **Karma CPU**：支持传统 VEX/Mantra 材质与全光学特性，但纯 CPU 速度较慢。
-> - **Karma XPU**：CPU + GPU 混合光追，交互和出图速度极快；**但 XPU 完全不支持旧版 Mantra `Principled Shader`，必须使用 `MaterialX (MtlX)`！**
+> - **Karma XPU**：CPU + GPU 混合光追，交互和出图速度极快；**推荐使用 MaterialX；XPU 也支持 USD Preview Surface 和部分 Karma 专用节点。旧版 Mantra `Principled Shader` 不适合作为 XPU 材质。**（[官方兼容说明](https://www.sidefx.com/docs/houdini/solaris/karma_xpu.html)）
 
 ---
 

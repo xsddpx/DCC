@@ -33,7 +33,7 @@
 1. **`Multiply` 输出类型陷阱**：输出类型由 **Input1** 决定——`矢量 * 浮点 = 矢量`，但 `浮点 * 矢量` 会被截断成**浮点**！
 2. **查看生成的 VEX 代码**：右键 VOP 节点 → `VEX/VOP Options → View VEX Code`（学 VEX 写法最佳教材）。
 3. **速查内置 VEX 变量**：进入任意 VOP 网络看 `Geometry VOP Global` 输出口。
-4. **常用节点与 `chramp` 差异**：`Bind`（Volume VOP 中仅采样 Input1）、`Bind Export`、`Parameter`、`Snippet`；VOP Ramp 默认 0–1 钳制，Wrangle `chramp()` **无 0–1 限制**。
+4. **常用节点与 `chramp`**：`Bind`（Volume VOP 中仅采样 Input1）、`Bind Export`、`Parameter`、`Snippet`；[`chramp()`](https://www.sidefx.com/docs/houdini/vex/functions/chramp.html) 的采样位置会钳制到 0–1，输出值由 Ramp 控制点决定。
 
 ---
 
@@ -197,7 +197,7 @@ flowchart LR
 11. **返回值重载消歧 + `random()` vs `rand()` + 噪波值域坑**：
     - 嵌套歧义（绿线警告）用零开销括弧消歧 `noise(vector(noise(@P)))`；
     - **`random(float)` 仅整数部分变才变**（`random(1.2)==random(1.8)`），连续小数必用 **`rand()`**；
-    - `noise`/`onoise`/`turb` 整数归零，推荐 `snoise`/`anoise`/`xnoise`；值域：`noise`∈`(0,1)`(均~0.5)、`anoise`∈`(0,1)`、`onoise`∈`(-1,1)`、`snoise`∈`(-1.7,1.7)`。
+    - VEX `noise()` 在整数格点可能恒为 0.5、`onoise()` 可能为 0；不要只在整数格点采样，可按效果试用 `snoise`/`anoise`/`xnoise`。近似值域：`noise`∈`(0,1)`(均~0.5)、`anoise`∈`(0,1)`、`onoise`∈`(-1,1)`、`snoise`∈`(-1.7,1.7)`。
 12. **高频独有语法**：`str ~= pat` 与 `match(pat, str)` 参数相反；`foreach (int i; string v; arr)` 3 段枚举且首轮锁长；无 `ftoa` 须 `sprintf`；`set()` 在 vector/matrix 与数组间互转；支持 `1_000_000`/`0b1010`；默认 `<math.h>` 常量 `PI`/`M_TWO_PI`/`PI_2`/`PI_4`/`M_E`/`LN2`/`LN10`/`SQRT2`/`SQRT1_2`/`TOLERANCE`。
 
 > [!TIP]

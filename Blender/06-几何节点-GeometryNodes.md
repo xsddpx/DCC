@@ -122,7 +122,7 @@
 <a name="s-d66cfb60f"></a>
 
 ### 模板 1：写实自然散布系统（防穿插 + 坡度剔除 + 相机剔除）
-1. `Group Input` → `Distribute Points on Faces`（方法选 **`Poisson Disk`**，设 `Distance Min` 保证草/树之间绝不互穿）。
+1. `Group Input` → `Distribute Points on Faces`（方法选 **`Poisson Disk`**，设 `Distance Min` 控制散布点之间的最小距离；实例可能因尺寸、形状或缩放而仍然相交，须另行检查碰撞或按最大尺寸预留间距）。
 2. **坡度剔除**：`Normal` → `Separate XYZ` 取 `Z` → `Compare (Greater Than 0.7)` 连入 `Distribute Points` 的 `Selection` 口（太陡的悬崖不长树）。
 3. `Collection Info`（勾选 `Separate Children` 与 `Reset Children`）→ `Instance on Points`（勾选 **`Pick Instance`**）。
 4. **自然朝向与缩放**：`Distribute Points` 的 `Rotation` 接 `Rotate Rotation (Local)` 绕 Z 轴加 `Random Value (0 ~ 2*pi)`；`Random Value (Float, 0.7 ~ 1.4)` 接 `Scale`。
