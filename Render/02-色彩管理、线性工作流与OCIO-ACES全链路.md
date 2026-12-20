@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 02 · 色彩管理、线性工作流与 OCIO / ACES 全链路
 
@@ -316,4 +316,4 @@ AE 原生 OCIO 的输入色域转换作用于**整个素材层源头**，一旦�
 
 ---
 
-[← PBR 物理光学、BRDF与贴图基础](01-PBR物理光学、BRDF与贴图基础.md) · [Redshift采样、追踪深度、内存与提速优化 →](03-Redshift采样、追踪深度、内存与提速优化.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← PBR 物理光学、BRDF与贴图基础](01-PBR物理光学、BRDF与贴图基础.md) · [Redshift采样、追踪深度、内存与提速优化 →](03-Redshift采样、追踪深度、内存与提速优化.md) · [Render 目录](README.md) · [DCC](../README.md)

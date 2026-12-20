@@ -1,4 +1,4 @@
-[← DDC](../README.md)
+[← DCC](../README.md)
 
 # Houdini
 

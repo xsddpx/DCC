@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 11 · 跨软件互通（C4D / Alembic / FBX）与缓存体系
 
@@ -158,4 +158,4 @@
 
 ---
 
-[← HDA数字资产、MPlay与常见问题](10-HDA数字资产、MPlay与常见问题.md) · [综合FX特效案例架构库 →](12-综合FX特效案例架构库.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← HDA数字资产、MPlay与常见问题](10-HDA数字资产、MPlay与常见问题.md) · [综合FX特效案例架构库 →](12-综合FX特效案例架构库.md) · [Houdini 目录](README.md) · [DCC](../README.md)

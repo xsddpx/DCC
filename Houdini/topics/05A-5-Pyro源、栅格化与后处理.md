@@ -1,4 +1,4 @@
-[DDC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
 
 # Pyro 源、栅格化与后处理
 
@@ -1189,4 +1189,4 @@ Force Uniform 将强制将所有参数覆盖菜单设置为 Set Uniform;如果�
 
 ---
 
-[Houdini 目录](../README.md) · [DDC](../../README.md)
+[Houdini 目录](../README.md) · [DCC](../../README.md)

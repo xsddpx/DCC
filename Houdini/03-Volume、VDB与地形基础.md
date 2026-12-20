@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 03 · Volume、VDB 与地形基础
 
@@ -211,4 +211,4 @@ HeightField 本质是**一组同分辨率的 2D Volume 图层**（`height`、`ma
 
 ---
 
-[← SOP几何体与程序化建模](02-SOP几何体与程序化建模.md) · [VOP与VEX核心编程 →](04-VOP与VEX核心编程.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← SOP几何体与程序化建模](02-SOP几何体与程序化建模.md) · [VOP与VEX核心编程 →](04-VOP与VEX核心编程.md) · [Houdini 目录](README.md) · [DCC](../README.md)

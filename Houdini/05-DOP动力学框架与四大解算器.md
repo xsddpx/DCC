@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 05 · DOP 动力学框架与五大解算器 + MPM
 
@@ -219,4 +219,4 @@ flowchart LR
 
 ---
 
-[← VEX高频函数、半边拓扑与实战代码库](04A-VEX高频函数、半边拓扑与实战代码库.md) · [Pyro烟火与微解算器深度指南 →](05A-Pyro烟火与微解算器深度指南.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← VEX高频函数、半边拓扑与实战代码库](04A-VEX高频函数、半边拓扑与实战代码库.md) · [Pyro烟火与微解算器深度指南 →](05A-Pyro烟火与微解算器深度指南.md) · [Houdini 目录](README.md) · [DCC](../README.md)

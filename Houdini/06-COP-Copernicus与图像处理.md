@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 06 · COP 最新 Copernicus、OpenFX 与图像处理
 
@@ -109,4 +109,4 @@ Houdini 20.5+ 的 Copernicus 支持直接加载第三方 **OpenFX (OFX)** 共享
 
 ---
 
-[← Vellum解算器与全约束百科](05B-Vellum解算器与全约束百科.md) · [CHOP通道网络与程序化动画 →](07-CHOP通道网络与程序化动画.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← Vellum解算器与全约束百科](05B-Vellum解算器与全约束百科.md) · [CHOP通道网络与程序化动画 →](07-CHOP通道网络与程序化动画.md) · [Houdini 目录](README.md) · [DCC](../README.md)

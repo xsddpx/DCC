@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
+[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
 
 # Blender 快捷键导图
 
@@ -276,4 +276,4 @@
 
 ---
 
-[Blender 目录](README.md) · [DDC](../README.md)
+[Blender 目录](README.md) · [DCC](../README.md)

@@ -1,4 +1,4 @@
-[DDC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
 
 # Copernicus 与 OpenFX 插件
 
@@ -121,4 +121,4 @@ OpenFX 节点位于[纹理空间](https://www.sidefx.com/docs/houdini/copernicus
 
 ---
 
-[Houdini 目录](../README.md) · [DDC](../../README.md)
+[Houdini 目录](../README.md) · [DCC](../../README.md)

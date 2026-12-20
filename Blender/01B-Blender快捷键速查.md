@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md)
+[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md)
 
 # Blender 快捷键速查
 
@@ -312,4 +312,4 @@
 
 ---
 
-[← 界面、快捷键与工程管理](01-界面、快捷键与工程管理.md) · [多边形与曲线建模 →](02-多边形与曲线建模.md) · [Blender 目录](README.md) · [DDC](../README.md)
+[← 界面、快捷键与工程管理](01-界面、快捷键与工程管理.md) · [多边形与曲线建模 →](02-多边形与曲线建模.md) · [Blender 目录](README.md) · [DCC](../README.md)

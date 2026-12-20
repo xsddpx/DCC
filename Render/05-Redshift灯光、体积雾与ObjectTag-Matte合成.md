@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 05 · Redshift 灯光系统、体积散射雾与 Object Tag / Matte 合成全解
 
@@ -380,4 +380,4 @@ flowchart LR
 
 ---
 
-[← Redshift全局光照(GI)与闪烁治理](04-Redshift全局光照-GI与闪烁治理.md) · [Redshift节点编辑器与StandardMaterial材质全解 →](06-Redshift节点编辑器与StandardMaterial材质全解.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← Redshift全局光照(GI)与闪烁治理](04-Redshift全局光照-GI与闪烁治理.md) · [Redshift节点编辑器与StandardMaterial材质全解 →](06-Redshift节点编辑器与StandardMaterial材质全解.md) · [Render 目录](README.md) · [DCC](../README.md)

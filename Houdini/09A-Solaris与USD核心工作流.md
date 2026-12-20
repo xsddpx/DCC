@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 09A · Solaris 与 USD 核心工作流（深度专题）
 
@@ -211,4 +211,4 @@ flowchart LR
 
 ---
 
-[← 材质(SHOP→MAT)与Karma渲染速通](09-材质-SHOP-MAT与Karma渲染速通.md) · [HDA数字资产、MPlay与常见问题 →](10-HDA数字资产、MPlay与常见问题.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← 材质(SHOP→MAT)与Karma渲染速通](09-材质-SHOP-MAT与Karma渲染速通.md) · [HDA数字资产、MPlay与常见问题 →](10-HDA数字资产、MPlay与常见问题.md) · [Houdini 目录](README.md) · [DCC](../README.md)

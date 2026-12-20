@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 04 · VOP 与 VEX 核心编程与内置属性百科（深度参考）
 
@@ -318,4 +318,4 @@ p@orient = quaternion(m);
 
 ---
 
-[← Volume、VDB与地形基础](03-Volume、VDB与地形基础.md) · [VEX高频函数、半边拓扑与实战代码库 →](04A-VEX高频函数、半边拓扑与实战代码库.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← Volume、VDB与地形基础](03-Volume、VDB与地形基础.md) · [VEX高频函数、半边拓扑与实战代码库 →](04A-VEX高频函数、半边拓扑与实战代码库.md) · [Houdini 目录](README.md) · [DCC](../README.md)

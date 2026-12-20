@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 04A · VEX 高频函数、半边拓扑与实战代码库（工具伴侣手册）
 
@@ -370,4 +370,4 @@ p@orient  = sample_orientation_uniform(u3);
 
 ---
 
-[← VOP与VEX核心编程](04-VOP与VEX核心编程.md) · [DOP动力学框架与四大解算器 →](05-DOP动力学框架与四大解算器.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← VOP与VEX核心编程](04-VOP与VEX核心编程.md) · [DOP动力学框架与四大解算器 →](05-DOP动力学框架与四大解算器.md) · [Houdini 目录](README.md) · [DCC](../README.md)

@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md)
 
 # Houdini 快捷键速查
 
@@ -207,4 +207,4 @@
 
 ---
 
-[← 界面、快捷键、工程与环境变量](01-界面、快捷键、工程与环境变量.md) · [SOP几何体与程序化建模 →](02-SOP几何体与程序化建模.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← 界面、快捷键、工程与环境变量](01-界面、快捷键、工程与环境变量.md) · [SOP几何体与程序化建模 →](02-SOP几何体与程序化建模.md) · [Houdini 目录](README.md) · [DCC](../README.md)

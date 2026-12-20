@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 04 · Redshift 全局光照 (GI)、物理焦散与动画闪烁治理
 
@@ -267,4 +267,4 @@ $$W_{\text{blend}} = 2N + 1 \qquad (N \in [2, 4]\text{ 为稳妥推荐区间})$$
 
 ---
 
-[← Redshift采样、追踪深度、内存与提速优化](03-Redshift采样、追踪深度、内存与提速优化.md) · [Redshift灯光、体积雾与对象标签与 Matte合成 →](05-Redshift灯光、体积雾与ObjectTag-Matte合成.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← Redshift采样、追踪深度、内存与提速优化](03-Redshift采样、追踪深度、内存与提速优化.md) · [Redshift灯光、体积雾与对象标签与 Matte合成 →](05-Redshift灯光、体积雾与ObjectTag-Matte合成.md) · [Render 目录](README.md) · [DCC](../README.md)

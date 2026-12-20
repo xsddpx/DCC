@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 10 · HDA 数字资产、MPlay 与实战避坑全字典（完整整合 100 条陷阱）
 
@@ -204,4 +204,4 @@
 
 ---
 
-[← Solaris与USD核心工作流](09A-Solaris与USD核心工作流.md) · [跨软件互通(C4D、Alembic、FBX)与缓存体系 →](11-跨软件互通-C4D-Alembic-FBX与缓存体系.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← Solaris与USD核心工作流](09A-Solaris与USD核心工作流.md) · [跨软件互通(C4D、Alembic、FBX)与缓存体系 →](11-跨软件互通-C4D-Alembic-FBX与缓存体系.md) · [Houdini 目录](README.md) · [DCC](../README.md)

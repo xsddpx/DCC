@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 01 · PBR 物理光学、BRDF 与贴图基础
 
@@ -371,4 +371,4 @@ $$\text{RGB} = \frac{\vec{N} + 1}{2}, \qquad \vec{N} = 2 \cdot \text{RGB} - 1$$
 
 ---
 
-[← 总览与快速复习手册](00-总览与快速复习手册.md) · [色彩管理、线性工作流与OCIO / ACES →](02-色彩管理、线性工作流与OCIO-ACES全链路.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← 总览与快速复习手册](00-总览与快速复习手册.md) · [色彩管理、线性工作流与OCIO / ACES →](02-色彩管理、线性工作流与OCIO-ACES全链路.md) · [Render 目录](README.md) · [DCC](../README.md)

@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 05A · Pyro 烟火与微解算器深度指南
 
@@ -450,4 +450,4 @@ flowchart LR
 
 ---
 
-[← DOP动力学框架与四大解算器](05-DOP动力学框架与四大解算器.md) · [Vellum解算器与全约束百科 →](05B-Vellum解算器与全约束百科.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← DOP动力学框架与四大解算器](05-DOP动力学框架与四大解算器.md) · [Vellum解算器与全约束百科 →](05B-Vellum解算器与全约束百科.md) · [Houdini 目录](README.md) · [DCC](../README.md)

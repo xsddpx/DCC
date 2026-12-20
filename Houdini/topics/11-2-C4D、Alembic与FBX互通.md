@@ -1,4 +1,4 @@
-[DDC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
 
 # C4D、Alembic 与 FBX 互通
 
@@ -467,4 +467,4 @@ export
 
 ---
 
-[Houdini 目录](../README.md) · [DDC](../../README.md)
+[Houdini 目录](../README.md) · [DCC](../../README.md)

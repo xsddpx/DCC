@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
+[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
 
 # 10 · Grease Pencil 3.0 蜡笔与 VSE 视频剪辑（详尽版）
 
@@ -134,4 +134,4 @@ Blender 内置的非线性剪辑台，最适合**把渲染出的 PNG/EXR 序列�
 
 ---
 
-[← 灯光、渲染与后期合成](09-灯光、渲染与后期合成.md) · [纹理绘制、反求、脚本与跨软件管线 →](11-纹理绘制、反求、脚本与跨软件管线.md) · [Blender 目录](README.md) · [DDC](../README.md)
+[← 灯光、渲染与后期合成](09-灯光、渲染与后期合成.md) · [纹理绘制、反求、脚本与跨软件管线 →](11-纹理绘制、反求、脚本与跨软件管线.md) · [Blender 目录](README.md) · [DCC](../README.md)

@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 09 · 材质 (SHOP → MAT)、Karma 渲染与体积光速通
 
@@ -164,4 +164,4 @@
 
 ---
 
-[← TOP(PDG)任务自动化与Wedge变体](08-TOP-PDG任务自动化与Wedge变体.md) · [Solaris与USD核心工作流 →](09A-Solaris与USD核心工作流.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← TOP(PDG)任务自动化与Wedge变体](08-TOP-PDG任务自动化与Wedge变体.md) · [Solaris与USD核心工作流 →](09A-Solaris与USD核心工作流.md) · [Houdini 目录](README.md) · [DCC](../README.md)

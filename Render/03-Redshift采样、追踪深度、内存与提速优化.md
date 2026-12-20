@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 03 · Redshift 采样体系、追踪深度、显存架构与提速优化
 
@@ -330,4 +330,4 @@ flowchart LR
 
 ---
 
-[← 色彩管理、线性工作流与OCIO / ACES](02-色彩管理、线性工作流与OCIO-ACES全链路.md) · [Redshift全局光照(GI)与闪烁治理 →](04-Redshift全局光照-GI与闪烁治理.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← 色彩管理、线性工作流与OCIO / ACES](02-色彩管理、线性工作流与OCIO-ACES全链路.md) · [Redshift全局光照(GI)与闪烁治理 →](04-Redshift全局光照-GI与闪烁治理.md) · [Render 目录](README.md) · [DCC](../README.md)

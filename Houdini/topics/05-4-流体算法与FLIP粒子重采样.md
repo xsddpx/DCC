@@ -1,4 +1,4 @@
-[DDC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
 
 # 流体算法与 FLIP 粒子重采样
 
@@ -394,4 +394,4 @@ volume motion-use waterline:定义水箱里面的水平面高度
 
 ---
 
-[Houdini 目录](../README.md) · [DDC](../../README.md)
+[Houdini 目录](../README.md) · [DCC](../../README.md)

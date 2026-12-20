@@ -1,4 +1,4 @@
-[DDC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
+[DCC](../../README.md) · [Houdini 目录](../README.md) · [专题](README.md) · [工程与缓存](../工程与缓存索引.md) · [节点速查](../节点与术语速查.md) · [快捷键](../01B-Houdini快捷键速查.md)
 
 # VEX 入门与 CGWiki 阅读路线
 
@@ -261,4 +261,4 @@ Houdini中，SOP处理的是几何对象(Object)。几何对象的数据在SOP�
 
 ---
 
-[Houdini 目录](../README.md) · [DDC](../../README.md)
+[Houdini 目录](../README.md) · [DCC](../../README.md)

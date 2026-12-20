@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 06 · Redshift 节点编辑器与 Standard Material 材质全解
 
@@ -454,4 +454,4 @@ Redshift 完整的程序化属性读取与光线分支工具矩阵如下（彻�
 
 ---
 
-[← Redshift灯光、体积雾与对象标签与 Matte合成](05-Redshift灯光、体积雾与ObjectTag-Matte合成.md) · [AOV多通道、灯光组、Cryptomatte与EXR合成管线 →](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← Redshift灯光、体积雾与对象标签与 Matte合成](05-Redshift灯光、体积雾与ObjectTag-Matte合成.md) · [AOV多通道、灯光组、Cryptomatte与EXR合成管线 →](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md) · [Render 目录](README.md) · [DCC](../README.md)

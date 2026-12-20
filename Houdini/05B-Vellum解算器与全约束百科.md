@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
+[DCC](../README.md) · [Houdini 目录](README.md) · [专题](topics/README.md) · [工程与缓存](工程与缓存索引.md) · [节点速查](节点与术语速查.md) · [快捷键](01B-Houdini快捷键速查.md)
 
 # 05B · Vellum 解算器与全约束深度百科
 
@@ -634,4 +634,4 @@ if (abs(f@mask - max_m) < 1e-5) {
 
 ---
 
-[← Pyro烟火与微解算器深度指南](05A-Pyro烟火与微解算器深度指南.md) · [COP · Copernicus与图像处理 →](06-COP-Copernicus与图像处理.md) · [Houdini 目录](README.md) · [DDC](../README.md)
+[← Pyro烟火与微解算器深度指南](05A-Pyro烟火与微解算器深度指南.md) · [COP · Copernicus与图像处理 →](06-COP-Copernicus与图像处理.md) · [Houdini 目录](README.md) · [DCC](../README.md)

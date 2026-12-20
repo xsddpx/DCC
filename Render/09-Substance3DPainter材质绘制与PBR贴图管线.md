@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 09 · Substance 3D Painter 材质绘制与 PBR 贴图管线
 
@@ -256,4 +256,4 @@ flowchart BT
 
 ---
 
-[← Octane渲染管线与C4D工作流](08-Octane渲染管线与C4D工作流.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← Octane渲染管线与C4D工作流](08-Octane渲染管线与C4D工作流.md) · [Render 目录](README.md) · [DCC](../README.md)

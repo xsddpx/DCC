@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 07 · AOV 多通道、Light Group、Cryptomatte 与 EXR 合成管线
 
@@ -416,4 +416,4 @@ flowchart LR
 
 ---
 
-[← Redshift节点编辑器与StandardMaterial材质全解](06-Redshift节点编辑器与StandardMaterial材质全解.md) · [Octane渲染管线与C4D工作流 →](08-Octane渲染管线与C4D工作流.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← Redshift节点编辑器与StandardMaterial材质全解](06-Redshift节点编辑器与StandardMaterial材质全解.md) · [Octane渲染管线与C4D工作流 →](08-Octane渲染管线与C4D工作流.md) · [Render 目录](README.md) · [DCC](../README.md)

@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
+[DCC](../README.md) · [Blender 目录](README.md) · [专题](topics/README.md) · [快捷键](01B-Blender快捷键速查.md)
 
 # 06 · 几何节点（Geometry Nodes 详尽版）
 
@@ -172,4 +172,4 @@
 
 ---
 
-[← UV、材质节点与法线烘焙](05-UV、材质节点与法线烘焙.md) · [动画、骨骼绑定与驱动器 →](07-动画、骨骼绑定与驱动器.md) · [Blender 目录](README.md) · [DDC](../README.md)
+[← UV、材质节点与法线烘焙](05-UV、材质节点与法线烘焙.md) · [动画、骨骼绑定与驱动器 →](07-动画、骨骼绑定与驱动器.md) · [Blender 目录](README.md) · [DCC](../README.md)

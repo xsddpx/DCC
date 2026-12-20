@@ -1,4 +1,4 @@
-[DDC](../README.md) · [Render 目录](README.md)
+[DCC](../README.md) · [Render 目录](README.md)
 
 # 08 · Octane 渲染管线与 C4D 工作流
 
@@ -285,4 +285,4 @@ Cinema 4D 的 `Save` 路径框与 Octane / Redshift 渲染路径均原生支持 
 
 ---
 
-[← AOV多通道、灯光组、Cryptomatte与EXR合成管线](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md) · [Substance3DPainter材质绘制与PBR贴图管线 →](09-Substance3DPainter材质绘制与PBR贴图管线.md) · [Render 目录](README.md) · [DDC](../README.md)
+[← AOV多通道、灯光组、Cryptomatte与EXR合成管线](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md) · [Substance3DPainter材质绘制与PBR贴图管线 →](09-Substance3DPainter材质绘制与PBR贴图管线.md) · [Render 目录](README.md) · [DCC](../README.md)
