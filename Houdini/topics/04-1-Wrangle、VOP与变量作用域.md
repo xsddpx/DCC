@@ -85,9 +85,9 @@ classDef css fill:#f88
 
    [Autobind Groups by Name](#p-3826b07d03)
 
-![VEX现阶段常用函数讲解](../media/d/d8775abbab74f7.png)
+![VEX现阶段常用函数讲解](../../media/d8775abbab74f7.png)
 
-![VEX现阶段常用函数讲解](../media/5/5f6f074c78405d.png)
+![VEX现阶段常用函数讲解](../../media/5f6f074c78405d.png)
 
 <a name="s-2165091b2"></a>
 
@@ -231,9 +231,9 @@ color = detail(1, ”Cd” ,0);
 
 ### [Attribute Wrangle (sidefx.com)](https://www.sidefx.com/docs/houdini/nodes/sop/attribwrangle.html)
 
-![Attribute Wrangle (sidefx.com)](../media/c/cbde20b0b5f695.png)
+![Attribute Wrangle (sidefx.com)](../../media/cbde20b0b5f695.png)
 
-![Attribute Wrangle (sidefx.com)](../media/c/cb3b215e9c47c1.png)
+![Attribute Wrangle (sidefx.com)](../../media/cb3b215e9c47c1.png)
 
 <a name="s-5398497e1"></a>
 
@@ -324,11 +324,11 @@ color = detail(1, ”Cd” ,0);
 
 ### [Geometry Wrangle(sidefx.com)](https://www.sidefx.com/docs/houdini/nodes/dop/geometrywrangle.html)
 
-![Geometry Wrangle(sidefx.com)](../media/e/e04a1a3a5297f6.png)
+![Geometry Wrangle(sidefx.com)](../../media/e04a1a3a5297f6.png)
 
-![Geometry Wrangle(sidefx.com)](../media/e/edbe96d1957822.png)
+![Geometry Wrangle(sidefx.com)](../../media/edbe96d1957822.png)
 
-![Geometry Wrangle(sidefx.com)](../media/4/4296d0f3786d85.png)
+![Geometry Wrangle(sidefx.com)](../../media/4296d0f3786d85.png)
 
 <a name="p-effb4eb412"></a>
 
@@ -382,13 +382,13 @@ color = detail(1, ”Cd” ,0);
 
 ### [POP Wrangle (sidefx.com)](https://www.sidefx.com/docs/houdini/nodes/dop/POPwrangle.html)
 
-![POP Wrangle (sidefx.com)](../media/d/d4680e03faa0c3.png)
+![POP Wrangle (sidefx.com)](../../media/d4680e03faa0c3.png)
 
-![POP Wrangle (sidefx.com)](../media/1/1d48acc01c57da.png)
+![POP Wrangle (sidefx.com)](../../media/1d48acc01c57da.png)
 
-![POP Wrangle (sidefx.com)](../media/2/2a4fec0cc0ccdc.png)
+![POP Wrangle (sidefx.com)](../../media/2a4fec0cc0ccdc.png)
 
-![POP Wrangle (sidefx.com)](../media/1/1a8595a89bfa8e.png)
+![POP Wrangle (sidefx.com)](../../media/1a8595a89bfa8e.png)
 
 [^n51-1]: 整数属性将绑定到整数参数。浮点属性将绑定到浮点数、矢量、点、矩阵或矩阵4，具体取决于其元组大小。字符串属性将绑定到字符串。
 
@@ -573,12 +573,12 @@ color = detail(1, ”Cd” ,0);
 ---
 
 通用
-![Houdini VOP 数据类型 和 接口颜色](../media/f/f48df0455ca8e3.webp)
+![Houdini VOP 数据类型 和 接口颜色](../../media/f48df0455ca8e3.webp)
 
-专用![Houdini VOP 数据类型 和 接口颜色](../media/a/aee862b026a5da.webp)
+专用![Houdini VOP 数据类型 和 接口颜色](../../media/aee862b026a5da.webp)
 
 数组和自定义结构体
-![Houdini VOP 数据类型 和 接口颜色](../media/2/21b5a22ec639a3.webp)
+![Houdini VOP 数据类型 和 接口颜色](../../media/21b5a22ec639a3.webp)
 
 ---
 

@@ -31,7 +31,7 @@
   - 配置约束[Vellum Constraints SOP](../节点与术语速查.md#p-f194b2bbc9)
   - 解算[Vellum Solver SOP](../节点与术语速查.md#p-68a08c4a0a)
   - 后处理[Vellum Post Process](../节点与术语速查.md#p-219c653f0a)（可有可无）
-  - ![建立vellum流程有两种方法：](../media/3/3ea531459bba10.png)
+  - ![建立vellum流程有两种方法：](../../media/3ea531459bba10.png)
   - 这三个节点均有三个输入输出端口，其中第一个端口数据流是模拟几何体；第二个数据流是约束几何；第三个数据流是碰撞几何。
 
 <a name="s-da92b7600"></a>
@@ -74,21 +74,21 @@
 ###### 方式一：
 
 - 对模拟几何分组，再让约束只作用于其对应的组。
-  - ![方式一：](../media/f/f2c4d87f90cbf0.png)
+  - ![方式一：](../../media/f2c4d87f90cbf0.png)
 
 <a name="s-b4a495998"></a>
 
 ###### 方式二：
 
 - 先分别处理，再按数据流合并到一起输出给解算器。
-  - ![方式二：](../media/8/8c0b948e8d895a.png)
+  - ![方式二：](../../media/8c0b948e8d895a.png)
 
 <a name="s-8233944b1"></a>
 
 ###### 方式三：
 
 - 先分别处理，并单独pack每个模拟对象，再合并到一起。最后unpack输出给解算器。
-  - ![方式三：](../media/5/5dda8a697c5ea6.png)
+  - ![方式三：](../../media/5dda8a697c5ea6.png)
 - 方式三的逻辑和方式二一样，只不过显得更整洁，且没有烦人的黄色警告。推荐使用方式三，但在大多数教程或项目中，还是使用方式二的情况居多。
 
 ---
@@ -229,11 +229,11 @@
 #### Grain Collisions
 
 - <strong>Search Scale</strong>：搜寻缩放。潜在的相交粒子是任何在这个缩放距离内的两个粒子<em>f@pscale</em>属性的平均值，这个被高估了，因为通常碰撞在约束迭代过程中不会被更新，所以它需要记录的不仅仅是当前碰撞的粒子，还有那些由于早期迭代而可能开始碰撞的粒子。这个参数会影响结块过程中引力的范围，提高该值，相当于扩大了搜寻范围，使得结块能够捕捉到那些离散的颗粒，这样就只剩下较大的结块，而越难出现单个的粒子散落。
-  - [![Grain Collisions](../media/c/c0b25b4d12b5cd.jpg)](../media/c/c0b25b4d12b5cd.mp4) · [查看 MP4 · 4.6 MB](../media/c/c0b25b4d12b5cd.mp4)
-  - [解算器-高级Advanced · 工程 1 (.hip)](../projects/05B-1-解算器-高级Advanced-01.hip)
+  - [![Grain Collisions](../../media/c0b25b4d12b5cd.jpg)](../../media/c0b25b4d12b5cd.mp4) · [查看 MP4 · 4.6 MB](../../media/c0b25b4d12b5cd.mp4)
+  - [解算器-高级Advanced · 工程 1 (.hip)](../../media/05B-1-解算器-高级Advanced-01.hip)
 - <strong>Max Neighbors</strong>：最大邻居。该参数只有在去勾<strong>OpenCL/OpenCL Neighbor Search</strong>（OpenCL邻居搜索）后才能被激活使用。在单个子步骤内搜索潜在碰撞时，将考虑的最大粒子数，如果在一个点上考虑了太多的粒子，将会减慢计算，限制这个参数来封顶最多考虑的粒子量，可以避免过多的计算。如果启用了<strong>Advanced/OpenCL/OpenCL Neighbor Search</strong>（OpenCL邻居搜索），此参数将被忽略，在这种情况下，所有的邻居都会被考虑在由搜索规模决定的半径内。调低此值，可以限制大结块的出现，同时计算速度也会更快。
-  - [![Grain Collisions](../media/9/9b2137db6ae8d7.jpg)](../media/9/9b2137db6ae8d7.mp4) · [查看 MP4 · 2.3 MB](../media/9/9b2137db6ae8d7.mp4)
-  - [解算器-高级Advanced · 工程 2 (.hip)](../projects/05B-1-解算器-高级Advanced-02.hip)
+  - [![Grain Collisions](../../media/9b2137db6ae8d7.jpg)](../../media/9b2137db6ae8d7.mp4) · [查看 MP4 · 2.3 MB](../../media/9b2137db6ae8d7.mp4)
+  - [解算器-高级Advanced · 工程 2 (.hip)](../../media/05B-1-解算器-高级Advanced-02.hip)
 - <strong>Assume Uniform Radius</strong>：假设均匀半径。多数情况下，所有粒子的尺寸大小是一样的，也就是<em>f@pscale</em>属性值一样，在寻邻计算中，这种一致性、均匀性能够降低计算负担，加快计算速度，这也是默认勾选该参数的主要目的。但是在某些特殊情景下，<em>f@pscale</em>属性值会因为某个目的而被设置为不同的值，若此时还启用该参数，将会导致不可预料的错误，所以这个时候我们就需要关闭该选项了。
 - <strong>Ignore Neighbors with Same Name or Piece</strong>：忽略同名或相同部件的邻居。
 - <strong>Repulsion weight</strong>：（全局）斥力权重。
@@ -244,8 +244,8 @@
 #### Fluids
 
 - <strong>Kernel Radius Scale</strong>：核半径缩放。这个参数缩放的是解算过程中对邻近粒子的搜索半径，从宏观上来讲可以影响由表面张力产生的液滴的大小，在较大的搜索范围下，表面张力让越来越多的粒子相互吸引，从而产生较大的液滴和较少的离散颗粒。需要注意的是：太高的值将导致更多邻居列表的内存使用和很慢的模拟，此外，数值远低于3或高于5会导致不稳定。
-  - [![Fluids](../media/f/fd6d50a367cb46.jpg)](../media/f/fd6d50a367cb46.mp4) · [查看 MP4 · 7.5 MB](../media/f/fd6d50a367cb46.mp4)
-  - [解算器-高级Advanced · 工程 3 (.hip)](../projects/05B-1-解算器-高级Advanced-03.hip)
+  - [![Fluids](../../media/fd6d50a367cb46.jpg)](../../media/fd6d50a367cb46.mp4) · [查看 MP4 · 7.5 MB](../../media/fd6d50a367cb46.mp4)
+  - [解算器-高级Advanced · 工程 3 (.hip)](../../media/05B-1-解算器-高级Advanced-03.hip)
 - <strong>Viscosity</strong>：黏性，全局黏性值。
 - <strong>Surface Tension</strong>：表面张力，全局表面张力。
 - <strong>Spatial Sort Interval</strong>：空间排序间隔。vellum流体的模拟需要进行很多涉及邻近点的计算，通常情况下，如果能够确保三维空间中邻近的点在内存中也是邻近的，那会大大改善计算性能。这个参数就可以在指定的帧间隔内对粒子进行空间排序，以加速邻近点的计算。建议在处理非常黏稠的流体时启用此选项，因为它可以显著加快计算速度。但是需要注意：点序号会在粒子的每一次排序中发生变化，因此，在模拟之前添加一个<em>i@id</em>属性是很有用的，这样如果以后需要进行其它后期处理，就有了可依赖的编号。
@@ -346,19 +346,19 @@
 #### Triangulation
 
 - <strong>Triangulation</strong>一共有三种模式：<strong>None</strong>、<strong>Regular</strong>、<strong>Alternating</strong>。以下是三种模式如何分割模拟几何：
-  - ![Triangulation](../media/3/3f6907444b25c5.png)
+  - ![Triangulation](../../media/3f6907444b25c5.png)
 - 然后是三种模式下生成的约束对比：
-  - ![Triangulation](../media/3/3037f76e9f98ed.png)
+  - ![Triangulation](../../media/3037f76e9f98ed.png)
 - 最后是模拟行为的对比：
   - <strong>None</strong>：不执行分割。该模式在所有对角线方向上均不能保持良好的约束形态。
-    - [![Triangulation](../media/2/2e126e77d8e504.jpg)](../media/2/2e126e77d8e504.mp4) · [查看 MP4 · 4.6 MB](../media/2/2e126e77d8e504.mp4)
-    - [三角化Triangulation · 工程 1 (.hip)](../projects/05B-1-三角化Triangulation-01.hip)
+    - [![Triangulation](../../media/2e126e77d8e504.jpg)](../../media/2e126e77d8e504.mp4) · [查看 MP4 · 4.6 MB](../../media/2e126e77d8e504.mp4)
+    - [三角化Triangulation · 工程 1 (.hip)](../../media/05B-1-三角化Triangulation-01.hip)
   - <strong>Regular</strong>：规则模式，简单的分割三角形。该模式只能在某个对角线方向上保持良好的约束形态。
-    - [![Triangulation](../media/9/94d8dc4fc7a0d8.jpg)](../media/9/94d8dc4fc7a0d8.mp4) · [查看 MP4 · 11.0 MB](../media/9/94d8dc4fc7a0d8.mp4)
-    - [三角化Triangulation · 工程 2 (.hip)](../projects/05B-1-三角化Triangulation-02.hip)
+    - [![Triangulation](../../media/94d8dc4fc7a0d8.jpg)](../../media/94d8dc4fc7a0d8.mp4) · [查看 MP4 · 11.0 MB](../../media/94d8dc4fc7a0d8.mp4)
+    - [三角化Triangulation · 工程 2 (.hip)](../../media/05B-1-三角化Triangulation-02.hip)
   - <strong>Alternating</strong>：交替模式，尝试扭转三角形的分割，使其有一个不太规则的结构。该模式在任意对角线方向上均能保持良好的约束形态。
-    - [![Triangulation](../media/d/d32f3c718bcb24.jpg)](../media/d/d32f3c718bcb24.mp4) · [查看 MP4 · 10.6 MB](../media/d/d32f3c718bcb24.mp4)
-    - [三角化Triangulation · 工程 3 (.hip)](../projects/05B-1-三角化Triangulation-03.hip)
+    - [![Triangulation](../../media/d32f3c718bcb24.jpg)](../../media/d32f3c718bcb24.mp4) · [查看 MP4 · 10.6 MB](../../media/d32f3c718bcb24.mp4)
+    - [三角化Triangulation · 工程 3 (.hip)](../../media/05B-1-三角化Triangulation-03.hip)
 
 ### Case
 
@@ -372,7 +372,7 @@
 
 - 质量mass在模拟中起着至关重要的作用，它会影响粒子所受的力，以及粒子和其它vellum几何部件的相互作用，以及约束的强度。有四种测定质量的方法：<strong>Unchanged</strong>、<strong>Set Uniform</strong>、<strong>Calculate Uniform</strong>、<strong>Calculate Varying</strong>。
 - 质量会影响模拟的结果。当质量很小时，受重力的影响会变小；但是当质量变大时，受重力的影响也会变大，如果模拟几何是布料的话就会被拉伸。也就是说，根据质量的不同，布料等几何对象的行为会发生巨大的变化。下图展示不同质量下布料被拉伸时的表现情况：
-  - [![Tips](../media/9/9e85122f02898f.jpg)](../media/9/9e85122f02898f.mp4) · [查看 MP4 · 2.0 MB](../media/9/9e85122f02898f.mp4)
+  - [![Tips](../../media/9e85122f02898f.jpg)](../../media/9e85122f02898f.mp4) · [查看 MP4 · 2.0 MB](../../media/9e85122f02898f.mp4)
 - 和多数参数一样，质量属性<em>f@mass</em>也可以由我们自创建、自定义。但是需要注意，质量0和-1各自所代表的含义。
 
 <a name="s-e7bf175b2"></a>
@@ -381,20 +381,20 @@
 
 - <strong>Unchanged</strong>：不改变模式，意味着当前约束不设置也不修改<em>f@mass</em>属性。
 - <strong>Set Uniform</strong>：统一设置模式，就是将<em>f@mass</em>属性统一设置为一个指定的值。这个模式有一个致命的缺点：在相同面积下，分辨率越高的布料总质量也会越高。这是由于所有点都被设置了一个统一的质量，总的质量就会受到点数的影响，而分辨率高的布料往往意味着更多的点数，所以就会表现的越重。下面是在相同面积不同分辨率下使用该模式的对比，不难看出，随着分辨率的提升，布料变得越来越重，被拉伸的也越来越厉害。事实证明，总质量会因为分辨率而发生变化，而这又会导致其他变化。
-  - [![测定质量的四种方法](../media/8/8ca5719d7a23d3.jpg)](../media/8/8ca5719d7a23d3.mp4) · [查看 MP4 · 1.9 MB](../media/8/8ca5719d7a23d3.mp4)
-  - [质量Mass · 工程 1 (.hip)](../projects/05B-1-质量Mass-01.hip)
+  - [![测定质量的四种方法](../../media/8ca5719d7a23d3.jpg)](../../media/8ca5719d7a23d3.mp4) · [查看 MP4 · 1.9 MB](../../media/8ca5719d7a23d3.mp4)
+  - [质量Mass · 工程 1 (.hip)](../../media/05B-1-质量Mass-01.hip)
 - <strong>Calculate Uniform</strong>：均匀计算模式，就是计算每一块的总面积，乘以<strong>density</strong>密度参数，然后平均分布在每个点上。如此一来总质量就只由布料的总面积和密度参数的乘积决定。而每个点单独的质量则是由总质量除以总点数来得到的，在面积和密度都一定的情况下，分辨率高的布料上每个点的质量就小，分辨率低的布料上每个点的质量就高，但是总质量不再受点数影响，这样就可以避免因为点数不一导致的重量不一的问题。 ^824821
-  - [![测定质量的四种方法](../media/8/855ae0913912c0.jpg)](../media/8/855ae0913912c0.mp4) · [查看 MP4 · 1.9 MB](../media/8/855ae0913912c0.mp4)
-  - [质量Mass · 工程 2 (.hip)](../projects/05B-1-质量Mass-02.hip)
+  - [![测定质量的四种方法](../../media/855ae0913912c0.jpg)](../../media/855ae0913912c0.mp4) · [查看 MP4 · 1.9 MB](../../media/855ae0913912c0.mp4)
+  - [质量Mass · 工程 2 (.hip)](../../media/05B-1-质量Mass-02.hip)
   - 但是这个模式也有自己的缺点，就是在面对拓扑不均匀的布料时，质量也会分布的不均匀，来看下面的对比。出现下面情况的原因其实也很简单，虽然总质量一样，都是面积乘以密度，但是每个点单独的质量还是一样的，虽说点多的独立质量小，但也架不住过多的点集中到一个区域去，这也就导致了总质量的大部分都集中到点密集的区域去了，这对于拓扑不均匀，点分布不均匀的布料来说，质量也就会分布不均匀。
-  - [![测定质量的四种方法](../media/3/39387cf164797d.jpg)](../media/3/39387cf164797d.mp4) · [查看 MP4 · 1.4 MB](../media/3/39387cf164797d.mp4)
-  - [质量Mass · 工程 3 (.hip)](../projects/05B-1-质量Mass-03.hip)
+  - [![测定质量的四种方法](../../media/39387cf164797d.jpg)](../../media/39387cf164797d.mp4) · [查看 MP4 · 1.4 MB](../../media/39387cf164797d.mp4)
+  - [质量Mass · 工程 3 (.hip)](../../media/05B-1-质量Mass-03.hip)
   - 另外关于这个模式还有很重要的一点是：它对几何体的每个部分是单独计算的。其中如何定义各个部分是基于参数<strong>Define Pieces</strong>，默认使用的是基于连通性（<strong>From Connectivity</strong>）的方式，也可以修改为基于属性（<strong>From Attribute</strong>）的方式。下面的例子简单演示了该模式是如何基于连通性进行单独计算的（每张图中的两个面料作为一个整体输入）。
-    - ![测定质量的四种方法](../media/4/4971615f9a9e19.png) ![测定质量的四种方法](../media/a/ab02552fb2672b.jpg)
-    - [质量Mass · 工程 4 (.hip)](../projects/05B-1-质量Mass-04.hip)
+    - ![测定质量的四种方法](../../media/4971615f9a9e19.png) ![测定质量的四种方法](../../media/ab02552fb2672b.jpg)
+    - [质量Mass · 工程 4 (.hip)](../../media/05B-1-质量Mass-04.hip)
 - <strong>Calculate Varying</strong>：计算变化模式，此模式能够为每个点计算一个有差异的属性值，每个点都累积了它在每个所属多边形中的面积份额，然后乘以密度<strong>density</strong>。在面对拓扑不均匀的面料时，由于点密集区域的三角形面积小，所以能够提供的面积份额也少，导致密集区域单个点的质量非常小，相反不密集区域单个点的质量大一些，再配合点数的平衡，就能使得各个区域的质量分布均匀化。这种方式通常能给出最精确的物理结果，特别是当几何体的分辨率发生变化时。下面来看看该模式在应对拓扑不均匀时的表现(效果不好可适当提高子步数)：
-  - ![测定质量的四种方法](../media/9/94ad262fcfac9b.webp)
-  - [质量Mass · 工程 5 (.hip)](../projects/05B-1-质量Mass-05.hip)
+  - ![测定质量的四种方法](../../media/94ad262fcfac9b.webp)
+  - [质量Mass · 工程 5 (.hip)](../../media/05B-1-质量Mass-05.hip)
 
 <a name="s-48028ac1f"></a>
 
@@ -404,8 +404,8 @@
 - 需要注意的是：这里对质量的改变并不会影响到其它动力学的模拟，其它模拟还是遵循这正常的质量属性值。
 - [Vellum Constraints SOP](../节点与术语速查.md#p-f194b2bbc9)上提供的<strong>Layer</strong>参数只能为我们的模拟几何提供一个统一的层号，当你将所有布料一次性输入时，我们还需要自己手动去创建这个分层属性<em>i@layer</em>，以区分每一层的布料。
 - 下面三个图片从左到右依次展示了：不处理穿插、大量提高迭代、少量提高迭代加分层这三种情况下的穿插表现（红色部分为穿插的可视化）。
-  - ![分层Layer](../media/0/06ec438f28f7db.webp) ![分层Layer](../media/7/7a6f2a40c1a8a5.gif) ![分层Layer](../media/2/2a41c6ed00e5a2.webp)
-  - [质量Mass · 工程 6 (.hip)](../projects/05B-1-质量Mass-06.hip)
+  - ![分层Layer](../../media/06ec438f28f7db.webp) ![分层Layer](../../media/7a6f2a40c1a8a5.gif) ![分层Layer](../../media/2a41c6ed00e5a2.webp)
+  - [质量Mass · 工程 6 (.hip)](../../media/05B-1-质量Mass-06.hip)
 
 ### Case
 
@@ -430,14 +430,14 @@
 - <strong>Unchanged</strong>：不改变上游设置的<em>f@pscale</em>属性值。
 - <strong>Set Uniform</strong>：将<em>f@pscale</em>属性设置为指定值。
 - <strong>Calculate Uniform</strong>：以每个部件为基础单元计算点的<em>f@pscale</em>属性的统一值，每个部件由<strong>Define Pieces</strong>的设置来区分来定义。厚度值是基于所有边的长度和，再除于边数量计算出来的，所有点共享这个平均值，并由<strong>Edge Length Scale</strong>边缘长度比例参数缩放。此设置通常可避免过多的自碰撞，同时保持厚度均匀。下面来看一组该模式下不同厚度的对比。 ^8771dd
-  - ![测定厚度的四种方法](../media/1/1b97273ea1309d.webp)
-  - [厚度Thickness · 工程 1 (.hip)](../projects/05B-1-厚度Thickness-01.hip)
+  - ![测定厚度的四种方法](../../media/1b97273ea1309d.webp)
+  - [厚度Thickness · 工程 1 (.hip)](../../media/05B-1-厚度Thickness-01.hip)
   - 在此模式下将<strong>Edge Length Scale</strong>设置为2，<em>f@pscale</em>将近似还原为平均值，在长度均匀的情况下，这个值就是边的长度，所以尽量不要让<strong>Edge Length Scale</strong>超过2，因为这样会导致自相交，甚至为了保险起见不超过1是最好的。但其实vellum有自己的一套保护机制，就算你将<strong>Edge Length Scale</strong>设置的产生了自相交，它也会在解算的第一帧将<em>f@pscale</em>还原到一个正常的值，这个正常的值是vellum所自动记录的最初的距离长度，它会在第一帧自相交发生的那一刻生效以减小<em>f@pscale</em>的值，这也可以防止自相交的几何爆炸开。
-    - [![测定厚度的四种方法](../media/7/73fb839d7a043b.jpg)](../media/7/73fb839d7a043b.mp4) · [查看 MP4 · 3.2 MB](../media/7/73fb839d7a043b.mp4)
-    - [厚度Thickness · 工程 2 (.hip)](../projects/05B-1-厚度Thickness-02.hip)
+    - [![测定厚度的四种方法](../../media/73fb839d7a043b.jpg)](../../media/73fb839d7a043b.mp4) · [查看 MP4 · 3.2 MB](../../media/73fb839d7a043b.mp4)
+    - [厚度Thickness · 工程 2 (.hip)](../../media/05B-1-厚度Thickness-02.hip)
   - 特别需要注意的是：这种自我保护机制不仅能防止开始时的自我渗透，还能在自我渗透消失后，自动慢慢的回调<em>f@pscale</em>的值，以匹配我们设定的厚度。好比在布料转角折叠的位置，在模拟开始的那一帧，因为我们设置了一个较大的超过1的<strong>Edge Length Scale</strong>，所以转角位置的<em>f@pscale</em>被保护机制缩小成了一个很小的值。但随着模拟的继续进行，一旦vellum发现没有了自相交，它就会逐渐恢复转角的这个过小的\*@pscale\*，使其慢慢的回调到我们设定好的<strong>Edge Length Scale</strong>，以免布料靠得过近。这种保护机制和回调机制很好的模拟了布料折叠时的叠层状态。
-    - [![测定厚度的四种方法](../media/f/f8d743af42e295.jpg)](../media/f/f8d743af42e295.mp4) · [查看 MP4 · 2.9 MB](../media/f/f8d743af42e295.mp4)
-    - [厚度Thickness · 工程 3 (.hip)](../projects/05B-1-厚度Thickness-03.hip)
+    - [![测定厚度的四种方法](../../media/f8d743af42e295.jpg)](../../media/f8d743af42e295.mp4) · [查看 MP4 · 2.9 MB](../../media/f8d743af42e295.mp4)
+    - [厚度Thickness · 工程 3 (.hip)](../../media/05B-1-厚度Thickness-03.hip)
 - <strong>Calculate Varying</strong>：计算点的<em>f@pscale</em>属性的不同值。厚度值基于连接到每个点的边的平均长度，由<strong>Edge Length Scale</strong>边缘长度比例参数缩放。此设置更适合不同分辨率的几何体，但通常会给出不均匀的厚度值。
 - <strong>Visualize Thickness</strong>：可视化厚度，可以让我们不进入解算就看到厚度的形态。 ^e8d8a4
 
@@ -457,14 +457,14 @@
 - <strong>Normal Drag</strong>：法向阻力，创建<em>f@dragnormal</em>属性并将其设置为此值。当风力在其表面的法线方向或垂直于曲线的方向上施加到点上时，这会缩放点的阻力。 ^588da9
 - <strong>Tangent Drag</strong>：切向阻力，创建<em>f@dragtangent</em>属性并将其设置为此值。当风力在其表面的切线方向或与曲线相切方向上施加到点上时，这会缩放点的阻力。 ^465976
 - 先来看一组在无风环境下，不同阻力值的对比测试。
-  - ![重要参数解析](../media/d/d54dde36d45175.webp)
-  - [阻力Drag · 工程 1 (.hipnc)](../projects/05B-1-阻力Drag-01.hipnc)
+  - ![重要参数解析](../../media/d54dde36d45175.webp)
+  - [阻力Drag · 工程 1 (.hipnc)](../../media/05B-1-阻力Drag-01.hipnc)
 - 再来看一组有风环境下的对比测试。不难看出默认值10/0.1的效果最好，这也符合现实生活中旗帜的受力分析。
-  - [![重要参数解析](../media/7/75e368baf0fceb.jpg)](../media/7/75e368baf0fceb.mp4) · [查看 MP4 · 8.5 MB](../media/7/75e368baf0fceb.mp4)
-  - [阻力Drag · 工程 2 (.hipnc)](../projects/05B-1-阻力Drag-02.hipnc)
+  - [![重要参数解析](../../media/75e368baf0fceb.jpg)](../../media/75e368baf0fceb.mp4) · [查看 MP4 · 8.5 MB](../../media/75e368baf0fceb.mp4)
+  - [阻力Drag · 工程 2 (.hipnc)](../../media/05B-1-阻力Drag-02.hipnc)
 - 最后再来看一组法向和切向的对比。
-  - ![重要参数解析](../media/0/0db0132987a63a.webp)
-  - [阻力Drag · 工程 3 (.hipnc)](../projects/05B-1-阻力Drag-03.hipnc)
+  - ![重要参数解析](../../media/0db0132987a63a.webp)
+  - [阻力Drag · 工程 3 (.hipnc)](../../media/05B-1-阻力Drag-03.hipnc)
 
 ### Case
 

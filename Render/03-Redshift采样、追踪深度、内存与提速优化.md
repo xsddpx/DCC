@@ -58,13 +58,13 @@
 
 | 手动采样基线 | 增加 GI 样本 | 再增加光源阴影样本 |
 | :---: | :---: | :---: |
-| ![手动采样基线](media/4/4fa8c2745f24a2.webp) | ![增加 GI 样本](media/1/17343e7643b8e5.webp) | ![再增加光源阴影样本](media/9/9ac307dc378699.webp) |
+| ![手动采样基线](../media/4fa8c2745f24a2.webp) | ![增加 GI 样本](../media/17343e7643b8e5.webp) | ![再增加光源阴影样本](../media/9ac307dc378699.webp) |
 
 **看图**　恢复景深与运动模糊后，用同一取景裁切比较。Show Samples 的亮部代表分配了更多采样，无法单独证明成片过曝。
 
 | 固定采样 | 自适应采样 | Show Samples |
 | :---: | :---: | :---: |
-| ![固定采样](media/5/5878c922ce9a87.webp) | ![自适应采样](media/7/76f52cb4b35367.webp) | ![Show Samples](media/6/62e37832649a48.png) |
+| ![固定采样](../media/5878c922ce9a87.webp) | ![自适应采样](../media/76f52cb4b35367.webp) | ![Show Samples](../media/62e37832649a48.png) |
 
 ```mermaid
 flowchart TB

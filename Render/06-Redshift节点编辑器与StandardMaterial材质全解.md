@@ -111,25 +111,25 @@ flowchart LR
 
 | 金属度 0 | 金属度 0.5 | 金属度 1 |
 | :---: | :---: | :---: |
-| ![金属度 0](media/5/527fb401413d21.png) | ![金属度 0.5](media/8/868b9dc17e2882.png) | ![金属度 1](media/0/0d20ab24110b56.png) |
+| ![金属度 0](../media/527fb401413d21.png) | ![金属度 0.5](../media/868b9dc17e2882.png) | ![金属度 1](../media/0d20ab24110b56.png) |
 
 **看图**　看反射中灯箱的边界。粗糙度增加时高光会变宽，峰值变低，不能把高光变暗直接解释成反射能量消失。
 
 | 粗糙度 0 | 粗糙度 0.25 | 粗糙度 0.75 |
 | :---: | :---: | :---: |
-| ![粗糙度 0](media/c/c0a7140c872046.png) | ![粗糙度 0.25](media/6/6b70809a0bf7ec.png) | ![粗糙度 0.75](media/f/fdc26d594ddb61.png) |
+| ![粗糙度 0](../media/c0a7140c872046.png) | ![粗糙度 0.25](../media/6b70809a0bf7ec.png) | ![粗糙度 0.75](../media/fdc26d594ddb61.png) |
 
 **看图**　对次表面散射先核对模型尺寸，再调 Scale。观察薄处的透光和厚处的颜色，避免为了提亮整体而过度放大散射距离。
 
 | Scale 0.25 | Scale 1 | Scale 5 |
 | :---: | :---: | :---: |
-| ![Scale 0.25](media/d/d31349e41f3f7d.png) | ![Scale 1](media/8/8b7824d6274e4d.png) | ![Scale 5](media/2/23ae1595d5aabb.png) |
+| ![Scale 0.25](../media/d31349e41f3f7d.png) | ![Scale 1](../media/8b7824d6274e4d.png) | ![Scale 5](../media/23ae1595d5aabb.png) |
 
 **看图**　在布料褶皱上看掠射角的亮度。Sheen 提供额外的纤维反射层，修改它时保持 Base 和灯光不变。
 
 | Sheen 0 | Sheen 0.5 | Sheen 1 |
 | :---: | :---: | :---: |
-| ![Sheen 0](media/1/1440c9cfb18fd7.png) | ![Sheen 0.5](media/7/7e9132c82cdec5.png) | ![Sheen 1](media/1/13392cb420986d.png) |
+| ![Sheen 0](../media/1440c9cfb18fd7.png) | ![Sheen 0.5](../media/7e9132c82cdec5.png) | ![Sheen 1](../media/13392cb420986d.png) |
 
 <a name="s-06574a88f"></a>
 
@@ -300,19 +300,19 @@ $$\text{RGB 各通道平均散射距离} = \text{Subsurface Radius (RGB)} \times
 
 **透射深度与散射颜色**
 
-[![透射深度与散射颜色 1](media/7/75fe557a9a1afc.jpg)](media/7/75fe557a9a1afc.mp4) · [查看 MP4 · 1.4 MB](media/7/75fe557a9a1afc.mp4)
+[![透射深度与散射颜色 1](../media/75fe557a9a1afc.jpg)](../media/75fe557a9a1afc.mp4) · [查看 MP4 · 1.4 MB](../media/75fe557a9a1afc.mp4)
 
-[![透射深度与散射颜色 2](media/5/5f7b3bf6345d38.jpg)](media/5/5f7b3bf6345d38.mp4) · [查看 MP4 · 1.3 MB](media/5/5f7b3bf6345d38.mp4)
+[![透射深度与散射颜色 2](../media/5f7b3bf6345d38.jpg)](../media/5f7b3bf6345d38.mp4) · [查看 MP4 · 1.3 MB](../media/5f7b3bf6345d38.mp4)
 
 **散射方向**
 
-[![散射方向 1](media/0/01b807e54eeb0b.jpg)](media/0/01b807e54eeb0b.mp4) · [查看 MP4 · 0.9 MB](media/0/01b807e54eeb0b.mp4)
+[![散射方向 1](../media/01b807e54eeb0b.jpg)](../media/01b807e54eeb0b.mp4) · [查看 MP4 · 0.9 MB](../media/01b807e54eeb0b.mp4)
 
-[![散射方向 2](media/1/1f7d255a26e5ce.jpg)](media/1/1f7d255a26e5ce.mp4) · [查看 MP4 · 1.2 MB](media/1/1f7d255a26e5ce.mp4)
+[![散射方向 2](../media/1f7d255a26e5ce.jpg)](../media/1f7d255a26e5ce.mp4) · [查看 MP4 · 1.2 MB](../media/1f7d255a26e5ce.mp4)
 
 **色散**
 
-[![色散 1](media/0/05797feae904ae.jpg)](media/0/05797feae904ae.mp4) · [查看 MP4 · 0.7 MB](media/0/05797feae904ae.mp4)
+[![色散 1](../media/05797feae904ae.jpg)](../media/05797feae904ae.mp4) · [查看 MP4 · 0.7 MB](../media/05797feae904ae.mp4)
 
 <a name="s-f15b16c98"></a>
 
@@ -320,13 +320,13 @@ $$\text{RGB 各通道平均散射距离} = \text{Subsurface Radius (RGB)} \times
 
 **看图**　用灰度遮罩混合两个完整的材质时，先把两层替换为容易区分的纯色，确认遮罩方向再恢复真实材质。
 
-![Material Blender 网络](media/2/24d7b72a9c8599.png)
+![Material Blender 网络](../media/24d7b72a9c8599.png)
 
 **看图**　使用 Color Layer 混合纹理时，先检查上下层的顺序、Alpha 和混合模式。若要在两种完整的着色响应之间切换，再使用材质混合。
 
 | 图层设置 | 图层输出 |
 | :---: | :---: |
-| ![图层设置](media/e/eff95e81d692f2.png) | ![图层输出](media/0/00b7c51ed0c4c0.png) |
+| ![图层设置](../media/eff95e81d692f2.png) | ![图层输出](../media/00b7c51ed0c4c0.png) |
 
 <a name="s-474e0a0f5"></a>
 

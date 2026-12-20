@@ -214,7 +214,7 @@ f@attractionweight  //关闭时粒子自然粘在一起的程度，零禁用聚�
 | `vector` | `P`,`pprevious`,`plast`,`v`,`vprevious`,`vlast` | (Point) For 2nd order we need the previous frames position and velocity (`pprevious`,`vprevious`), and the frame before that, two frames ago`(plast`,`vlast`). |
 | `point`,`vector` | `orient`,`orientprevious`,`orientlast`,`w`,`wprevious`,`wlast` | (Point) Hair requires point orientations and the corresponding angular velocity (w). Same previous/last. |
 | `integer` | `stopped` | (Point) This is a standard POP attribute, but it is used and respected by Vellum. Auto-sleep and awaken will manipulate the stopped attribute. Pins that are to be released can be controlled using stopped rather than setting the mass to zero. <br>Stopped controls both orientation and position updates via bits 0 and 1. <br><em>🔹 0 - Particle is free.</em> 1 - Particle can rotate, but is fixed in space.<br><em>🔹</em> 2 - Particle can’t rotate, but is free to move in space.<br><em>🔹</em> 3 - Particle can’t rotate or move.<br> |
-| `integer` | `dead` | (Point) This is a standard POP attribute, but it is used and respected by Vellum. If set to 1 the point and any associated constraints will be removed from the simulation.  This attribute can be set easily with the![Dynamics: state](../media/8/8f5f48c1c33eb1.svg)[POP Kill](https://www.sidefx.com/docs/houdini/nodes/dop/POPkill.html "A POP node that kills particles.")DOP. |
+| `integer` | `dead` | (Point) This is a standard POP attribute, but it is used and respected by Vellum. If set to 1 the point and any associated constraints will be removed from the simulation.  This attribute can be set easily with the![Dynamics: state](../../media/8f5f48c1c33eb1.svg)[POP Kill](https://www.sidefx.com/docs/houdini/nodes/dop/POPkill.html "A POP node that kills particles.")DOP. |
 
 <a name="s-92b493e1f"></a>
 
@@ -282,7 +282,7 @@ There are many types of constraints, so the meaning of these variables is often 
 | `float` | `stiffness` | (Prim)`0..1e10`. How strongly to enforce the constraint. High values may not be achieved with a given iteration count, but low values should stop getting stronger at a certain iteration level. |
 | `float` | `compressionstiffness` | (Prim)`0..1e10`. How strongly to enforce the constraint when it is being compressed. High values may not be achieved with a given iteration count, but low values should stop getting stronger at a certain iteration level. |
 | `float` | `stiffnessdropoff` `stiffnessscaled` `stiffnessdropoffmin` | (Prim) The distance from the rest state at which the stiffness of the constraint drops off to zero, or increases from zero to full stiffness, depending on the direction of the dropoff.  A negative values indicates a decreasing dropoff, where the stiffness starts at full strength and decreases to zero at the Dropoff distance from the rest state.  A positive value indicates an increasing dropoff, where the stiffness starts at zero and increases to full stiffness at the specified distance from rest.  For stretch constraints this value is in length units; for bend constraints it is stored in degrees. The effective stiffness value used in constraint solving will be stored in`stiffnessscaled`when`stiffnessdropoff`is in effect. If the`stiffnessdropoffmin`attribute exists and is greater than zero, its value will be used as the minimum stiffness when calculating the final stiffness value due to dropoff. |
-| `string` | `type` | (Prim) Type of the constraint.   `distance`,`stitch`,`branchstitch`  Constraints the points to be`restlength`apart.`distance`is used for intrinsic distance constraints, like the edges of triangles or hairs.`stitch`is an alias for distance. It acts the same, but semantically is used for non-topological elastics added to the sim.`branchstitch`is used for the automatic branch welding.   `ptprim`  Constraint between a point and a location on a primitive, usually created with the<strong>\_Use Closest Location on Primitive</strong>option on the![Dynamics: parameters](../media/8/8d254ce581c523.svg)[Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html "Configure constraints on geometry for the Vellum solvers.")SOP.  In that case`restvector`stores the UV coordinates of the location on the primitive.  The primitive can be a line segment, triangle, or quadrilateral, meaning the constraint can contain 3, 4, or 5 points, respectively.   `bend`  A four-point constraint. The points represent the 4 points of two triangles that share an edge. The constraint is applied to maintain an angle along the shared edge.   `trianglebend`  A three-point constraint. The constraint maintains the distance between the middle point and the centroid of the triangle. This maintains the bend of lines.   `angle`  A three-point constraint. Maintains the dihedral angle measured at the middle points. This is used by the String constraint types.   `tetvolume`  A four-point constraint. Maintains the volume of the tetrahedron described by the four points.   `pressure`  A many-point constraint. All the points represent a surface of a mesh. Volume is computed on the mesh and stored on the points, and then all the points are inflated or deflated to maintain that volume.   `attach`,`pin`  Pins a point to a certain world space location.`attach`implies updating the target location from the target attributes per-substep.`pin`by contrast is updated according to the`matchanimation`attribute.   `attachnormal`  An additional constraint created for Attach to Geometry constraints when \__Tangent Stiffness\_ is enabled.  This constraint keeps the constrained point aligned with                the target object normal, as specified in the`restdir`attribute.   `pinorient`  Pins the orientation of the point to match the rest orientation.   `bendtwist`  Two point constraint. Constrains the orientation of points on an edge to be consistent, thereby creating torsion effects along hairs.   `stretchshear`  Two point constraint. Combination of both a distance constraint and a bend constraint for edges. This is used by hair.   `tetfiber`  A tetrahedral constraint that allows compressing the tetrahedron along the local space direction specified in its points'`materialW`attribute.   `triarap`  An As-Rigid-As-Possible stretch constraint on triangles that minimizes deviation from the triangle’s rest shape, stored in`restvector`.   `tetarap*`  An As-Rigid-As-Possible stretch constraint on tetrahedra that minimizes deviation from the tetrahedron’s rest shape, stored in`restmatrix`.  There are variations of this constraint type for linear vs. non-linear and whether it is volume-preserving.   `shapematch`  A constraint that attempts to keep the original shape of the constrained points, as stored in the constraint geometry’s`rest`point attribute. |
+| `string` | `type` | (Prim) Type of the constraint.   `distance`,`stitch`,`branchstitch`  Constraints the points to be`restlength`apart.`distance`is used for intrinsic distance constraints, like the edges of triangles or hairs.`stitch`is an alias for distance. It acts the same, but semantically is used for non-topological elastics added to the sim.`branchstitch`is used for the automatic branch welding.   `ptprim`  Constraint between a point and a location on a primitive, usually created with the<strong>\_Use Closest Location on Primitive</strong>option on the![Dynamics: parameters](../../media/8d254ce581c523.svg)[Vellum Constraints](https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html "Configure constraints on geometry for the Vellum solvers.")SOP.  In that case`restvector`stores the UV coordinates of the location on the primitive.  The primitive can be a line segment, triangle, or quadrilateral, meaning the constraint can contain 3, 4, or 5 points, respectively.   `bend`  A four-point constraint. The points represent the 4 points of two triangles that share an edge. The constraint is applied to maintain an angle along the shared edge.   `trianglebend`  A three-point constraint. The constraint maintains the distance between the middle point and the centroid of the triangle. This maintains the bend of lines.   `angle`  A three-point constraint. Maintains the dihedral angle measured at the middle points. This is used by the String constraint types.   `tetvolume`  A four-point constraint. Maintains the volume of the tetrahedron described by the four points.   `pressure`  A many-point constraint. All the points represent a surface of a mesh. Volume is computed on the mesh and stored on the points, and then all the points are inflated or deflated to maintain that volume.   `attach`,`pin`  Pins a point to a certain world space location.`attach`implies updating the target location from the target attributes per-substep.`pin`by contrast is updated according to the`matchanimation`attribute.   `attachnormal`  An additional constraint created for Attach to Geometry constraints when \__Tangent Stiffness\_ is enabled.  This constraint keeps the constrained point aligned with                the target object normal, as specified in the`restdir`attribute.   `pinorient`  Pins the orientation of the point to match the rest orientation.   `bendtwist`  Two point constraint. Constrains the orientation of points on an edge to be consistent, thereby creating torsion effects along hairs.   `stretchshear`  Two point constraint. Combination of both a distance constraint and a bend constraint for edges. This is used by hair.   `tetfiber`  A tetrahedral constraint that allows compressing the tetrahedron along the local space direction specified in its points'`materialW`attribute.   `triarap`  An As-Rigid-As-Possible stretch constraint on triangles that minimizes deviation from the triangle’s rest shape, stored in`restvector`.   `tetarap*`  An As-Rigid-As-Possible stretch constraint on tetrahedra that minimizes deviation from the tetrahedron’s rest shape, stored in`restmatrix`.  There are variations of this constraint type for linear vs. non-linear and whether it is volume-preserving.   `shapematch`  A constraint that attempts to keep the original shape of the constrained points, as stored in the constraint geometry’s`rest`point attribute. |
 
 ##### Dynamics: state
 
@@ -403,7 +403,7 @@ There are many types of constraints, so the meaning of these variables is often 
 
 ## Vellum-LY
 
-![Vellum-LY](../media/1/1f4f90ee4dbb3a.png)
+![Vellum-LY](../../media/1f4f90ee4dbb3a.png)
 
 <a name="s-31070f440"></a>
 
@@ -477,7 +477,7 @@ There are many types of constraints, so the meaning of these variables is often 
 > 1. Run Over决定了遍历次数，如果primnum和ptnum不一致，就应该思考两者的对应关系，把ptnum转换成primnum相关的数据，两者必须一一对应才能正确执行，绝非平均
 > 2. 例如右侧遍历primitive，此时的@ptnum对应的是每个primitive中vertex=0所在点的@ptnum
 
-> ![vellum configure balloon详解](../media/6/62e3b88d538c33.png)
+> ![vellum configure balloon详解](../../media/62e3b88d538c33.png)
 
 <a name="s-a11323ded"></a>
 
@@ -494,7 +494,7 @@ There are many types of constraints, so the meaning of these variables is often 
 - 使用pressure在碰撞后充气
 - gravity改为向上
 
-![vellum充气欢乐小马案例](../media/4/4056520b7df15b.png)
+![vellum充气欢乐小马案例](../../media/4056520b7df15b.png)
 
 <a name="s-81d9c5ced"></a>
 
@@ -535,7 +535,7 @@ There are many types of constraints, so the meaning of these variables is often 
 
      [Autobind Groups by Name](04-1-Wrangle、VOP与变量作用域.md#p-3826b07d03)
 
-![案例](../media/7/71e14fb480aa72.png)
+![案例](../../media/71e14fb480aa72.png)
 
 <a name="s-0d1216a82"></a>
 
@@ -549,7 +549,7 @@ There are many types of constraints, so the meaning of these variables is often 
 
 [参阅 Object merge:可以把其他位置的SOP信息传递到本SOP中](#p-331e803b5d)
 
-![vellum小球撞击组成文字案例及Sop属性控制dop的本质](../media/1/1292d32e4d7518.png)
+![vellum小球撞击组成文字案例及Sop属性控制dop的本质](../../media/1292d32e4d7518.png)
 
 <a name="p-c7c732e280"></a>
 

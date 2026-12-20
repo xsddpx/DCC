@@ -20,7 +20,7 @@
 
 | Reverse 对照 | Sort 的重排选项 |
 | :---: | :---: |
-| ![Reverse 对照](media/d/de1384a9314f92.png) | ![Sort 的重排选项](media/3/3e348bc22d3b01.png) |
+| ![Reverse 对照](../media/de1384a9314f92.png) | ![Sort 的重排选项](../media/3e348bc22d3b01.png) |
 
 <a name="s-dc026eb01"></a>
 
@@ -65,7 +65,7 @@
 
 | 路径连接 | 连接结果 |
 | :---: | :---: |
-| ![路径连接](media/2/2ad6c9b6d1ab4a.png) | ![连接结果](media/a/a4dcbf8a7ff5fe.png) |
+| ![路径连接](../media/2ad6c9b6d1ab4a.png) | ![连接结果](../media/a4dcbf8a7ff5fe.png) |
 
 <a name="s-a42dbe302"></a>
 
@@ -176,7 +176,7 @@
 
 **看图**　把原型接到 Copy to Points 第一输入，把散点接到第二输入。先看散点的位置和方向，确认无误后再打开实例预览。
 
-![Scatter and Align 的三种布点方式](media/b/b955cd3a4870c1.png)
+![Scatter and Align 的三种布点方式](../media/b955cd3a4870c1.png)
 
 <a name="s-87159a207"></a>
 
@@ -228,7 +228,7 @@
 
 | 脚印累积 | 湿痕消退 |
 | :---: | :---: |
-| ![脚印累积](media/2/20c588d8ffc34c.png) | ![湿痕消退](media/9/9a9cd8c600832a.png) |
+| ![脚印累积](../media/20c588d8ffc34c.png) | ![湿痕消退](../media/9a9cd8c600832a.png) |
 
 > 通用范式：Input1 存跨帧状态，Input2 传驱动源；增加 `Substeps` 防跳跃断层；累加组设 `Group → Union with Existing`；累加属性写 `@collection += @opinput1_mask;`。
 
@@ -253,7 +253,7 @@
 
 | Point Relax 参数 | 表面约束结果 |
 | :---: | :---: |
-| ![Point Relax 参数](media/f/fab2ff68066f3a.png) | ![表面约束结果](media/6/6eca58328ae041.png) |
+| ![Point Relax 参数](../media/fab2ff68066f3a.png) | ![表面约束结果](../media/6eca58328ae041.png) |
 
 <a name="s-82ccaef31"></a>
 

@@ -18,7 +18,7 @@
 
 | VDB 与 Volume | 粒子生成 VDB |
 | :---: | :---: |
-| ![VDB 与 Volume](media/a/a1c7b6de35057d.png) | ![粒子生成 VDB](media/9/93164100926b72.png) |
+| ![VDB 与 Volume](../media/a1c7b6de35057d.png) | ![粒子生成 VDB](../media/93164100926b72.png) |
 
 | 特性 | 原生 Volume | OpenVDB (VDB) |
 | :--- | :--- | :--- |

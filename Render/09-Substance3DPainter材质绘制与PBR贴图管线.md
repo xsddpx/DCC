@@ -48,7 +48,7 @@
 
 | Albedo | Diffuse |
 | :---: | :---: |
-| ![Albedo](media/d/db1aaebe2c65e7.jpg) | ![Diffuse](media/2/28db46e146f11f.jpg) |
+| ![Albedo](../media/db1aaebe2c65e7.jpg) | ![Diffuse](../media/28db46e146f11f.jpg) |
 
 使用 SP 必须从根本上区分**两大绝不能混为一谈的贴图阵营**：
 
@@ -140,13 +140,13 @@ Mesh Maps 是供 SP 内部 **Smart Material（智能材质）**、**Smart Mask�
 
 | 两层喷漆 | 锚点与模糊的顺序 | 填充效果引用 |
 | :---: | :---: | :---: |
-| ![两层喷漆](media/2/2ab62ab8e79d2b.jpg) | ![锚点与模糊的顺序](media/1/1f6801dea806a2.jpg) | ![填充效果引用](media/5/5565339e1ce5b9.jpg) |
+| ![两层喷漆](../media/2ab62ab8e79d2b.jpg) | ![锚点与模糊的顺序](../media/1f6801dea806a2.jpg) | ![填充效果引用](../media/5565339e1ce5b9.jpg) |
 
 **看图**　在烘焙之后画出的法线不会自动出现在原有曲率图中。为图层添加锚点，在生成器的微细节输入中引用 Micro Normal 或 Micro Height，再检查锈迹是否沿新边缘生成。
 
 | 边缘锈迹层 | 遮罩范围 | 生成器输入 |
 | :---: | :---: | :---: |
-| ![边缘锈迹层](media/2/203a8ea232b0cd.jpg) | ![遮罩范围](media/8/8cb42e5e004e07.jpg) | ![生成器输入](media/b/b00560051cb6f7.jpg) |
+| ![边缘锈迹层](../media/203a8ea232b0cd.jpg) | ![遮罩范围](../media/8cb42e5e004e07.jpg) | ![生成器输入](../media/b00560051cb6f7.jpg) |
 
 **Anchor Point（锚点）** 是 Substance 3D Painter 从“平面贴图画板”跃升为“程序化非破坏性节点工作流”的灵魂工具。
 

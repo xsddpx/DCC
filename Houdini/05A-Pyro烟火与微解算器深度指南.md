@@ -18,7 +18,7 @@
 
 | 视口显示选项 | 体积显示参数 |
 | :---: | :---: |
-| ![视口显示选项](media/b/b094a74f17a290.png) | ![体积显示参数](media/6/6d238f6be53b1f.png) |
+| ![视口显示选项](../media/b094a74f17a290.png) | ![体积显示参数](../media/6d238f6be53b1f.png) |
 
 <a name="s-b57768c20"></a>
 
@@ -308,7 +308,7 @@ flowchart LR
 
 | Gas Axis Force | 吸力控制 |
 | :---: | :---: |
-| ![Gas Axis Force](media/e/e510796d43c70a.png) | ![吸力控制](media/9/902c72d2886c93.png) |
+| ![Gas Axis Force](../media/e510796d43c70a.png) | ![吸力控制](../media/902c72d2886c93.png) |
 
 1. **手动从零拆解 Pyro 管线（透视 SOP 黑盒本质）**：
    - 手搭源：`Points From Volume` → `Attrib Wrangle` 赋 `f@density`/`f@temperature`/`f@pscale` → 建多个空 `VDB` 节点分别命名 → 多路 `Volume Rasterize Particles` → `Merge`（等价 `Pyro Source + VRA`）。

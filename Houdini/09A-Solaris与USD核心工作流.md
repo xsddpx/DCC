@@ -50,7 +50,7 @@ flowchart LR
 
 | USD 层级 | 属性视图 |
 | :---: | :---: |
-| ![USD 层级](media/6/66ce89a65dbea5.png) | ![属性视图](media/a/a5394d50657c5e.png) |
+| ![USD 层级](../media/66ce89a65dbea5.png) | ![属性视图](../media/a5394d50657c5e.png) |
 
 <a name="s-b0531dd1d"></a>
 

@@ -68,7 +68,7 @@ flowchart LR
 
 **看图**　粒子发射与求解分开查。若第一帧正常而后续异常，比较每帧新增数量、寿命和碰撞后的速度。
 
-![POP 网络](media/3/34e6806cf9739d.png)
+![POP 网络](../media/34e6806cf9739d.png)
 
 <a name="s-ce77dae84"></a>
 
@@ -163,7 +163,7 @@ flowchart LR
 
 **看图**　FLIP 在粒子和网格间传递速度。先检查粒子间距和碰撞体，再调整求解子步与重采样。
 
-![FLIP 输入关系](media/6/68dc412aeb928b.png)
+![FLIP 输入关系](../media/68dc412aeb928b.png)
 
 * **定位与 SOP/DOP 差异**：FLIP 兼具粒子抗耗散与网格不可压缩；SOP FLIP 自定义属性（如 `@Cd`）须显式声明建场（`FLIP Container` `Surface SOP` 仅统一配置），DOP 直接存点上。
 * **开关、碰撞与包面**：关 `Reseeding` 保粒子数；开 `Separation` 防粘连；开 `Narrow Band` 须封闭框+`Reseed`；`@divergence` 须勾 `Add Divergence Field`；`Boundary Layer` 默认碰体激活（除非勾 `Fill New Volume`）；`Use Waterline` 控水位；**刚体与 FLIP 碰撞时刚体拓扑勿变防失稳**；包面前过 `Fluid Compress`；白水碰撞必为 SDF；海面须小于 `Ocean Spectrum` `Grid Size`。

@@ -424,7 +424,7 @@ The Z extents of the bounding box of the geometry.
 - 开启了local variable的情况下：在detail层级还会多了一个把var转化为局部变量VAR的过程
 - 所以，如果大家想按照旧版教程使用attribute create创建局部变量，那么记得勾选这个选项就行了。
 
-![1attribute create不起作用了？](../media/7/78e2976facee80.jpg)
+![1attribute create不起作用了？](../../media/78e2976facee80.jpg)
 
 <a name="s-3ff0b4213"></a>
 
@@ -437,7 +437,7 @@ The Z extents of the bounding box of the geometry.
 - \$CY 表示当前拷贝的顺序（第几份）
 - \$NCY 表示拷贝的总数量
 
-![2局部变量/全局变量的写法](../media/e/ecb2f7c300b4db.jpg)
+![2局部变量/全局变量的写法](../../media/ecb2f7c300b4db.jpg)
 
 <a name="s-7a3a27747"></a>
 
@@ -449,9 +449,9 @@ The Z extents of the bounding box of the geometry.
 - 直接创建vop（pointvop，attribute vop等都一样）进入内部，找到geometryvop global节点，里面就是常用vex变量写法
 - 也可以通过添加houdini16中的point_old节点，都使用使用了vex变量（旧版本point中使用\$TX,\$TY,\$TZ)
 
-  ![3vex变量的写法](../media/9/90fe2b55affb3d.jpg)
+  ![3vex变量的写法](../../media/90fe2b55affb3d.jpg)
 
-![3vex变量的写法](../media/6/68f8e5851ad03c.png)
+![3vex变量的写法](../../media/68f8e5851ad03c.png)
 
 <a name="s-96972d808"></a>
 
@@ -490,7 +490,7 @@ The Z extents of the bounding box of the geometry.
 - 4赋值
 - 当然，这里还有是否需要转化为局部变量和size就是里面的元素多少需要注意
 
-![attributecreate 注意四个部分](../media/1/165dc12553a361.jpg)
+![attributecreate 注意四个部分](../../media/165dc12553a361.jpg)
 
 <a name="s-545dcde5d"></a>
 
@@ -505,7 +505,7 @@ The Z extents of the bounding box of the geometry.
 - marix 矩阵
 - ......
 
-![对于wrangle中创建属性同样需要上面的几个元素](../media/e/e748753841750e.png)
+![对于wrangle中创建属性同样需要上面的几个元素](../../media/e748753841750e.png)
 
 <a name="s-f4f45fef5"></a>
 
@@ -519,17 +519,17 @@ The Z extents of the bounding box of the geometry.
 - 在这里添加了一个\$MYNAME局部字符变量，用来存储我的名字carldrifter
 - 大家还可以存储自己常用的工程文件路径或者数值等。
 
-![创建全局变量](../media/2/29e84bd296424d.png)
+![创建全局变量](../../media/29e84bd296424d.png)
 
 <a name="s-8270c5f8c"></a>
 
 ##### 把已有的属性转化局部变量方法
 
-![把已有的属性转化局部变量方法](../media/3/389d0e823eff00.jpg)
+![把已有的属性转化局部变量方法](../../media/389d0e823eff00.jpg)
 
-![把已有的属性转化局部变量方法](../media/a/ae998318762a10.png)
+![把已有的属性转化局部变量方法](../../media/ae998318762a10.png)
 
-![把已有的属性转化局部变量方法](../media/9/9e2fbc667a00b8.png)
+![把已有的属性转化局部变量方法](../../media/9e2fbc667a00b8.png)
 
 方法一 attribute create的方法，勾选local vairable进行转化，注意输入同样的名字，激活local variable，并且关闭write value 创建值(否者会覆原来的值）
 
@@ -555,13 +555,13 @@ The Z extents of the bounding box of the geometry.
 
 @是接属性，\$接变量
 
-![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../media/3/3043c0071f39e4.webp)
+![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../../media/3043c0071f39e4.webp)
 
-![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../media/8/886f9486d8e02a.webp)
+![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../../media/886f9486d8e02a.webp)
 
-![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../media/e/e9cd73f5dece72.webp)
+![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../../media/e9cd73f5dece72.webp)
 
-![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../media/a/ae61622e20fbe2.webp)
+![【Houdini】 VEX之二 全局变量与局部变量 - 简书](../../media/ae61622e20fbe2.webp)
 
 ---
 
