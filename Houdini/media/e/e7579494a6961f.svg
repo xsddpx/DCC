@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16px"
+   height="16px"
+   viewBox="0 0 16 16"
+   version="1.1"
+   id="svg11"
+   sodipodi:docname="lighting_high.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview11"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="54.625"
+     inkscape:cx="8"
+     inkscape:cy="7.9908467"
+     inkscape:window-width="2027"
+     inkscape:window-height="1219"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg11" />
+  <path
+     d="m 10.607293,10.746972 c 0,0 -0.03682,-0.7951985 0.417267,-1.7005016 0.368176,-0.7217958 1.448161,-2.0552828 1.448161,-3.8414214 0,-2.4712328 -2.061789,-4.46534649 -4.6022069,-4.46534649 -2.5404185,0 -4.6022074,1.99411369 -4.6022074,4.46534649 0,1.7861386 1.0799847,3.1196256 1.4481613,3.8414214 0.466357,0.9053031 0.4172668,1.7005016 0.4172668,1.7005016 z"
+     style="fill:#6c6c6c;fill-opacity:1;stroke:none;stroke-miterlimit:10"
+     id="path1" />
+  <path
+     d="M 7.8705141,0.73970251 V 10.746972 H 5.1460073 c 0,0 0.036818,-0.7951985 -0.4295393,-1.7005016 C 4.3482914,8.3246746 3.2683067,6.9911876 3.2683067,5.205049 c 0,-2.458999 2.0495164,-4.46534649 4.6022074,-4.46534649 z"
+     style="fill:#808080;fill-opacity:1;stroke-width:1"
+     id="path2" />
+  <path
+     d="m 5.1337348,10.746972 h 5.4735582 v 2.153154 c 0,1.480293 -1.2149823,2.691442 -2.6999612,2.691442 h -0.073635 c -1.4849789,0 -2.6999616,-1.211149 -2.6999616,-2.691442 z"
+     style="fill:#edbbbb;fill-opacity:1;stroke-width:1"
+     id="path4" />
+  <path
+     d="m 10.59502,10.746972 v 2.189855 c 0,1.468059 -1.2149819,2.642507 -2.7245059,2.642507 V 10.734739 H 10.59502 Z"
+     style="fill:#ef2929;stroke-width:1"
+     id="path5" />
+  <g
+     id="line5"
+     style="font-variation-settings:normal;vector-effect:none;fill:#d35d5d;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+     transform="translate(-0.12948637,0.16563471)">
+    <path
+       style="font-variation-settings:normal;baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#d35d5d;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+       d="M 10.736779,12.083037 H 5.2632213"
+       id="path15" />
+    <path
+       style="font-variation-settings:normal;baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#d35d5d;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+       d="m 5.2636719,11.583984 v 1 h 5.4726561 v -1 z"
+       id="path16" />
+  </g>
+  <g
+     id="line6"
+     style="fill:#a40000"
+     transform="translate(-0.12948637,0.16563471)">
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#a40000;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+       d="M 10.736779,12.083037 H 8"
+       id="path13" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#a40000;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+       d="m 8,11.583984 v 1 h 2.736328 v -1 z"
+       id="path14" />
+  </g>
+  <path
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#d35d5d;fill-opacity:1;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000"
+     d="m 5.2277511,13.425401 0.2130751,1 h 4.8593748 l 0.251816,-1 z"
+     id="line7"
+     sodipodi:nodetypes="ccccc" />
+  <!-- Generator: Sketch 50.2 (55047) - http://www.bohemiancoding.com/sketch -->
+  <path
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#a40000;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000"
+     d="m 7.8705137,13.425401 v 1 h 2.4296873 l 0.213075,-1 z"
+     id="line8"
+     sodipodi:nodetypes="ccccc" />
+  <title
+     id="title1">Artboard</title>
+  <path
+     d="m 10.607293,10.746972 c 0,0 -0.03682,-0.7951985 0.417267,-1.7005016 0.368176,-0.7217958 1.448161,-2.0552828 1.448161,-3.8414214 0,-2.4712328 -2.061789,-4.46534649 -4.6022069,-4.46534649 -2.5404185,0 -4.6022074,1.99411369 -4.6022074,4.46534649 0,1.7861386 1.0799847,3.1196256 1.4481613,3.8414214 0.466357,0.9053031 0.4172668,1.7005016 0.4172668,1.7005016 z"
+     style="fill:none;stroke:#d4d4d4;stroke-width:0.5;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+     id="path9" />
+  <desc
+     id="desc1">Created with Sketch.</desc>
+  <path
+     d="m 5.1337348,10.746972 h 5.4735582 v 2.153154 c 0,1.480293 -1.2149823,2.691442 -2.6999612,2.691442 h -0.073635 c -1.4849789,0 -2.6999616,-1.211149 -2.6999616,-2.691442 z"
+     style="fill:none;stroke:#969696;stroke-width:0.5;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+     id="path8" />
+  <defs
+     id="defs11">
+    <linearGradient
+       x1="1.4994743"
+       y1="17.811992"
+       x2="5.2947079"
+       y2="17.811992"
+       id="linearGradient-1"
+       gradientTransform="matrix(1.4578382,0,0,0.6859472,3,0)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#EEEEEC"
+         offset="0%"
+         id="stop1" />
+      <stop
+         stop-color="#B7B7AF"
+         offset="100%"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       x1="1.5354792"
+       y1="17.876035"
+       x2="5.4181989"
+       y2="17.876035"
+       id="linearGradient-2"
+       gradientTransform="matrix(1.4244029,0,0,0.70204855,3,0)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#EEEEEC"
+         offset="0%"
+         id="stop3" />
+      <stop
+         stop-color="#B7B7AF"
+         offset="100%"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       x1="1.3989733"
+       y1="18.333219"
+       x2="4.9561164"
+       y2="18.333219"
+       id="linearGradient-3"
+       gradientTransform="matrix(1.557954,0,0,0.64186746,3,0)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#EEEEEC"
+         offset="0%"
+         id="stop5" />
+      <stop
+         stop-color="#B7B7AF"
+         offset="100%"
+         id="stop6" />
+    </linearGradient>
+    <radialGradient
+       cx="4.1647456"
+       cy="4.3303537"
+       fx="4.1647456"
+       fy="4.3303537"
+       r="5.9818991"
+       gradientTransform="matrix(0.90196662,0,0,1.1086885,3,0)"
+       id="radialGradient-4"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#FFFFFF"
+         offset="0%"
+         id="stop7" />
+      <stop
+         stop-color="#FFFFFF"
+         offset="50%"
+         id="stop8" />
+      <stop
+         stop-color="#E2E2A5"
+         offset="100%"
+         id="stop9" />
+    </radialGradient>
+    <linearGradient
+       x1="1.4573914"
+       y1="1.0130811"
+       x2="7.5625162"
+       y2="7.9319642"
+       id="linearGradient-5"
+       gradientTransform="matrix(0.90196662,0,0,1.1086885,3,0)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#525D61"
+         offset="0%"
+         id="stop10" />
+      <stop
+         stop-color="#2E3436"
+         offset="100%"
+         id="stop11" />
+    </linearGradient>
+  </defs>
+  <path
+     id="rect38588"
+     style="fill-rule:nonzero;stroke:#f9adad;stroke-width:0.5;fill:#ef2929;fill-opacity:1;stroke-dasharray:none;stroke-opacity:1"
+     d="M 7 3 L 7 5 L 5 5 L 5 7 L 7 7 L 7 9 L 9 9 L 9 7 L 11 7 L 11 5 L 9 5 L 9 3 L 7 3 z " />
+</svg>
