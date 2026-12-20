@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="Vector"
+   viewBox="0 0 16 16"
+   version="1.1"
+   sodipodi:docname="display_hulls.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="63.0625"
+     inkscape:cx="8.1902874"
+     inkscape:cy="8.0475719"
+     inkscape:window-width="1984"
+     inkscape:window-height="1219"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="Vector" />
+  <path
+     d="M4.79,4.47c-1.41,1.17-1.96,3.1-1.9,5.14s2.58,3.82,4.31,1.9,2.04-2.35,4.48-2.7,1.89-2.65,1.25-3.45-2.11-1.56-4.45-1.62c-1.53-.04-2.95,.12-3.69,.74Z"
+     style="fill:#525252;fill-opacity:1"
+     id="path1" />
+  <path
+     d="M12.37,8.37c-.15,.18-.43,.33-.69,.44-.01,0-.03,0-.04,.01-2.26,.32-2.66,.73-4.13,2.34-.01,.01-.02,.03-.03,.04-.61,.6-1.41,.6-1.56,.27-.15-.34-.08-.94,.63-1.9,.73-.97,1.62-1.46,2.64-1.72,1.02-.27,2.27-.35,2.81-.25,.54,.1,.54,.53,.36,.77Z"
+     style="fill:#333333;fill-opacity:1"
+     id="path2" />
+  <path
+     d="M13.41,6.42c-1.77-1.23-5.77-1.64-7.43,.57-1.24,1.65-1.27,3.99-.64,5.32-1.27-.1-2.4-1.35-2.44-2.7-.07-2.04,.48-3.97,1.89-5.14,.75-.61,2.16-.78,3.69-.74,2.35,.06,3.82,.82,4.45,1.62,.2,.25,.38,.63,.48,1.06Z"
+     style="fill:#7f7f7f;fill-opacity:1"
+     id="path3" />
+  <polygon
+     points=".89 5.63 5.08 1.43 15.11 1.43 15.11 10.83 10.8 10.83 7.06 14.57 .89 14.57 .89 5.63"
+     style="fill:none;stroke:#dc2626;stroke-linecap:round;stroke-linejoin:round;stroke-width:1;stroke-dasharray:none"
+     id="polygon3" />
+  <path
+     d="m 2.89,9.61 c 0.06,2.04 2.58,3.82 4.31,1.9 C 8.93,9.59 9.24,9.16 11.68,8.81 14.12,8.46 13.57,6.16 12.93,5.36 12.29,4.56 10.82,3.8 8.48,3.74 6.95,3.7 5.53,3.86 4.455,4.75 3.38,5.64 2.83,7.57 2.89,9.61 Z"
+     style="fill:none;stroke:#bababa;stroke-width:0.5;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+     id="path4"
+     sodipodi:nodetypes="ssssccs" />
+</svg>
