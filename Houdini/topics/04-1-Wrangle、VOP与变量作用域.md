@@ -196,38 +196,85 @@ vector dcol  = detail(1, "Cd", 0);
 
 ## 四、Primitive Wrangle 中的 `@ptnum` 陷阱
 
-在 `Run Over: Primitives` 模式下，**`@ptnum` 并不是当前图元的索引**，而是当前图元关联的某个点（通常为首个顶点对应的点）的编号，结果不固定且不应作为遍历索引使用。
+写惯了 `Point Wrangle` 后，切到 `Run Over: Primitives` 时很容易手滑继续写 `@ptnum`。Houdini **不会报错**，但它**并不是当前图元的编号**，而是**固定等于当前图元第 0 个顶点（`vertex 0`）对应的点号**（等价于 `primpoint(0, @primnum, 0)`；无顶点的空图元为 `-1`）。
 
-### 1. Point 模式 vs Primitive 模式核心变量对比
+### 1. 用一个 Box 秒懂为什么会踩坑
 
-| 变量 | Point 模式 | Primitive 模式 |
+以最常见的 **Box（8 个点、6 个面）** 为例，每个面在 `Primitive Wrangle` 中读到的 `@ptnum` 如下：
+
+| 当前图元（`@primnum`） | 构成该面的点序（`primpoints`） | 第 0 个顶点对应的点（`@ptnum`） |
 | --- | --- | --- |
-| `@ptnum` | 当前点的索引（核心变量） | 图元关联点的索引（不推荐依赖） |
-| `@primnum` | 关联图元的索引（非核心） | **当前图元的唯一索引（核心变量）** |
-| `@numpt` | 几何体总点数 | 无直接遍历意义 |
-| `@numprim` | 几何体总图元数 | **几何体总图元数** |
-| `@numelem` | 等于 `@numpt` | 等于 `@numprim` |
+| `prim 0` | `[1, 5, 4, 0]` | `1` |
+| `prim 1` | `[2, 6, 5, 1]` | **`2`** |
+| `prim 2` | `[3, 7, 6, 2]` | `3` |
+| `prim 3` | `[0, 4, 7, 3]` | `0` |
+| `prim 4` | `[2, 1, 0, 3]` | **`2`（与 `prim 1` 撞号）** |
+| `prim 5` | `[5, 6, 7, 4]` | `5` |
 
-### 2. 正确用法示例
+由此可见，把 `@ptnum` 当图元索引使用会立刻引发 3 个典型问题：
+
+1. **不同面会“撞号”**：上表中 `prim 1` 和 `prim 4` 的第 0 个顶点都落在 2 号点上，两者拿到相同的 `@ptnum = 2`。若写 `@Cd = rand(@ptnum);`，这两个面会染成完全相同的颜色。
+2. **删面或改面会错删/越界**：网格通常点数多于面数（如 100 个点、81 个面的 Grid），`@ptnum` 可能大于 `@numprim - 1`。若误传给 `removeprim(0, @ptnum, 1)`，删的根本不是当前面，还会直接越界失效。
+3. **只看 1 个角点且受顶点序影响**：例如 `point(0, "mask", @ptnum)` 只读取第 0 个角点的值（**不是**整张面的平均值）；上游一旦用 `Reverse` 等节点翻转顶点顺序，`@ptnum` 也会随之改变。
+
+> [!NOTE]
+> **顺带区分反向情况（Point 模式读 `@primnum`）**
+> - **Primitive 模式读 `@ptnum`**：规则是**固定**的——永远取当前图元第 0 个顶点对应的点号。
+> - **Point 模式读 `@primnum`**：规则才是**不固定**的——若一个点被多个面共享，Houdini 返回包含该点的**任意一个**图元号（不保证最小）；若是游离点，返回 `-1`。
+
+### 2. Point 模式 vs Primitive 模式核心变量对比
+
+| 变量 | Point 模式（`Run Over: Points`） | Primitive 模式（`Run Over: Primitives`） |
+| --- | --- | --- |
+| `@ptnum` | **当前点的索引（核心）** | 当前图元第 0 个顶点对应的点号（多面可撞号，空图元为 `-1`） |
+| `@primnum` | 包含当前点的任意一个图元号（不固定；游离点为 `-1`） | **当前图元的唯一索引（核心）** |
+| `@elemnum` | 通用当前元素号（等于 `@ptnum`） | 通用当前元素号（等于 `@primnum`） |
+| `@numpt` | **几何体总点数**（当前遍历总数） | 几何体总点数（仍为总点数，**不是**面数） |
+| `@numprim` | 几何体总图元数（**不是**点数） | **几何体总图元数**（当前遍历总数） |
+| `@numelem` | 当前遍历总数（等于 `@numpt`） | 当前遍历总数（等于 `@numprim`） |
+
+### 3. 错写 vs 正写对照示例
 
 ```c
-// 1. 按图元索引赋随机颜色
-@Cd = set(rand(@primnum), rand(@primnum + 456), 0);
+// 1. 按图元赋随机颜色（rand 赋给矢量 @Cd 会自动生成三通道 RGB 随机数）
+// 错误：共享 0 号顶点的不同面会撞色
+@Cd = rand(@ptnum);
+// 正确：按当前图元唯一编号生成
+@Cd = rand(@primnum);
 
 // 2. 将偶数图元加入组 "even_prim"
+// 错误：筛出来的是“0 号顶点在偶数点上”的面，而非偶数号面
+if (@ptnum % 2 == 0) {
+    @group_even_prim = 1;
+}
+// 正确：直接对当前图元打组（跨元素或动态组名时可用 setprimgroup）
 if (@primnum % 2 == 0) {
-    setprimgroup(0, "even_prim", @primnum, 1, "set");
+    @group_even_prim = 1;
 }
 
-// 3. 在 Prim 模式下修改该图元关联的所有点属性
-int pts[] = primpoints(0, @primnum);
-foreach (int pt; pts) {
-    setpointattrib(0, "Cd", pt, {1, 0, 0});
+// 3. 删除偶数号图元
+// 错误：传 @ptnum 会删错别的面，或因点号超出面数而越界失效
+if (@primnum % 2 == 0) {
+    removeprim(0, @ptnum, 1);
+}
+// 正确：传入 @primnum 删除当前图元
+if (@primnum % 2 == 0) {
+    removeprim(0, @primnum, 1);
+}
+
+// 4. 在 Prim 模式下修改指定图元包含的所有点属性
+if (@primnum == 0) {
+    int pts[] = primpoints(0, @primnum);
+    foreach (int pt; pts) {
+        setpointattrib(0, "Cd", pt, {1, 0, 0});
+    }
 }
 ```
 
 > [!TIP]
-> 直接读写图元属性比在 Prim 模式下循环改点属性更快；只有确实需要按图元批处理顶点数据时，再配合 `primpoints()` 遍历。
+> - **避免共享点写入冲突**：在 `Primitives` 模式下，如果让所有面并行用 `setpointattrib()` 给各自的点写**不同**的值（例如把每面的随机色写回点），相邻面共享的点会被并发覆写。想按面独立着色，直接写图元属性 `@Cd`（或改用 `Vertices` 模式）；要把面属性按平均/极值传递到点，优先使用 `Attribute Promote` 节点。
+> - **区分点与顶点函数**：`primpoints()` 返回图元关联的 **Point（点）** 编号数组；若需逐角点修改 **Vertex（顶点）** 属性，应配合 `primvertices()` 与 `setvertexattrib()`。
+> - **何时可依赖 `@ptnum`**：仅当明确要访问第 0 个顶点对应的点（例如每个图元只绑定唯一一点的 Packed Primitive 或单点图元）时才使用；日常遍历图元一律优先用 `@primnum`（跨层级通用脚本可用 `@elemnum`）。
 
 ---
 
