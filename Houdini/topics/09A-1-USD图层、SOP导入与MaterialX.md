@@ -12,7 +12,7 @@
 
 #### USD Definition
 
-- Universal Scene Description (USD) is the first publicly available software that addresses the need to robustly and scalably interchange and augment arbitrary 3D scenes that may be composed from many elemental assets.(Universal Scene Description (USD) 是第一个公开可用的软件，它满足了稳健地/可扩展地交换和增加可能由许多元素资产组成的任意3D场景的需求。)
+- **USD（Universal Scene Description）**：用于稳健、可扩展地交换与组装多资产大型三维场景的开放格式与软件框架。
 
 <a name="s-c4a698fc9"></a>
 

@@ -92,44 +92,30 @@ OpenFX 节点位于[纹理空间](https://www.sidefx.com/docs/houdini/copernicus
 
 #### 基础知识
 
-- [  哥白尼词汇表](https://www.sidefx.com/docs/houdini/copernicus/glossary.html "Defines terminology related to Copernicus.")
-  Defines terminology related to Copernicus.
-- [  哥白尼节点](https://www.sidefx.com/docs/houdini/nodes/cop/index.html "COP nodes provide real-time image manipulation within a 3D space.")
-  COP nodes provide real-time image manipulation within a 3D space.
-- [使用哥白尼节点](https://www.sidefx.com/docs/houdini/copernicus/working_with_cops.html "Provides next steps and workflows for how to use Copernicus nodes.")
-  Provides next steps and workflows for how to use Copernicus nodes.
-- [哥白尼为 Houdini 用户](https://www.sidefx.com/docs/houdini/copernicus/transition.html "Differences between the Compositing and Copernicus networks.")
-  Differences between the Compositing and Copernicus networks.
-- [哥白尼为 Nuke™ 用户](https://www.sidefx.com/docs/houdini/copernicus/nuke.html "Differences between using Nuke and Copernicus.")
-  Differences between using Nuke and Copernicus.
-- [面向 Substance 3D Designer™ 用户的 Copernicus](https://www.sidefx.com/docs/houdini/copernicus/substance_designer.html "Differences between using Substance 3D Designer and Copernicus.")
-  Differences between using Substance 3D Designer and Copernicus.
-- [  烹饪](https://www.sidefx.com/docs/houdini/copernicus/cooking.html "Details the cooking methods that Copernicus uses.")
-  Details the cooking methods that Copernicus uses.
+- [Copernicus 词汇表](https://www.sidefx.com/docs/houdini/copernicus/glossary.html)：Copernicus 相关术语定义。
+- [Copernicus 节点参考](https://www.sidefx.com/docs/houdini/nodes/cop/index.html)：在三维空间内提供实时图像处理的 COP 节点。
+- [使用 Copernicus 节点](https://www.sidefx.com/docs/houdini/copernicus/working_with_cops.html)：常用工作流与进阶步骤。
+- [旧版 Compositing 迁移指南](https://www.sidefx.com/docs/houdini/copernicus/transition.html)：传统 COP2 与 Copernicus 网络的差异。
+- [面向 Nuke 用户](https://www.sidefx.com/docs/houdini/copernicus/nuke.html)：Nuke 与 Copernicus 的概念对照。
+- [面向 Substance 3D Designer 用户](https://www.sidefx.com/docs/houdini/copernicus/substance_designer.html)：Substance Designer 与 Copernicus 的差异。
+- [烹饪机制（Cooking）](https://www.sidefx.com/docs/houdini/copernicus/cooking.html)：Copernicus 的求值与计算方式。
 
 <a name="s-189cfae9a"></a>
 
-#### 后续步骤 Next steps
+#### 进阶工作流
 
-- [  拍击补偿](https://www.sidefx.com/docs/houdini/copernicus/slap_comp.html "Slap composite (slap comp) is a fast image manipulation you can use to view approximate and live results of a final composite.")
-  Slap composite (slap comp) is a fast image manipulation you can use to view approximate and live results of a final composite.
-- [OpenFX](https://www.sidefx.com/docs/houdini/copernicus/openfx.html "Describes what OpenFX is and how to use it in your network.")
-  Describes what OpenFX is and how to use it in your network.
-- [  孵化](https://www.sidefx.com/docs/houdini/copernicus/hatching.html "Describes how to use hatching in your Copernicus network.")
-  Describes how to use hatching in your Copernicus network.
-- [如何使用 ONNX 推理](https://www.sidefx.com/docs/houdini/copernicus/onnx_inference.html "Describes how to apply inference using a model in the ONNX Inference node.")
-  Describes how to apply inference using a model in the ONNX Inference node.
-- [  哥白尼提示](https://www.sidefx.com/docs/houdini/copernicus/tips.html "Useful tips and information while using COPs.")
-  Useful tips and information while using COPs.
+- [Slap Comp 快速预合成](https://www.sidefx.com/docs/houdini/copernicus/slap_comp.html)：在视口实时预览近似最终合成结果。
+- [OpenFX 插件](https://www.sidefx.com/docs/houdini/copernicus/openfx.html)：在 Copernicus 网络中调用 OpenFX 插件。
+- [Hatching 排线渲染](https://www.sidefx.com/docs/houdini/copernicus/hatching.html)：在 Copernicus 中制作手绘排线风格效果。
+- [ONNX 推理节点](https://www.sidefx.com/docs/houdini/copernicus/onnx_inference.html)：在 ONNX Inference 节点中运行深度学习模型推理。
+- [使用技巧（Tips）](https://www.sidefx.com/docs/houdini/copernicus/tips.html)：COP 实用技巧汇总。
 
 <a name="s-3a7d066a1"></a>
 
 #### 高级概念
 
-- [  法线](https://www.sidefx.com/docs/houdini/copernicus/normals.html "Defines the normals that the Copernicus network uses.")
-  Defines the normals that the Copernicus network uses.
-- [  空间](https://www.sidefx.com/docs/houdini/copernicus/spaces.html "Defines the spaces that the Copernicus network uses.")
-  Defines the spaces that the Copernicus network uses.
+- [法线（Normals）](https://www.sidefx.com/docs/houdini/copernicus/normals.html)：Copernicus 网络中法线的定义与规范。
+- [坐标空间（Spaces）](https://www.sidefx.com/docs/houdini/copernicus/spaces.html)：Copernicus 网络使用的坐标空间定义。
 
 返回主章　[COP · Copernicus与图像处理](../06-COP-Copernicus与图像处理.md)
 

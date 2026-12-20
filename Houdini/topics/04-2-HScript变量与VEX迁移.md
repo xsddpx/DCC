@@ -18,11 +18,7 @@ VEX即 Vector Expression Language ，Houdini内置的脚本语言。它是一种
 
 [Expression cookbook (sidefx.com)](https://www.sidefx.com/docs/houdini/ref/expression_cookbook.html)
 
-In Houdini, you can use expressions in parameters and in VEX snippets to accomplish complex and interesting effects with just a bit of math. This page demonstrates a few useful formulas and tricks to use in expressions.
-
-- See [expressions](https://www.sidefx.com/docs/houdini/network/expressions.html) for the basics of HScript expressions. See [VEX](https://www.sidefx.com/docs/houdini/vex/index.html) for more about the VEX language.
-- On this page the expressions listed often have ch() functions to access values from parameters. See [spare parameters](https://www.sidefx.com/docs/houdini/network/spare.html) for how to set up custom parameters your expressions can use.
-- Future versions of Houdini will move toward having users use VEX to modify geometry instead of allowing HScript expressions to modify local variables, because VEX is much faster.
+在参数和 VEX 片段中可配合数学表达式实现灵活控制（参考 [HScript 表达式](https://www.sidefx.com/docs/houdini/network/expressions.html)、[VEX 文档](https://www.sidefx.com/docs/houdini/vex/index.html) 与 [自定义参数 Spare Parameters](https://www.sidefx.com/docs/houdini/network/spare.html)）。下述示例常通过 `ch()` 读取参数；修改几何体时优先使用更高效的 VEX 而非旧版 HScript 局部变量。
 
 | 变量 | 含义 |
 | --- | --- |
@@ -140,261 +136,35 @@ In Houdini, you can use expressions in parameters and in VEX snippets to accompl
 
 <a name="s-15fa7fcc4"></a>
 
-#### [LOCALS](https://www.sidefx.com/docs/houdini/nodes/sop/attribcreate.html)
-
-[Note](http://attribute%20create%20%28sidefx.com%29/)
-
-<a name="s-4aaae5b2c"></a>
-
-##### AGE
-
-The seconds a particle in the template has been alive.
-
-<a name="s-8257a9cef"></a>
-
-##### ARC
-
-Arc length distance from root in the [L-systems](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html).
-
-<a name="s-bf1a890e6"></a>
-
-##### AREA
-
-The surface area of the primitive (created by the [Measure SOP](https://www.sidefx.com/docs/houdini/nodes/sop/measure.html)).
-
-<a name="s-0f5ca3b21"></a>
-
-##### BBX, BBY, BBZ
-
-The point’s relative position in the bounding box.
-
-<a name="s-09acbb7d1"></a>
-
-##### CA
-
-Point or vertex alpha value.
-
-<a name="s-0943cb8e7"></a>
-
-##### CEX, CEY, CEZ
-
-The centroid of the geometry.
-
-<a name="s-ae973208f"></a>
-
-##### COMX, COMY, COMZ
-
-Center of mass.
-
-<a name="s-a9c2428bc"></a>
-
-##### CR, CG, CB
-
-Diffuse point or vertex color.
-
-<a name="s-9a9705cb0"></a>
-
-##### CREASE
-
-Point or vertex crease weight value.
-
-<a name="s-6c47a2b1f"></a>
-
-##### DIST
-
-Distance from particle to last collision.
-
-<a name="s-59639a27b"></a>
-
-##### DIV
-
-Number of divisions to build the circle swept with Polywire (created by [L-systems](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html)).
-
-<a name="s-bf0f6909d"></a>
-
-##### DRAG
-
-Point drag.
-
-<a name="s-92e69a20c"></a>
-
-##### GEN
-
-Generation in the [L-systems](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html).
-
-<a name="s-89f89c02c"></a>
-
-##### ID
-
-The ID of the particle in the input.
-
-<a name="s-4396a695d"></a>
-
-##### LAGE
-
-The age of the point in the [L-system](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html) computation.
-
-<a name="s-13a0b72ce"></a>
-
-##### LIFE
-
-Percent of total life used (from 0 to 1).
-
-<a name="s-ec8fb2ccd"></a>
-
-##### LOD
-
-Level of detail.
-
-<a name="s-156af9227"></a>
-
-##### MAPU, MAPV, MAPW
-
-Point or vertex texture coordinates.
-
-<a name="s-26ffa7ddd"></a>
-
-##### MASS
-
-Point mass.
-
-<a name="s-0a9e7cdad"></a>
-
-##### MAT
-
-The string name of the current material (the value of the shop_material attribute).
-
-<a name="s-adb752561"></a>
-
-##### MAXLAYER
-
-The number of layers that are considered active for display.
-
-<a name="s-c78c54ea4"></a>
-
-##### NPT
-
-The total number of points in the template geometry.
-
-<a name="s-0e586eb87"></a>
-
-##### NX, NY, NZ
-
-Normal vector.
-
-<a name="s-5fa33c2ee"></a>
-
-##### PERIMETER
-
-The perimeter of the primitive (created by the [Measure SOP](https://www.sidefx.com/docs/houdini/nodes/sop/measure.html)).
-
-<a name="s-25c872e9b"></a>
-
-##### PR, NPR
-
-Primitive number & total number of primitives.
-
-<a name="s-8bd54c4d0"></a>
-
-##### PSCALE
-
-Particle Scale.
-
-<a name="s-7c4c910b0"></a>
-
-##### PT
-
-The point number of the currently processed point.
-
-<a name="s-5d457c4cf"></a>
-
-##### RESTX, RESTY, RESTZ
-
-The rest position.
-
-<a name="s-43fb860c5"></a>
-
-##### SEGS
-
-Number of segments to divide a curve up into in Polywire (created by [L-systems](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html)).
-
-<a name="s-53a43ff2d"></a>
-
-##### SIZEX, SIZEY, SIZEZ
-
-The size of the bounding box.
-
-<a name="s-194413302"></a>
-
-##### SPRINGK
-
-Elasticity of a point.
-
-<a name="s-6f56dc838"></a>
-
-##### TENSION
-
-Spring tension of an edge.
-
-<a name="s-a9db4b16c"></a>
-
-##### TX, TY, TZ
-
-Point position.
-
-<a name="s-47299a86e"></a>
-
-##### TW
-
-See WEIGHT.
-
-<a name="s-7b5da2e03"></a>
-
-##### UPX, UPY, UPZ
-
-The vector pointed in the up direction.
-
-<a name="s-78e52ffb2"></a>
-
-##### VTX, NVTX
-
-Vertex number & total number of vertices.
-
-<a name="s-cae3a18af"></a>
-
-##### VX, VY, VZ
-
-Velocity direction.
-
-<a name="s-d9ce8f10b"></a>
-
-##### WEIGHT
-
-Point spline weight.
-
-<a name="s-5e3d4c8c3"></a>
-
-##### WIDTH
-
-The width of the curve. Used by [mantra](https://www.sidefx.com/docs/houdini/nodes/out/ifd.html) for rendering curves & polywire for generating trees.
-
-<a name="s-9972f52ee"></a>
-
-##### XMIN, XMAX
-
-The X extents of the bounding box of the geometry.
-
-<a name="s-cc1bbefdd"></a>
-
-##### YMIN, YMAX
-
-The Y extents of the bounding box of the geometry.
-
-<a name="s-b94f5ae6a"></a>
-
-##### ZMIN, ZMAX
-
-The Z extents of the bounding box of the geometry.
+#### 常用 HScript 局部变量速查（[Attribute Create](https://www.sidefx.com/docs/houdini/nodes/sop/attribcreate.html)）
+
+<a name="s-4aaae5b2c"></a><a name="s-8257a9cef"></a><a name="s-bf1a890e6"></a><a name="s-0f5ca3b21"></a><a name="s-09acbb7d1"></a><a name="s-0943cb8e7"></a><a name="s-ae973208f"></a><a name="s-a9c2428bc"></a><a name="s-9a9705cb0"></a><a name="s-6c47a2b1f"></a><a name="s-59639a27b"></a><a name="s-bf0f6909d"></a><a name="s-92e69a20c"></a><a name="s-89f89c02c"></a><a name="s-4396a695d"></a><a name="s-13a0b72ce"></a><a name="s-ec8fb2ccd"></a><a name="s-156af9227"></a><a name="s-26ffa7ddd"></a><a name="s-0a9e7cdad"></a><a name="s-adb752561"></a><a name="s-c78c54ea4"></a><a name="s-0e586eb87"></a><a name="s-5fa33c2ee"></a><a name="s-25c872e9b"></a><a name="s-8bd54c4d0"></a><a name="s-7c4c910b0"></a><a name="s-5d457c4cf"></a><a name="s-43fb860c5"></a><a name="s-53a43ff2d"></a><a name="s-194413302"></a><a name="s-6f56dc838"></a><a name="s-a9db4b16c"></a><a name="s-47299a86e"></a><a name="s-7b5da2e03"></a><a name="s-78e52ffb2"></a><a name="s-cae3a18af"></a><a name="s-d9ce8f10b"></a><a name="s-5e3d4c8c3"></a><a name="s-9972f52ee"></a><a name="s-cc1bbefdd"></a><a name="s-b94f5ae6a"></a>
+
+| 局部变量 | 含义 |
+| --- | --- |
+| `$AGE` / `$LIFE` | 粒子已存活秒数 / 生命周期百分比（`0..1`） |
+| `$ID` / `$DIST` / `$DRAG` | 输入粒子 ID / 距上次碰撞的距离 / 点阻力 |
+| `$PT` / `$NPT` | 当前点编号 / 模板几何总点数 |
+| `$PR` / `$NPR` | 当前图元编号 / 图元总数 |
+| `$VTX` / `$NVTX` | 当前顶点编号 / 顶点总数 |
+| `$TX, $TY, $TZ` | 点位置坐标 |
+| `$NX, $NY, $NZ` | 法线向量 |
+| `$VX, $VY, $VZ` | 速度向量 |
+| `$UPX, $UPY, $UPZ` | 上方向向量（`up`） |
+| `$RESTX, $RESTY, $RESTZ` | 静止参考位置（`rest`） |
+| `$CR, $CG, $CB` / `$CA` | 点或顶点的漫反射颜色 / Alpha 透明度 |
+| `$MAPU, $MAPV, $MAPW` | 点或顶点的纹理 UVW 坐标 |
+| `$PSCALE` / `$MASS` | 粒子缩放系数 / 点质量 |
+| `$BBX, $BBY, $BBZ` | 点在包围盒中的相对归一化位置（`0..1`） |
+| `$CEX, $CEY, $CEZ` / `$COMX, $COMY, $COMZ` | 几何体包围盒质心 / 质量中心 |
+| `$SIZEX, $SIZEY, $SIZEZ` | 包围盒三轴尺寸 |
+| `$XMIN/$XMAX`, `$YMIN/$YMAX`, `$ZMIN/$ZMAX` | 包围盒 X / Y / Z 边界极值 |
+| `$AREA` / `$PERIMETER` | 图元表面积 / 周长（由 [Measure SOP](https://www.sidefx.com/docs/houdini/nodes/sop/measure.html) 生成） |
+| `$MAT` / `$MAXLAYER` | 当前材质路径（`shop_material`）/ 当前活动显示层数 |
+| `$CREASE` / `$WEIGHT` / `$TW` / `$LOD` | 折痕权重 / 样条权重（`$TW` 同 `$WEIGHT`）/ 细节层级 |
+| `$SPRINGK` / `$TENSION` | 点弹性系数 / 边弹簧张力 |
+| `$WIDTH` | 曲线宽度（用于曲线渲染与 PolyWire） |
+| `$ARC`, `$DIV`, `$GEN`, `$LAGE`, `$SEGS` | [L-System](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem.html) 专用：距根弧长、PolyWire 圆周分段、代数、点年龄、曲线段数 |
 
 ---
 

@@ -690,9 +690,9 @@ aerial_explosion
 
 [^n337-2]: point from volume类型 一定不存在属性 一定使用default value
 
-[^n337-3]: Temperature corresponding to value of 0 in the temperature field (in Kelvin). This represents the ambient temperature of the environment.
+[^n337-3]: 温度场中值为 `0` 对应的实际温度（单位：开尔文 K），代表环境背景温度。
 
-[^n337-4]: Temperature corresponding to value of 1 in the temperature field (in Kelvin). The temperature range is used to calculate strength of the buoyancy force.
+[^n337-4]: 温度场中值为 `1` 对应的实际温度（单位：开尔文 K），此温度范围用于计算浮力强度。
 
 [^n337-5]: 热胀冷缩，所以气体膨胀后密度降低
 
@@ -702,7 +702,7 @@ aerial_explosion
 
 [^n337-8]: 热气膨胀导致@density比环境的density小,与热气上升原理一致，由于@density的变化是由于T和Ta决定的，因此可以推导出浮力公式 the force= scale \* (T-Ta) \* B \*gravity
 
-[^n337-9]: In general, value of T in the temperature field 就等于 Ambient Temp (K) + T \* abs(Reference Temp (K) - Ambient Temp (K))
+[^n337-9]: 一般情况下，温度场中值 `T` 对应的实际开尔文温度为 `Ambient Temp (K) + T * abs(Reference Temp (K) - Ambient Temp (K))`。
 
 [^n337-10]: No Guide Density Temperature Flame Velocity Speed Divergence Pressure Collision Voxel Size Bounding Box Active Region
 

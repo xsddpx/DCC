@@ -191,7 +191,7 @@ export
 
 #### Exporting FBX  导出 FBX
 
-Use <strong>File ▸ Export ▸ Filmbox (FBX)</strong> to export the current scene to an FBX file.使用文件 ▸ 导出 ▸ 胶片盒 （FBX） 将当前场景导出为 FBX 文件。
+使用 **File ▸ Export ▸ Filmbox (FBX)** 将当前场景导出为 FBX 文件。
 
 ---
 
@@ -326,7 +326,7 @@ Use <strong>File ▸ Export ▸ Filmbox (FBX)</strong> to export the current sce
 
 #### Alembic Xform
 
-Loads only the transform from an object or objects in an Alembic scene archive
+仅从 Alembic 场景归档中加载对象的变换矩阵（Transform）。
 
 ![Alembic Xform](../../media/877567feed5147.png)
 
