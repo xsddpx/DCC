@@ -1,0 +1,1349 @@
+
+
+# Git 学习与实战速查
+
+> [!tip] 先记住日常闭环
+> `status → diff → add → diff --staged → commit`
+
+这份笔记保留常用命令、典型场景和风险边界。它不是完整教材，重点是遇到问题时能快速判断“该用哪个命令、会影响哪里、有没有风险”。 
+
+## 基础概念
+
+```text
+工作区        正在编辑的文件
+暂存区        git add 后，准备进入下一次提交的内容
+本地仓库      git commit 后，已经保存下来的版本历史
+远端仓库    >  GitHub / GitLab / Gitee 等远程副本
+HEAD          当前所在版本
+HEAD~1        上一个版本（也可以head~）
+提交ID        git log 里看到的一串哈希
+main/master   常见主分支名
+```
+
+最重要的判断：
+
+- `git diff` 看工作区里还没暂存的改动。
+- `git diff --staged` 看已经暂存、下一次 commit 会提交的改动。
+- `git status` 先看当前位置、哪些文件已暂存、哪些文件未暂存。
+
+## 初始化与配置
+
+```bash
+git init                                     # 在当前目录初始化 Git 仓库
+git config --global user.name "你的名字"     # 设置当前用户的提交者姓名
+git config --global user.email "你的邮箱"    # 设置当前用户的提交者邮箱
+git config --list                            # 查看当前生效的全部配置
+git config --list --show-origin              # 查看全部配置及其来源文件
+git config --show-origin --get user.email    # 查看邮箱配置及其来源文件
+```
+
+常用别名：
+
+```bash
+git config --global alias.st "status --short --branch"                   # 创建简洁状态查看别名 st
+git config --global alias.lg "log --oneline --graph --decorate --all"    # 创建图形化日志别名 lg
+git config --global alias.last "log -1 HEAD --stat"                      # 创建查看最近提交的别名 last
+git config --global alias.unstage "restore --staged"                     # 创建取消暂存别名 unstage
+git config --global --get-regexp "^alias\."                              # 查看全局配置中的所有 Git 别名
+```
+
+配置分三层：
+
+```bash
+git config --system --list    # 系统级
+git config --global --list    # 当前用户级
+git config --local --list     # 当前仓库级
+```
+
+## 状态、差异与历史
+
+```bash
+git status                     # 查看工作区和暂存区状态
+git status --short             # 以简洁格式查看状态
+git status --short --branch    # 简洁显示状态及当前分支信息
+```
+
+```bash
+git diff                             # 查看尚未暂存的改动
+git diff --staged                    # 查看已经暂存、将进入下次提交的改动
+git diff HEAD                        # 查看工作区和暂存区相对 HEAD 的全部改动
+git diff --name-status               # 只列出未暂存改动的文件名和状态
+git diff HEAD --name-status          # 只列出相对 HEAD 的全部改动文件和状态
+git diff --staged --name-status      # 只列出已暂存改动的文件名和状态
+git diff 提交ID1 提交ID2             # 比较两个提交的文件内容差异
+git diff HEAD~1 HEAD -- 文件名       # 比较指定文件在最近两次提交间的差异
+git diff main..origin/main           # 比较本地 main 与远端跟踪分支的最终内容
+git diff HEAD..origin/main           # 比较当前提交与远端 main 的最终内容
+git diff --stat origin/main..main    # 统计本地 main 比远端 main 多出的改动
+git diff main dev                    # 比较 main 与 dev 的最终文件内容
+git diff main..dev                   # 比较 main 与 dev 的最终文件内容
+git diff main...dev                  # 查看 dev 从共同祖先起引入的改动
+git diff v1.0.0 main                 # 比较标签 v1.0.0 与 main 的内容
+git diff 6dadc3d 58cc81b             # 比较两个示例提交的内容
+```
+
+`git diff` 后面比较的是能解析到提交的对象，常见包括分支名、标签名、提交 ID、`HEAD`、`HEAD~1`、`origin/main` 等。
+
+```text
+git diff A B      # 比较 A 和 B 两个版本的最终文件内容
+git diff A..B     # 与上一种写法通常等价
+  多数情况下等价，比较 A 和 B 两个版本最终文件内容的差异。
+
+git diff A...B    # 比较 A/B 的共同祖先到 B 的改动
+  比较 A/B 的共同祖先到 B 当前版本的差异。
+  常用于看某个开发分支自己引入了什么改动。
+```
+
+常用判断：
+
+- 单纯比较两个版本、分支或标签的最终内容：`git diff A B`
+- 看本地 `main` 比远端多了什么：`git diff origin/main..main`
+- 看 `dev` 分支相对 `main` 自己做了什么：`git diff main...dev`
+
+```bash
+git log                                              # 查看当前分支的完整提交历史
+git log --oneline                                    # 单行显示提交历史
+git log -5                                           # 查看最近 5 次提交
+git log --oneline --graph --all                      # 图形化查看所有分支的简洁历史
+git log --oneline --graph --decorate --all -20       # 图形化查看所有分支最近 20 次提交
+git log -- 文件名                                    # 查看指定文件的提交历史
+git log -p -- 文件名                                 # 查看指定文件历次提交的具体补丁
+git log --author="名字"                              # 按作者筛选提交历史
+git log --since="2026-07-01" --until="2026-07-31"    # 按时间范围筛选提交历史
+git log --grep="关键词"                              # 按提交说明关键词筛选历史
+git log -S "某段文字" --all                          # 查找曾增删指定文本的提交
+```
+
+```bash
+git show 提交ID              # 查看指定提交的详情与补丁
+git show 提交ID:文件路径     # 查看指定提交中的某个文件内容
+git show HEAD~1:文件路径     # 查看上一次提交中的某个文件内容
+git blame 文件名             # 查看文件每一行最后由谁修改
+git blame -L 10,20 文件名    # 查看文件第 10 至 20 行的修改归属
+git reflog                   # 查看 HEAD 的本地移动记录，用于救援误操作
+```
+
+使用习惯：
+
+- 想知道“现在有什么变化”：`git status`
+- 想知道“具体改了什么”：`git diff`
+- 想知道“将要提交什么”：`git diff --staged`
+- 想知道“某次提交改了什么”：`git show 提交ID`
+- 想救回误操作后的提交位置：先看 `git reflog`
+
+## 暂存、提交与文件操作
+
+```bash
+git add 文件名    # 把指定文件的改动加入暂存区
+git add .         # 暂存当前目录下的新增、修改和删除
+git add -A        # 暂存整个仓库中的所有改动
+git add -p        # 交互式选择要暂存的代码块
+```
+
+```bash
+git commit                              # 打开编辑器填写说明并提交暂存内容
+git commit -m "提交说明"                # 使用指定说明提交暂存内容
+git commit -am '合并add操作再提交‘
+git commit --amend -m "新的提交说明"    # 修改最近一次提交及其说明，会重写历史
+git commit --amend --no-edit            # 把新改动并入最近提交并保留原说明
+```
+
+```bash
+git mv 旧文件名 新文件名      # 移动或重命名文件并暂存该变化
+git check-ignore -v 文件名    # 查看文件被哪条 ignore 规则忽略
+```
+
+提交前建议：
+
+```bash
+git status           # 查看工作区和暂存区状态
+git diff --staged    # 查看已经暂存、将进入下次提交的改动
+```
+
+好的提交应该尽量满足：
+
+- 一次提交只表达一个主要意图。
+- 提交说明能解释“为什么改”，不只是“改了什么文件”。
+- 不混入临时文件、调试代码、无关格式化。
+- 不包含密码、Token、私钥、生产数据。
+
+## 删除、取消跟踪与取消暂存
+
+```bash
+git rm 文件名                  # 删除已跟踪文件并暂存删除记录
+git rm -r 目录名               # 递归删除目录并暂存删除记录
+git rm --cached 文件名         # 停止跟踪文件，但保留本地文件
+git rm -r --cached 目录名      # 递归停止跟踪目录，但保留本地目录
+git restore --staged 文件名    # 取消暂存指定文件，保留工作区改动
+git restore --staged .         # 取消暂存当前目录的全部改动
+```
+
+区别记法：
+
+```text
+git rm file                  # 删除本地文件并把删除操作加入暂存区
+  删除工作区里的文件，并把“删除这个文件”加入暂存区。
+  下次 commit 后，仓库里不再有这个文件。
+
+git rm --cached file         # 停止跟踪文件，但保留本地文件
+  本地文件保留，但从 Git 跟踪中移除。
+  下次 commit 后，仓库不再跟踪它。
+  常用于 .env、日志、构建产物、个人配置等误入仓库的文件。
+
+git restore --staged file    # 取消暂存文件，但保留工作区改动
+  只把文件从暂存区撤出来。
+  不删除文件，不取消 Git 跟踪，也不丢弃工作区改动。
+```
+
+### 编写 `.gitignore` 忽略规则
+
+在仓库根目录创建 `.gitignore`，每行写一条规则；以 `#` 开头的是注释。常见写法：
+
+```gitignore
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 本地配置和敏感信息
+.env
+.env.*
+!.env.example
+
+# 日志、依赖和缓存
+*.log
+node_modules/
+__pycache__/
+*.py[cod]
+
+# 仅忽略仓库根目录下的构建产物目录
+/dist/
+```
+
+规则要点：
+
+- `*.log`：匹配各级目录中的 `.log` 文件。
+- `build/`：忽略任意层级中名为 `build` 的目录；`/build/` 只匹配仓库根目录下的目录。
+- `!规则`：取消忽略匹配项；例如上面忽略 `.env.*`，但保留 `.env.example`。规则按顺序匹配，后面的规则可以覆盖前面的规则。
+- `.gitignore` 规则只对未跟踪文件生效；检查具体文件为何被忽略可用 `git check-ignore -v 文件名`。
+
+写好后提交 `.gitignore`，规则就会与仓库共享。
+
+### 已跟踪文件改为忽略
+
+典型场景：文件已经被 Git 跟踪，现在想改为忽略。
+
+```bash
+git rm --cached .env                      # 停止跟踪 .env，但保留本地文件
+echo .env >> .gitignore                   # 把 .env 追加到忽略规则
+git commit -m "stop tracking env file"    # 使用指定说明提交暂存内容
+```
+
+注意：
+
+- `.gitignore` 只影响未被跟踪的新文件。
+- 已经进过 Git 的文件，必须先 `git rm --cached` 才能停止跟踪。
+- 如果敏感信息已经提交过，仅删除文件不等于清除了历史，需要进一步处理凭据和历史。
+
+## 撤销、恢复与清理
+
+```bash
+git restore 文件名                    # 丢弃指定文件尚未暂存的改动
+git restore .                         # 丢弃当前目录尚未暂存的全部改动
+git restore --staged 文件名           # 取消暂存指定文件，保留工作区改动
+git restore --staged .                # 取消暂存当前目录的全部改动
+git restore --source=提交ID 文件名    # 从指定提交恢复某个文件到工作区
+git restore --source=HEAD~1 文件名    # 从上一次提交恢复某个文件到工作区
+```
+
+```bash
+git reset --soft HEAD~1     # 撤销最近提交，改动保留在暂存区
+git reset --mixed HEAD~1    # 撤销最近提交，改动保留在工作区但取消暂存
+git revert 提交ID           # 新建一次反向提交来撤销指定提交
+```
+
+```bash
+git clean -nd     # 预览将被删除的未跟踪文件和目录
+git clean         # 尝试清理未跟踪文件；通常需加 -f 才会执行
+git clean -fd     # 删除未跟踪文件和目录，高风险
+git clean -ndx    # 预览包括忽略项在内将被删除的未跟踪内容
+git clean -fdx    # 删除所有未跟踪及被忽略内容，极高风险
+git clean -fdX    # 删除所有未跟踪及被忽略内容，极高风险
+```
+
+常见判断：
+
+- 只是 `add` 错了：用 `git restore --staged 文件名`
+- 改乱了但没暂存：用 `git restore 文件名`
+- 刚 commit，想撤回继续改：用 `git reset --soft HEAD~1`
+- 已经推送或被别人基于其工作：优先用 `git revert 提交ID`
+- 删除未跟踪文件前：先 `git clean -nd` 预览
+
+`git clean` 常用参数：
+
+```text
+-n  dry run，预演，只显示会删什么，不真的删除。
+-f  force，强制执行。Git 默认不敢真删，通常必须加它。
+-d  directories，把未跟踪目录也纳入清理范围。
+-x  不使用 ignore 规则，连 .gitignore 里忽略的未跟踪文件也删。
+-X  只删除被 .gitignore 忽略的未跟踪文件。
+```
+
+组合记法：
+
+```bash
+git clean -nd     # 预览会删除哪些未跟踪文件和目录
+git clean -fd     # 删除未跟踪文件和目录
+git clean -ndx    # 预览：包括 .gitignore 忽略的文件
+git clean -fdx    # 删除：包括 .gitignore 忽略的文件，高风险
+git clean -fdX    # 只删除 ignored 文件，常用于清缓存和构建产物
+```
+
+`-fd` 和 `-df` 等价，`-nd` 和 `-dn` 也等价。习惯上写 `-nd` / `-fd`，因为读起来像“先说明动作，再说明范围”：
+
+```text
+-n / -f  预览还是真删
+-d       包括目录
+```
+
+高风险命令：
+
+```bash
+git reset --hard HEAD~1         # 回退到上一次提交并丢弃本地改动，高风险
+git reset --hard 提交ID         # 强制回退到指定提交并丢弃本地改动，高风险
+git reset --hard origin/main    # 强制对齐远端 main 并丢弃本地改动，高风险
+git clean -fd                   # 删除未跟踪文件和目录，高风险
+```
+
+这些命令可能丢弃本地内容。执行前至少先看：
+
+```bash
+git status              # 查看工作区和暂存区状态
+git diff                # 查看尚未暂存的改动
+git log --oneline -5    # 单行查看最近 5 次提交
+```
+
+必要时先建恢复点：
+
+```bash
+git branch backup/日期-说明    # 在当前位置创建备份分支
+```
+
+## 分支、合并与拣选
+
+```bash
+git branch                # 列出本地分支
+git branch -a             # 列出本地和远端分支
+git branch -r             # 列出远端跟踪分支
+git branch -vv            # 查看本地分支及其上游和领先落后状态
+git branch 分支名         # 在当前位置创建新分支但不切换
+git branch -m 新分支名    # 重命名当前分支
+git branch -M main        # 重命名当前分支
+git branch -d 分支名      # 安全删除已合并的本地分支
+git branch -D 分支名      # 安全删除已合并的本地分支
+```
+
+```bash
+git switch 分支名                             # 切换到指定分支
+git switch -                                  # 切回上一次所在分支
+git switch -c 分支名                          # 创建并切换到新分支
+git switch -c 本地分支名 origin/远程分支名    # 基于远端分支创建并切换到本地分支
+git switch --detach abc1234                  # 检出abc1234提交，进入了 Detached HEAD 状态
+git switch main或git switch -c newfeature可以退出游离态
+git branch -f main origin/main               # 强制将本地 main 分支指针移动到 origin/main 当前指向的 Commit
+```
+
+```bash
+git merge 分支名              # 把指定分支合并到当前分支
+git merge --abort             # 放弃正在进行且发生冲突的合并
+git cherry-pick 提交ID        # 把指定提交应用到当前分支
+git cherry-pick --continue    # 解决冲突后继续拣选提交
+git cherry-pick --abort       # 放弃正在进行的拣选操作
+```
+
+
+merge/pull使用origin main还是origin/main：
+
+- `merge/log` 等命令：用 `origin/main`（斜杠）
+- `git pull`：两种都行，完整写 `origin main`（空格），最简直接 `git pull`
+- `git merge origin main` 会报错
+
+分支使用原则：
+
+- 主分支保持可用，不长期堆半成品。
+- 新功能、Bug 修复、重构、实验优先放到独立分支。
+- 分支目标要单一，名称能表达用途。
+- 分支生命周期尽量短，完成合并后及时清理。
+- 长期不合并的大分支会增加冲突、审查和集成成本。
+
+常见流程：
+
+```bash
+git switch -c feature/xxx    # 创建并切换到功能分支
+git add .                    # 暂存当前目录下的新增、修改和删除
+git commit -m "说明"         # 使用指定说明提交暂存内容
+git switch main              # 切换到 main 分支
+git merge feature/xxx        # 把功能分支合并到当前分支
+git branch -d feature/xxx    # 安全删除已合并的功能分支
+```
+
+## Stash 临时保存
+
+```bash
+git stash                              # 临时保存已跟踪文件的未提交改动
+git stash push -m "说明"               # 带说明临时保存已跟踪文件的改动
+git stash push -u -m "说明"            # 连同未跟踪文件一起临时保存改动
+git stash list                         # 列出所有 stash 记录
+git stash show -p stash@{0}            # 查看指定 stash 的完整改动
+git stash apply                        # 恢复最近 stash，但保留该记录
+git stash apply stash@{1}              # 恢复指定 stash，但保留该记录
+git stash pop                          # 恢复最近 stash，成功后删除该记录
+git stash pop stash@{0}                # 恢复指定 stash，成功后删除该记录
+git stash drop stash@{0}               # 删除指定 stash 记录
+git stash clear                        # 清空全部 stash 记录，难以恢复
+git stash branch 新分支名 stash@{0}    # 从指定 stash 创建分支并恢复改动
+```
+
+使用场景：
+
+- 当前代码没写完，但要临时切分支。
+- 需要快速清空工作区做验证。
+- 不确定某些改动要不要保留，先临时放起来。
+
+注意：
+
+- `apply` 恢复但保留 stash 记录。
+- `pop` 恢复并删除 stash 记录。
+- `clear` 会清空全部 stash，谨慎使用。
+- stash 不是长期保存方案，重要成果应提交或建分支。
+
+## 克隆仓库与 GitHub
+
+GitHub 仓库地址有两种：
+
+```text
+HTTPS   https://github.com/用户名/仓库名.git    公开仓库可直接克隆；推送需登录或 Token
+SSH     git@github.com:用户名/仓库名.git        需先配置 SSH 公钥；配好后推送免输密码
+```
+
+```bash
+git clone 仓库地址                              # 克隆到同名目录，并检出远端默认分支
+git clone 仓库地址 目录名                       # 克隆到指定目录
+git clone 仓库地址 .                            # 克隆到当前空目录
+git clone -b 分支名 仓库地址                    # 克隆后直接检出指定分支
+git clone -b 分支名 --single-branch 仓库地址    # 只克隆指定分支
+git clone --depth 1 仓库地址                    # 浅克隆，只下载最近 1 次提交
+git clone --filter=blob:none 仓库地址           # 部分克隆，文件内容在检出时才下载
+git clone --recurse-submodules 仓库地址         # 克隆时一并拉取子模块
+git fetch --unshallow                           # 把浅克隆补全为完整历史
+git submodule update --init --recursive         # 克隆时漏了子模块，事后补拉
+```
+
+说明：
+
+- `git clone` 会自动添加名为 `origin` 的远端，并让本地默认分支跟踪 `origin/默认分支`。
+- 克隆后其他远端分支以 `origin/分支名` 形式存在。本地没有同名分支时，`git switch 分支名` 会自动创建跟踪它的本地分支。
+- `--depth 1` 适合只看代码或跑一次构建；需要 `log`、`blame`、`bisect` 完整历史时，用 `git fetch --unshallow` 补全。
+- `--filter=blob:none` 保留完整提交历史，只推迟下载文件内容，适合大仓库。
+
+### SSH 认证
+
+```bash
+ssh-keygen -t ed25519 -C "你的邮箱"                           # 生成 SSH 密钥对，默认保存在 ~/.ssh/
+cat ~/.ssh/id_ed25519.pub                                     # 查看公钥，粘贴到 GitHub → Settings → SSH and GPG keys
+ssh -T git@github.com                                         # 测试连接，成功会显示 Hi 用户名
+git remote set-url origin git@github.com:用户名/仓库名.git    # 把已有仓库的远端从 HTTPS 改为 SSH
+```
+
+HTTPS 认证注意：
+
+- GitHub 不接受用账户密码推送。HTTPS 推送需要 Personal Access Token，或用 Git Credential Manager（Windows 版 Git 自带）弹窗登录。
+- 网络屏蔽 22 端口导致 SSH 连不上时，可以让 SSH 走 443 端口，在 `~/.ssh/config` 中写入：
+
+```text
+Host github.com
+    Hostname ssh.github.com
+    Port 443
+    User git
+```
+
+### GitHub CLI（gh）
+
+```bash
+gh auth login                         # 登录 GitHub，并为 Git 配置凭据
+gh repo clone 用户名/仓库名           # 用简写克隆仓库
+gh repo fork 用户名/仓库名 --clone    # Fork 到自己账号并克隆，自动添加 upstream
+gh pr checkout 123                    # 拉取第 123 号 PR 并切换到其分支
+```
+
+### Fork 协作流程
+
+给别人的仓库贡献代码，通常先在 GitHub 上 Fork，再克隆自己的副本：
+
+```bash
+git clone git@github.com:自己/仓库名.git                        # 克隆自己 Fork 出来的仓库
+git remote add upstream https://github.com/原作者/仓库名.git    # 添加原仓库为 upstream
+git remote -v                                                   # 确认 origin 指向自己，upstream 指向原仓库
+git fetch upstream                                              # 获取原仓库的最新提交
+git switch main                                                 # 切换到本地 main
+git merge upstream/main                                         # 把原仓库的更新合并到本地 main
+git push origin main                                            # 把同步后的 main 推到自己的 Fork
+git switch -c fix/xxx                                           # 新建分支做修改
+git push -u origin fix/xxx                                      # 推送分支，然后在 GitHub 上发起 Pull Request
+```
+
+不装 gh 时拉取 PR 到本地：
+
+```bash
+git fetch origin pull/123/head:pr-123    # 把第 123 号 PR 拉到本地分支 pr-123
+git switch pr-123                        # 切换过去查看或测试
+```
+
+Fork 场景下 PR 在原仓库，把命令里的 `origin` 换成 `upstream`。
+
+## 远端仓库与同步
+
+```bash
+git remote -v                           # 查看远端名称及读写地址
+git remote show origin                  # 查看 origin 的详细信息和跟踪关系
+git remote add origin 仓库地址          # 添加名为 origin 的远端仓库
+git remote set-url origin 新仓库地址    # 修改 origin 的仓库地址
+git remote remove origin                # 删除 origin 远端配置，不删除远端仓库
+```
+
+```bash
+git fetch                          # 获取默认远端的更新但不合并
+git fetch origin                   # 获取 origin 的最新引用和对象但不合并
+git fetch origin --prune           # 获取 origin 更新并清理失效的远端跟踪分支
+git pull                           # 获取并整合当前分支的远端更新
+git pull --rebase                  # 获取远端更新后把本地提交变基到其上
+git push                           # 把当前分支推送到其上游分支
+git push -u origin main            # 首次推送 main 并设置上游
+git push -u origin 当前分支名      # 首次推送当前分支并设置上游
+git push origin 分支名             # 把指定本地分支推送到 origin
+git push origin -d 分支名    # 删除远端分支
+git push -n origin main            # 预演把 main 推送到 origin，不实际更新远端
+git push --dry-run origin main     # 预演把 main 推送到 origin，不实际更新远端
+```
+
+`git push -n origin main` 是预演 push，不真的推送。`-n` 也可以写在最后：
+
+```bash
+git push origin main -n    # 预演把 main 推送到 origin，不实际更新远端
+```
+
+但更推荐写成：
+
+```bash
+git push -n origin main    # 预演把 main 推送到 origin，不实际更新远端
+```
+
+读法：
+
+```text
+git push    # 我要推送
+-n            但只是预演，不真推
+origin main   推到 origin 的 main
+```
+
+预演输出示例：
+
+```text
+To github.com:xsddpx/xcv.git
+   6dadc3d..58cc81b  main -> main
+```
+
+含义：
+
+```text
+远程 main 当前在 6dadc3d
+本地 main 当前在 58cc81b
+如果真 push，会把远程 main 从 6dadc3d 更新到 58cc81b
+main -> main 表示本地 main 推到远程 main
+```
+
+这里的 `A..B` 可以记成：
+
+```text
+旧提交..新提交
+from..to
+```
+
+如果想看这段范围里具体有哪些提交：
+
+```bash
+git log --oneline 6dadc3d..58cc81b     # 查看两个示例提交范围内新增的提交
+git log --oneline origin/main..main    # 查看本地 main 尚未推送的提交
+```
+
+查看本地和远端差异：
+
+```bash
+git rev-list --left-right --count origin/main...main    # 统计远端和本地 main 各自领先的提交数
+git log --oneline HEAD..origin/main                     # 查看远端 main 比本地当前提交多出的提交
+git log --oneline origin/main..HEAD                     # 查看本地当前分支尚未推送的提交
+```
+
+同步前先判断：
+
+- 当前工作区是否干净。
+- 本地是否有未推送提交。
+- 远端是否有新提交。
+- 双方历史是前后关系，还是已经分叉。
+- 当前分支的协作策略是 merge 还是 rebase。
+- 是否有人重写过远端历史。
+
+不要机械地每次都 `pull`。普通更新、历史分叉、远端重建是不同情况，处理方式不同。
+
+## Rebase 与历史整理
+
+```bash
+git rebase main          # 把当前分支提交重放到最新 main 之后
+git rebase --continue    # 解决冲突并暂存后继续变基
+git rebase --abort       # 放弃变基并恢复开始前状态
+```
+
+### 压缩提交（Squash commits）
+
+Squash 是把多个提交整理成更少的提交。它会改变提交 ID，适合整理自己尚未共享的分支历史；如果提交已经推送并被别人使用，不要随意压缩。
+
+#### 方法一：交互式 Rebase 压缩最近几个提交
+
+压缩最近 3 个提交前，先确认工作区干净并建立恢复点：
+
+```bash
+git status                         # 确认工作区和暂存区没有未提交改动
+git branch backup/before-squash    # 为压缩前的历史创建备份分支
+git log --oneline -5               # 查看最近 5 次提交及其顺序
+git rebase -i HEAD~3               # 交互式整理最近 3 个提交
+```
+
+编辑器会按“旧提交在上、新提交在下”的顺序显示类似内容：
+
+```text
+pick   a1b2c3d 完成主体功能
+squash d4e5f6g 修复边界问题
+fixup  h7i8j9k 删除调试代码
+```
+
+- 第一行保留 `pick`，作为最终提交的基础。
+- 后续行改为 `squash`（简写 `s`），把提交并入上一条，并编辑合并后的提交说明。
+- 后续行改为 `fixup`（简写 `f`），把提交并入上一条，并丢弃该行原来的提交说明。
+- 保存并关闭编辑器后，Git 会按列表执行压缩。
+
+如果发生冲突：
+
+```bash
+git status               # 查看发生冲突的文件和当前变基进度
+git add 冲突文件         # 解决冲突后把文件标记为已解决
+git rebase --continue    # 继续执行剩余的压缩步骤
+git rebase --abort       # 放弃本次压缩并恢复原历史
+```
+
+完成后检查结果：
+
+```bash
+git log --oneline --graph -5    # 确认最近提交已按预期压缩
+git show --stat HEAD            # 检查压缩后提交包含的文件变化
+```
+
+如果需要整理从仓库第一个提交开始的全部历史：
+
+```bash
+git rebase -i --root    # 交互式整理当前分支从根提交起的全部历史
+```
+
+#### 方法二：合并分支时压成一个提交
+
+`merge --squash` 会把目标分支的最终改动放入当前暂存区，再由你创建一个新提交；它不会创建普通 merge commit，也不会改写目标分支自身的提交历史。
+
+```bash
+git switch main                   # 切换到接收改动的 main 分支
+git merge --squash feature/xxx    # 把功能分支的全部改动压入当前暂存区
+git diff --staged                 # 检查即将作为单个提交保存的完整改动
+git commit -m "完成 xxx 功能"     # 把压缩后的改动创建为一个新提交
+```
+
+#### 压缩后的推送
+
+尚未推送过的分支正常推送即可。已经推送过的个人分支因为历史被重写，需要安全强推：
+
+```bash
+git push --force-with-lease origin 分支名    # 远端未被他人更新时才覆盖压缩前的历史
+```
+
+不要优先使用 `git push --force`。如果远端分支已有别人的新提交，`--force-with-lease` 会拒绝覆盖，先获取远端状态并确认协作情况。
+
+使用原则：
+
+- 自己尚未共享的个人分支，可以适度 rebase 整理历史。
+- 已推送但确认无人使用的分支，重写前也应说明。
+- 公共分支和主分支优先稳定，尽量通过新增提交修正错误。
+- 不要为了“漂亮历史”破坏协作者已经建立的工作基础。
+
+强制推送优先用：
+
+```bash
+git push --force-with-lease origin 分支名    # 确认远端未被他人更新后安全强推重写历史
+```
+
+比 `git push -f` 更安全，因为它会检查远端是否已经有别人更新。
+
+## 排错与救援
+
+```bash
+git reflog                  # 查看 HEAD 的本地移动记录，用于救援误操作
+git branch rescue 提交ID    # 在指定提交创建救援分支
+git switch rescue           # 切换到救援分支
+```
+
+Git 输出里的严重程度大致可以这样理解：
+
+```text
+fatal    致命错误，命令已经失败并停止执行。
+error    出错，通常也会失败，但语气略轻。
+warning  警告，命令可能还能继续。
+hint     提示，告诉你可能怎么处理。
+```
+
+看到 `fatal:` 时，真正关键信息通常在冒号后面：
+
+```text
+fatal: not a git repository
+fatal: pathspec 'abc.txt' did not match any files
+fatal: unable to access 'https://...'
+```
+
+不要只记 `fatal`，要读完整原因。
+
+二分定位问题：
+
+```bash
+git bisect start                    # 开始二分定位问题提交
+git bisect bad                      # 标记当前提交存在问题
+git bisect good 已知正常的提交ID    # 标记一个已知正常的提交
+git bisect reset                    # 结束二分定位并返回原分支
+```
+
+救援思路：
+
+- 先停止继续覆盖现场。
+- 用 `git status` 和 `git log --oneline --graph --all` 看状态。
+- 用 `git reflog` 找误操作前的位置。
+- 先建新分支保存可疑恢复点，再慢慢处理。
+
+## 标签
+
+```bash
+git tag                            # 列出本地标签
+git tag v1.0.0                     # 创建轻量标签 v1.0.0
+git tag -a v1.0.0 -m "版本说明"    # 创建带说明的附注标签 v1.0.0
+git show v1.0.0                    # 查看标签指向的提交详情
+git tag -d v1.0.0                  # 删除本地标签 v1.0.0
+git push origin v1.0.0             # 推送指定标签到 origin
+git push origin --tags             # 推送所有本地标签
+git push origin --delete v1.0.0    # 删除远端同名标签
+```
+
+标签适合标记发布版本、里程碑和重要稳定点。重要版本建议使用带说明的 annotated tag：
+
+```bash
+git tag -a v1.0.0 -m "release v1.0.0"    # 创建带说明的附注标签 v1.0.0
+```
+
+## Worktree 多工作目录
+
+```bash
+git worktree list                              # 列出当前仓库的所有 Worktree
+git worktree add ../目录名 分支名              # 用指定分支创建新的 Worktree
+git worktree add -b 新分支名 ../目录名 main    # 基于 main 新建分支并创建 Worktree
+git worktree add --detach ../目录名 提交ID     # 以 detached HEAD 创建临时 Worktree
+git worktree remove ../目录名                  # 移除指定 Worktree
+git worktree prune                             # 清理失效的 Worktree 元数据
+```
+
+区别：
+
+```text
+分支       管理不同的提交历史与开发路线。
+Worktree   为同一个仓库提供多个可以同时使用的工作目录。
+```
+
+适合使用 Worktree：
+
+- 当前功能做到一半，需要临时处理紧急修复。
+- 同时维护两个不同版本。
+- 一边开发，一边在另一个目录审查或测试 PR。
+- 需要比较不同分支的实际运行效果。
+- 让 Codex 或自动化工具在独立目录中工作。
+- 运行耗时任务时，不希望阻塞主工作目录。
+
+不必使用 Worktree：
+
+- 只处理一个简单任务。
+- 当前工作区干净，普通切分支足够。
+- 还不清楚每个目录对应哪个分支。
+- 工具链会把绝对路径写入大量本地配置，导致多目录维护麻烦。
+
+风险边界：
+
+- 每个 Worktree 有独立的工作区和暂存状态。
+- 不同 Worktree 通常应使用不同分支。
+- 提交、分支、标签属于共享仓库，不只存在于某个目录。
+- 删除 Worktree 不等于撤销已经创建的提交。
+- 强制删除带有未提交修改的 Worktree，可能造成内容丢失。
+
+一句话：
+
+> Worktree 隔离的是“工作现场”，不是把 Git 仓库完全复制一份。
+
+## detached HEAD
+
+detached HEAD 表示当前查看的是某个具体提交，而不是站在正常分支上。
+
+适合：
+
+- 查看旧版本。
+- 临时运行或验证某个历史状态。
+- 做短暂、可以随时丢弃的实验。
+- 自动化工具执行一次性检查。
+
+风险：
+
+- 新提交没有正常分支长期指向。
+- 离开后可能难以找回实验成果。
+- 新手容易误以为自己仍在某个分支上。
+
+如果实验结果需要保留：
+
+```bash
+git switch -c 新分支名    # 创建新分支保存当前 detached HEAD 成果
+```
+
+## 常见场景
+
+第一次在本地使用 Git 管理项目：
+
+```bash
+git init                        # 在当前目录初始化 Git 仓库
+git status                      # 查看工作区和暂存区状态
+git add .                       # 暂存当前目录下的新增、修改和删除
+git commit -m "first commit"    # 使用指定说明提交暂存内容
+git log --oneline               # 单行显示提交历史
+```
+
+日常保存一个版本：
+
+```bash
+git status                      # 查看工作区和暂存区状态
+git diff                        # 查看尚未暂存的改动
+git add .                       # 暂存当前目录下的新增、修改和删除
+git diff --staged               # 查看已经暂存、将进入下次提交的改动
+git commit -m "本次修改说明"    # 使用指定说明提交暂存内容
+```
+
+只提交部分文件：
+
+```bash
+git status                      # 查看工作区和暂存区状态
+git add 文件A 文件B             # 把指定的多个文件加入暂存区
+git diff --staged               # 查看已经暂存、将进入下次提交的改动
+git commit -m "提交某个功能"    # 使用指定说明提交暂存内容
+```
+
+提交前发现 add 错了：
+
+```bash
+git restore --staged 文件名    # 取消暂存指定文件，保留工作区改动
+git status                     # 查看工作区和暂存区状态
+```
+
+代码改乱了，撤销未提交修改：
+
+```bash
+git diff              # 查看尚未暂存的改动
+git restore 文件名    # 丢弃指定文件尚未暂存的改动
+```
+
+刚 commit 了，但想撤回继续改：
+
+```bash
+git reset --soft HEAD~1    # 撤销最近提交，改动保留在暂存区
+git status                 # 查看工作区和暂存区状态
+```
+
+回到上一个版本并丢弃当前修改：
+
+```bash
+git log --oneline          # 单行显示提交历史
+git reset --hard HEAD~1    # 回退到上一次提交并丢弃本地改动，高风险
+```
+
+这属于高风险操作。能用 `revert` 解决时，尤其是已共享历史，优先用 `revert`。
+
+新建分支做实验：
+
+```bash
+git switch -c test          # 创建并切换到测试分支
+git add .                   # 暂存当前目录下的新增、修改和删除
+git commit -m "测试修改"    # 使用指定说明提交暂存内容
+```
+
+把分支合并到主线：
+
+```bash
+git status                         # 查看工作区和暂存区状态
+git switch main                    # 切换到 main 分支
+git merge 分支名                   # 把指定分支合并到当前分支
+git log --oneline --graph --all    # 图形化查看所有分支的简洁历史
+```
+
+代码没写完，但想切换分支：
+
+```bash
+git stash push -u -m "未完成的功能"    # 连同未跟踪文件一起临时保存改动
+git switch 其他分支                    # 切换到其他分支
+git switch -                           # 切回上一次所在分支
+git stash pop                          # 恢复最近 stash，成功后删除该记录
+```
+
+查看某次提交改了什么：
+
+```bash
+git log --oneline    # 单行显示提交历史
+git show 提交ID      # 查看指定提交的详情与补丁
+```
+
+第一次上传本地项目到远端：
+
+```bash
+git init                          # 在当前目录初始化 Git 仓库
+git add .                         # 暂存当前目录下的新增、修改和删除
+git commit -m "first commit"      # 使用指定说明提交暂存内容
+git branch -M main                # 重命名当前分支
+git remote add origin 仓库地址    # 添加名为 origin 的远端仓库
+git push -u origin main           # 首次推送 main 并设置上游
+```
+
+本地已有仓库，绑定新远端：
+
+```bash
+git remote -v                     # 查看远端名称及读写地址
+git remote add origin 仓库地址    # 添加名为 origin 的远端仓库
+git push -u origin main           # 首次推送 main 并设置上游
+```
+
+把误跟踪文件改为忽略：
+
+```bash
+git rm --cached 文件名                  # 停止跟踪文件，但保留本地文件
+echo 文件名 >> .gitignore               # 把指定文件追加到忽略规则
+git add .gitignore                      # 把 .gitignore 的改动加入暂存区
+git commit -m "stop tracking 文件名"    # 使用指定说明提交暂存内容
+```
+
+删除当前目录下已跟踪文件时：
+
+```bash
+git rm *    # 删除当前目录下已跟踪文件并暂存删除记录
+```
+
+如果某个已跟踪文件有本地修改，Git 可能拒绝并提示：
+
+```text
+error: the following file has local modifications:
+    文件名
+(use --cached to keep the file, or -f to force removal)
+```
+
+意思是：这个文件自上次提交后被改过，Git 担心误删你的本地修改，所以拒绝直接删除。
+
+处理方式：
+
+```bash
+git rm --cached 文件名    # 只取消 Git 跟踪，文件保留在磁盘上
+git rm -f 文件名          # 强制从 Git 和磁盘删除，本地修改也会丢失
+```
+
+如果要连未跟踪文件一起清理：
+
+```bash
+git rm -f *      # 删除已跟踪文件，包括有本地修改的
+git clean -fd    # 删除未跟踪文件和目录
+```
+
+更危险的彻底清理：
+
+```bash
+git rm -f *       # 强制删除当前目录下已跟踪文件及其本地修改，高风险
+git clean -fdx    # 连 .gitignore 忽略的未跟踪文件也删
+```
+
+建议先预览：
+
+```bash
+git status        # 查看工作区和暂存区状态
+git clean -nd     # 预览将被删除的未跟踪文件和目录
+git clean -ndx    # 预览包括忽略项在内将被删除的未跟踪内容
+```
+
+确认列表里没有要保留的东西，再真删。
+
+## 危险操作与恢复意识
+
+高风险操作包括：
+
+```bash
+git reset --hard               # 丢弃全部已跟踪文件的本地改动，高风险
+git clean -fd                  # 删除未跟踪文件和目录，高风险
+git branch -D                  # 强制删除指定分支，未合并提交可能丢失
+git stash clear                # 清空全部 stash 记录，难以恢复
+git push --force               # 无保护地强制推送并重写远端历史，高风险
+git push --force-with-lease    # 带远端状态检查强制推送，仍会重写历史
+```
+
+执行前先确认：
+
+- 当前仓库、目录、分支是否正确。
+- `git status` 是否符合预期。
+- `git diff` 里有没有仍需保留的内容。
+- 是否已经有恢复点。
+- 是否会影响别人已经基于其工作的历史。
+
+恢复点可以是：
+
+- 一个清晰命名的备份分支。
+- 一个正常提交。
+- 一份仓库外文件副本。
+- 远端备份仓库。
+- 可通过 `reflog` 找回的操作记录。
+
+最佳实践不是永远不犯错，而是让错误发生后仍有可靠退路。
+
+## 协作与仓库边界
+
+主分支应始终处于可用状态：
+
+- 能正常构建或打开。
+- 核心测试通过。
+- 不包含半成品功能。
+- 不包含明显调试代码。
+- 进入主分支的变化经过必要检查。
+
+合并前让变化容易审查：
+
+- 背景是什么。
+- 采用了什么方案。
+- 影响哪些模块和行为。
+- 如何验证修改有效。
+- 有哪些已知限制或后续事项。
+
+减少冲突成本：
+
+- 分支生命周期不要过长。
+- 大任务拆成多个可合并阶段。
+- 及时了解主线变化。
+- 多人修改核心文件时提前沟通。
+- 避免无必要的大范围格式化。
+- 解决冲突后重新测试，不只看冲突标记是否消失。
+
+仓库里适合放：
+
+- 源代码和必要脚本。
+- 文档。
+- 可复现构建所需配置。
+- 小型、稳定、确有必要的资源文件。
+- 数据库结构迁移和基础示例数据。
+
+通常不适合直接放：
+
+- 依赖安装目录。
+- 构建产物和缓存。
+- 本地编辑器临时文件。
+- 日志和运行时数据。
+- 大型二进制文件。
+- 真实生产数据。
+- 个人环境配置和敏感信息。
+
+判断标准：
+
+> 新成员只拿到仓库后，哪些内容是重建项目必需的，哪些可以由工具重新生成？
+
+## Git LFS 大文件管理
+
+Git LFS（Large File Storage）把大文件的真实内容放在单独的 LFS 服务器上，Git 仓库里只提交一个很小的指针文件。适合设计稿、音视频、模型权重、数据集、安装包等大型二进制文件。
+
+指针文件内容类似：
+
+```text
+version https://git-lfs.github.com/spec/v1
+oid sha256:4d7a2146...
+size 52428800
+```
+
+为什么需要：
+
+- Git 会保存每个版本的完整文件，大型二进制改几次，仓库体积就会膨胀，克隆变慢。
+- GitHub 对单个文件超过 50 MB 会警告，超过 100 MB 直接拒绝推送。
+
+### 安装与初始化
+
+```bash
+git lfs -v    # 确认已安装 Git LFS（Windows 版 Git 通常自带）
+git lfs install    # 为当前用户启用 LFS，每台电脑执行一次即可
+git lfs env        # 查看 LFS 配置、服务器地址和钩子状态
+```
+
+### 跟踪文件
+
+```bash
+git lfs track "*.psd"               # 用 LFS 管理所有 .psd 文件，规则写入 .gitattributes
+git lfs track "assets/videos/**"    # 用 LFS 管理指定目录下的所有文件
+git lfs track                       # 列出当前所有 LFS 跟踪规则
+git lfs untrack "*.psd"             # 移除跟踪规则，已提交的 LFS 文件不受影响
+git add .gitattributes              # 暂存跟踪规则，必须和大文件一起提交
+```
+
+`git lfs track` 会在 `.gitattributes` 中写入类似一行：
+
+```text
+*.psd filter=lfs diff=lfs merge=lfs -text
+```
+
+注意：
+
+- 规则要加引号，否则 shell 可能先把 `*.psd` 展开成当前目录的文件名。
+- 先 `track` 再 `add`。顺序反了，文件会作为普通 Git 对象进入暂存区。
+- `.gitattributes` 本身要提交，否则协作者拉下来的仍是普通文件处理方式。
+
+### 一键跟踪常用媒体格式
+
+将以下内容添加到仓库根目录的 `.gitattributes` 文件中，即可跟踪常用图片、设计稿、视频、音频、压缩包和镜像格式：
+
+```gitattributes
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.bmp filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.heic filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.ai filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.avi filter=lfs diff=lfs merge=lfs -text
+*.mkv filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.wmv filter=lfs diff=lfs merge=lfs -text
+*.flv filter=lfs diff=lfs merge=lfs -text
+*.m4v filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+*.aac filter=lfs diff=lfs merge=lfs -text
+*.m4a filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.7z filter=lfs diff=lfs merge=lfs -text
+*.rar filter=lfs diff=lfs merge=lfs -text
+*.tar filter=lfs diff=lfs merge=lfs -text
+*.gz filter=lfs diff=lfs merge=lfs -text
+*.bz2 filter=lfs diff=lfs merge=lfs -text
+*.xz filter=lfs diff=lfs merge=lfs -text
+*.zst filter=lfs diff=lfs merge=lfs -text
+*.tgz filter=lfs diff=lfs merge=lfs -text
+*.tbz2 filter=lfs diff=lfs merge=lfs -text
+*.txz filter=lfs diff=lfs merge=lfs -text
+*.tzst filter=lfs diff=lfs merge=lfs -text
+*.cab filter=lfs diff=lfs merge=lfs -text
+*.iso filter=lfs diff=lfs merge=lfs -text
+```
+
+提交 `.gitattributes` 后，协作者拉取仓库时也会应用这些规则。
+压缩包和镜像通常是无法有效比较差异的二进制文件；按项目实际使用类型选择添加规则即可，不必为了覆盖所有格式而全部启用。
+
+如果这些格式的文件之前已经作为普通文件提交过，再执行一次转换（只影响以后的提交，不改历史）：
+
+```bash
+git add --renormalize . && git commit -m "convert existing media files to LFS"
+```
+
+说明：
+
+- 将规则追加到已有 `.gitattributes` 时，注意不要重复添加。
+- `.svg` 是文本格式，故意没有加入，保留普通 diff。
+- 规则大小写敏感性取决于 `core.ignorecase`。Windows 和 macOS 默认不区分大小写，`*.png` 也能匹配 `a.PNG`。Linux 或 CI 上区分大小写，有大写扩展名时要另加 `"*.PNG"` 这类规则。
+- 执行后用 `git lfs track` 查看规则列表，用 `git lfs ls-files` 确认文件已由 LFS 管理。
+
+完整流程：
+
+```bash
+git lfs track "*.zip"                          # 添加跟踪规则
+git add .gitattributes                         # 暂存跟踪规则
+git add release/app.zip                        # 暂存大文件，此时 Git 只记录指针
+git commit -m "add release package via LFS"    # 提交指针文件和规则
+git push                                       # 推送提交，同时把大文件上传到 LFS 服务器
+```
+
+### 查看状态
+
+```bash
+git lfs ls-files            # 列出当前提交中由 LFS 管理的文件
+git lfs ls-files -s         # 同时显示每个 LFS 文件的大小
+git lfs status              # 查看待提交的 LFS 文件及其状态
+git check-attr -a 文件名    # 确认某个文件是否命中 LFS 规则
+```
+
+`git lfs ls-files` 输出中，`*` 表示本地已有真实内容，`-` 表示本地只有指针文件。
+
+### 克隆与拉取
+
+```bash
+git clone 仓库地址                          # 普通克隆，已安装 LFS 时会自动下载大文件
+GIT_LFS_SKIP_SMUDGE=1 git clone 仓库地址    # 克隆时只拿指针，不下载大文件
+git lfs pull                                # 下载当前分支需要的 LFS 文件并替换指针
+git lfs pull --include="models/*"           # 只下载指定路径的 LFS 文件
+git lfs fetch --all                         # 下载所有分支和历史中的 LFS 文件
+git lfs checkout                            # 用本地已下载的 LFS 内容替换工作区里的指针文件
+```
+
+如果打开文件发现内容是 `version https://git-lfs.github.com/spec/v1` 开头的几行文本，说明只拿到了指针：先 `git lfs install`，再 `git lfs pull`。
+
+`GIT_LFS_SKIP_SMUDGE=1` 是 Git Bash / macOS / Linux 写法。PowerShell 中先执行 `$env:GIT_LFS_SKIP_SMUDGE=1`，再克隆。
+
+### 把已提交的大文件迁移到 LFS
+
+只想让以后的提交使用 LFS，不改历史：
+
+```bash
+git lfs track "*.mp4"                    # 添加跟踪规则
+git add .gitattributes                   # 暂存跟踪规则
+git add --renormalize .                  # 按新规则把已跟踪的匹配文件转为 LFS 指针
+git commit -m "move mp4 files to LFS"    # 提交转换结果
+```
+
+这种方式下，旧提交里的大文件仍在历史中，仓库体积不会变小。
+
+需要彻底瘦身或者推送被 100 MB 限制拒绝时，改写历史：
+
+```bash
+git lfs migrate info                                     # 按文件类型统计历史中占空间最多的文件
+git branch backup/before-lfs-migrate                     # 迁移前建备份分支
+git lfs migrate import --include="*.mp4"                 # 把当前分支历史中的 mp4 改为 LFS 管理
+git lfs migrate import --include="*.mp4" --everything    # 改写所有本地分支和标签的历史
+git push --force-with-lease                              # 推送改写后的历史
+```
+
+`migrate import` 会改写提交 ID，规则和 rebase 一样：已共享的分支要先通知协作者，他们需要重新克隆或重置到新历史。
+
+### 清理与文件锁
+
+```bash
+git lfs prune              # 删除本地不再需要的旧版本 LFS 文件，释放磁盘
+git lfs prune --dry-run    # 预览会清理哪些文件
+git lfs lock 文件路径      # 锁定文件，防止他人同时修改无法合并的二进制
+git lfs locks              # 列出当前所有被锁定的文件
+git lfs unlock 文件路径    # 解除自己的文件锁
+```
+
+`git lfs prune` 只清理本地缓存，不影响远端。
+
+使用原则：
+
+- 只把真正大的、频繁变更的二进制交给 LFS。代码、配置、Markdown 等文本文件不要放进 LFS，否则 diff 和合并都会失效。
+- LFS 有存储和流量额度，超出后要付费或无法上传。GitHub 免费账号单文件上限 2 GB，具体额度以 GitHub 账单设置页为准。
+- 构建产物、依赖目录、可再生成的缓存应该用 `.gitignore` 排除，不是放进 LFS。
+- 换电脑或 CI 环境时，记得确认已安装 Git LFS，否则拿到的只有指针。
+
+
+## Git checkout 与替代命令
+
+`git checkout` 是旧版多功能命令，现在推荐拆分为 `git switch` 和 `git restore`。
+
+### 1. 常见命令对照
+
+| checkout（旧） | 推荐替代命令 | 用途 |
+|---|---|---|
+| `git checkout main` | `git switch main` | 切换分支 |
+| `git checkout -b dev` | `git switch -c dev` | 创建并切换分支 |
+| `git checkout abc123` | `git switch --detach abc123` | 检出 Commit |
+| `git checkout -- file.txt` | `git restore file.txt` | 丢弃文件修改 |
+| `git checkout HEAD -- file.txt` | `git restore --source=HEAD --staged --worktree file.txt` | 恢复文件及暂存状态 |
+
+### 2. 记忆方式
+
+- `git switch`：切换分支、检出 Commit。
+- `git restore`：恢复文件、取消暂存。
+- `git checkout`：旧命令，仍然可用。
+
+**建议：日常优先使用 `switch` 和 `restore`。**
+
+
+## 敏感信息
+
+不要把这些写进 Git 历史：
+
+- 密码。
+- API 密钥和访问令牌。
+- 私钥与证书。
+- 生产环境连接信息。
+- 含个人隐私的真实数据。
+
+一旦敏感信息进了提交，后续只删除文件通常不够。正确反应是：
+
+1. 立即让泄露的凭据失效并重新生成。
+2. 判断是否需要清理历史。
+3. 通知可能受影响的协作者。
+4. 增加自动扫描和提交前防护。
+
+预防比事后清理便宜得多。
+
+## AI 或自动化工具参与修改
+
+建议：
+
+- 一个任务对应一个清晰分支或 Worktree。
+- 开始前说明允许修改的目录和文件范围。
+- 不让工具顺手处理无关改动。
+- 保留人工正在进行但尚未完成的工作。
+- 修改完成后先审查差异，再决定是否合并。
+- 高风险操作、历史改写和大范围删除由人工确认。
+- 工具需要说明测试结果、未验证项和遗留风险。
+
+不要把“工具生成了提交”视为“修改已经正确”。AI 可以加速修改，但不能替代审查、测试和备份。
+
+## 个人项目的轻量流程
+
+```text
+1. 主分支保持可用。
+2. 明显独立或高风险任务使用分支。
+3. 每次提交表达单一意图。
+4. 提交前检查完整差异。
+5. 重要节点留下清晰标签或提交。
+6. 高风险操作前建立恢复点。
+7. 重要仓库保留远端或异地备份。
+8. 使用 AI 修改时，先审查再合入。
+```
+
+流程应该帮助工作，而不是为了“规范感”增加负担。
+
+## 一句话原则
+
+```text
+先看状态，再做动作。
+一次提交，只讲一件事。
+提交前看 diff --staged。
+主分支始终保持可用。
+个人历史可以整理，共享历史优先稳定。
+高风险操作先准备恢复路径。
+Worktree 隔离工作现场，不等于完整独立仓库。
+Git 管版本，备份保数据。
+AI 可以加速修改，但不能替代审查和验证。
+```
+## 强制对齐
+命令	处理方式
+git pull --no-rebase	合并远端与本地
+git pull --rebase	将本地提交变基到远端
+git reset --hard origin/main	本地强制对齐远端
+git push -f远端强制对齐本地
