@@ -105,7 +105,7 @@
 
 ![渲染预览](../media/3150d4e8f74679.webp)
 
-- **采样与 AI 降噪**：测试 `Pixel Samples = 16~32`，出图 `64~128`；开启 **`Intel Open Image Denoise (OIDN)`** 或 **`NVIDIA OptiX`** 降噪。
+- **采样、AI 降噪与 Karma 21/22 增强**：测试 `Pixel Samples = 16~32`，出图 `64~128`；开启 **`Intel Open Image Denoise (OIDN)`** 或 **`NVIDIA OptiX`** 降噪。Houdini 21/22 中 Karma XPU 支持 **Gaussian Splats（高斯泼溅）** 原生渲染、MikkT 法线标准、细分网格显存最高节省 50%，且 `husk` 命令行可直接读取 USD 帧范围元数据并支持 `--pass` 定向渲染通道。
 - **运动模糊三要素**：① 几何有 `v`/`vel` 属性（拓扑变化物体必用 Velocity Blur）；② `Karma` 勾选 **`Allow Motion Blur`**；③ `Camera → Sampling` 设快门时长（`0.5` = 180° 快门）。*(OBJ 级表达式驱动运动模糊必须用 `$FF` 而非 `$F`；提速可调高 `Motion Factor`)*。
 - **AOVs（多层 EXR 输出）**：`Diffuse`、`Specular`、`Emission`、`Volume`、`Z-Depth`、`Normal`、`Position`、`Cryptomatte`（后期无锯齿抠像）。*(注：若仍用 Mantra，大尺寸图不分材质层输出快很多；非 PBR 透明噪点关闭 `Stochastic Transparency`)*。
 - **Mantra 灯光与实用着色器补漏**：`Objects`/`Lights` 面板的 Candidate / Force / Exclude 优先级中，**`Solo Light` 覆盖一切排除列表**；`Headlight Creation` 控制无灯时的自动头灯；常用 `Shading Utilities` 节点包括 `Curvature`、`Dirt Mask`、`Normal Falloff`、`Rounded Edge`、`Two Sided`。

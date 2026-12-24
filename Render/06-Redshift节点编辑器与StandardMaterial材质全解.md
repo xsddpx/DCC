@@ -153,9 +153,9 @@ flowchart TD
 ```
 
 > [!TIP]
-> **现代版本两大校准（Redshift 3.5–2025+ / C4D 2024–2026）**
+> **现代版本两大校准（Redshift 2026–2027+ / C4D 2025–2026+）**
 > 1. **Automatic Sampling 全局接管局部 `Samples`**：早期版本教程常要求分别手调 Reflection、Transmission、SSS、Sheen、Coat 五处的 `Samples`。现代 Redshift 默认开启 **Automatic Sampling**，所有材质内部局部采样均由渲染设置的 **`Adaptive Error Threshold`** 统一智能分配（UI 中局部 Samples 默认灰显隐藏）；除非明确切回手动 Override，否则**无需逐材质调节局部 Samples**（详见 [Redshift采样、追踪深度、内存与提速优化](03-Redshift采样、追踪深度、内存与提速优化.md)）。
-> 2. **向 `OpenPBR Surface` 平滑演进**：Redshift 2025+ 已在 `Standard Material` 基础上同步引入行业统一标准 **OpenPBR Surface**（强化了 Coat Darkening 清漆致暗物理、改进 Fuzz/Sheen 能量守恒与跨软件 MaterialX 互通）。本章确立的 10 大物理分层原理与 OpenPBR 完全一脉相承。
+> 2. **`OpenPBR Surface` 成为默认材质标准**：Redshift 2026–2027 已在多宿主应用中将行业统一标准 **OpenPBR Surface** 确立为新建材质的默认基准（强化了 Coat Darkening 清漆致暗物理、改进 Fuzz/Sheen 能量守恒与跨软件 MaterialX 互通），并同步升级至 **OCIO 2.5.x** 色彩管理管线。本章确立的 10 大物理分层原理与 OpenPBR 完全一脉相承。
 
 ---
 

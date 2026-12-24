@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > **本章定位**
-> 1. **Octane 现代核心管线（2024–2025 校准）**：打通 **渲染内核（Kernel）选型 → `Universal Material` / `Standard Surface` 与 `Nested Dielectrics` 材质全解 → `Transform` vs `Projection` 与 `Triplanar` 空间映射 → `Render AOV Manager` + `Cryptomatte` + `EXR (Octane)` 导出**全流程。
+> 1. **Octane 现代核心管线（2026 校准）**：打通 **渲染内核（Kernel）选型 → `Universal Material` / `Standard Surface` / `OpenPBR` 与 `Nested Dielectrics` 材质全解 → `Transform` vs `Projection` 与 `Triplanar` 空间映射 → `Render AOV Manager` + `Cryptomatte` + `EXR (Octane)` 导出**全流程；并适配 **Octane 2026** 的 **Meshlets** 超大规模几何流式加载、**Gaussian Splats** 原生渲染、MaterialX 兼容及最高 **16K** 贴图置换工作流。
 > 2. **彻底清除资料硬伤**：默认 `Metallic = 0, Specular = 1`、厘清 `Dielectric IOR` 与 `Metallic IOR` 物理真相、禁用跑 CPU 且无景深的 `Render Layer Mask`、补全 Render Layer 四大模式文字详解。
 > 3. **C4D 渲染路径工程化**：附完整去转义的 **C4D Variable Path & File Names（Tokens）速查字典**与 4 套可直接复用的生产级路径模板（通用适配 Octane 与 Redshift）。
 > 4. **上下游衔接**：底层 BRDF/法线见 **[PBR 物理光学、BRDF与贴图基础](01-PBR物理光学、BRDF与贴图基础.md)**；Octane OCIO 与 `Gamma = 1.0` 防双重提亮要点见 **[色彩管理、线性工作流与OCIO / ACES](02-色彩管理、线性工作流与OCIO-ACES全链路.md)**；SP 贴图制作见 **[Substance3DPainter材质绘制与PBR贴图管线](09-Substance3DPainter材质绘制与PBR贴图管线.md)**。

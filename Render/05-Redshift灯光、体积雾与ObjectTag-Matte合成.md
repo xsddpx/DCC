@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > **本章定位**
-> 本章系统覆盖 **Redshift 3.5+ / 2024–2025** 的完整照明、环境体积与实拍合成控制体系：涵盖 **8 大灯光类型与曝光公式、Mesh Light 合并提速 4× 实战、Dome / IES / Portal / Physical Sun (`PRG Clear Sky`) 深度调参、10 大 `Contribution Scale` 上游依赖链、`RS Environment` 的 Beer-Lambert 体积散射与雾物理模型、Backplate 5 种现代方案**，以及 **`RS Object Tag` 全模块（Visibility / Geometry / Motion Blur / Object ID / Exclusion Trace Sets）与 `Matte Options` 实拍合成 4 大参数参考**。
+> 本章系统覆盖 **Redshift 2026–2027+** 的完整照明、环境体积与实拍合成控制体系：涵盖 **8 大灯光类型与曝光公式、Mesh Light 合并提速 4× 实战、Dome / IES / Portal / Physical Sun (`PRG Clear Sky`) 深度调参、10 大 `Contribution Scale` 上游依赖链、`RS Environment` 的 Beer-Lambert 体积散射与雾物理模型、Backplate 5 种现代方案**，以及 **`RS Object Tag` 全模块（Visibility / Geometry / Motion Blur / Object ID / Exclusion Trace Sets）、Render Booleans（2027.1+ 渲染期剖切）与 `Matte Options` 实拍合成 4 大参数参考**。
 > - **前置与联动**：采样/降噪与显存加速见 [Redshift采样、追踪深度、内存与提速优化](03-Redshift采样、追踪深度、内存与提速优化.md)；GI 与物理焦散管线见 [Redshift全局光照(GI)与闪烁治理](04-Redshift全局光照-GI与闪烁治理.md)；Standard Material 材质交互见 [Redshift节点编辑器与StandardMaterial材质全解](06-Redshift节点编辑器与StandardMaterial材质全解.md)；Puzzle Matte 与 LightGroup 分层输出见 [AOV多通道、灯光组、Cryptomatte与EXR合成管线](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md)。
 
 ---
@@ -276,7 +276,9 @@ $$T(d) = e^{-\sigma_t d}, \qquad L_{\text{fog}}(d) = \left(1 - e^{-\sigma_t d}\r
   - `Displacement Scale`：物体级置换幅度乘数；**`Auto Bump Mapping`（强烈推荐保持开启）**：将低于当前细分网格分辨率的超精细高频纹理自动转为 Bump 凹凸补偿，既省显存又保极限锐度！
 - **Motion Blur & Object ID**：
   - 可逐物体开关或覆写变换/变形运动模糊（`Transformation / Deformation Blur`），或为自定义变拓扑流体指定速度通道（注：Redshift 3.5.10+ 默认开启 `System > Legacy > Automatic Velocity Sources`，原生 Alembic / C4D 布料 / 体积已自动读取速度场）。
+- **Object ID & Render Booleans（2027.1+）**：
   - `Object ID` 填入整数编号（如 `1, 2, 3`），与 AOV Manager 中的 **Puzzle Matte（Object ID 模式）** 绑定，一次性输出 RGB 三色精准抗锯齿抠像遮罩（详见 [AOV多通道、灯光组、Cryptomatte与EXR合成管线](07-AOV多通道、LightGroup、Cryptomatte与EXR合成管线.md)）。
+  - **Render Booleans（渲染期布尔剖切，Redshift 2027.1+）**：支持在渲染阶段非破坏性生成剖面与切开视图，无需在 DCC 或 CAD 中复制或破坏原始网格。
 
 <a name="s-0423992dc"></a>
 

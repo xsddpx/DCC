@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > **本章定位**
-> 1. **2024–2026 现代开局标准**：一步到位打通 **原生 OCIO (`ACEScg`) + UV Tile (`UDIM`) + 目标引擎法线格式（`OpenGL` vs `DirectX`）** 与 `Texture Set` 多着色器机制，彻底甩掉旧版 sRGB 视图与单象限局限。
+> 1. **2026 现代开局标准**：一步到位打通 **原生 OCIO (`ACEScg` / `ACES 1.3~2.0`) + UV Tile (`UDIM`) + 目标引擎法线格式（`OpenGL` vs `DirectX`）**、**OpenPBR** 早期兼容、`Skew Baking`（防倾斜烘焙）/ `Auto-Rebaking`（自动重烘）/ `Hard-Surface` 自动展 UV 等 2026 新工作流，以及 `Texture Set` 多着色器机制，彻底甩掉旧版 sRGB 视图与单象限局限。
 > 2. **清晰厘清贴图体系与物理明暗真相**：严格区分 **Mesh Maps（7 张烘焙驱动图）** 与 **Texture Channels（PBR 输出通道）**；“增加粗糙度一律变暗”的错误认知与“法线产生真实阴影”误解。
 > 3. **吃透 SP 最核心高阶武器 —— Anchor Points（锚点）**：图文拆解图层栈自下而上求值法则与三大杀手级实战工作流，**红牌修正资料将 `Micro Height` 与 `Micro Normal` 中英文完全写反的致命坑**。
 > 4. **五引擎精准导出对接**：给出 **Redshift / Octane / Blender / Houdini Karma (MaterialX) / UE5** 全对照导出预设与接入防呆 Checklist。
@@ -28,7 +28,7 @@
 | :--- | :--- | :--- |
 | **Template（模板）** | `PBR - Metallic Roughness (allegorithmic)` 或带 ACES 模板（可后续在 Shader Settings 单独替换） | 决定默认生成的 PBR 通道栈与视口 Shader 类型 |
 | **Normal Map Format（法线格式）** | **去 C4D / Redshift / Octane / Blender / Houdini / Maya / Unity** → 务必改为 **`OpenGL (`Y+`)`**；<br>**去 Unreal Engine 5 / 3ds Max** → 保留默认 **`DirectX (`Y-`)`** | SP 默认为 DirectX！若目标引擎是 OpenGL 却忘改（导出时也没转），贴图进渲染器凹凸全反（详见 **[PBR 物理光学、BRDF与贴图基础](01-PBR物理光学、BRDF与贴图基础.md)**） |
-| **Color Management（色彩管理）** | 影视 / 高写实商业管线选 **`OpenColorIO`** → 配置选与下游一致的 **`ACES 1.2 / 1.3`**（工作空间即 **`ACEScg`**） | 彻底消灭“SP 视口里调色极准，贴图进了 C4D/RS/Octane ACEScg 却发灰/饱和度爆炸”的色差顽疾（详见 **[色彩管理、线性工作流与OCIO / ACES](02-色彩管理、线性工作流与OCIO-ACES全链路.md)**） |
+| **Color Management（色彩管理）** | 影视 / 高写实商业管线选 **`OpenColorIO`** → 配置选与下游一致的 **`ACES 1.3 / 2.0`**（工作空间即 **`ACEScg`**） | 彻底消灭“SP 视口里调色极准，贴图进了 C4D/RS/Octane ACEScg 却发灰/饱和度爆炸”的色差顽疾（详见 **[色彩管理、线性工作流与OCIO / ACES](02-色彩管理、线性工作流与OCIO-ACES全链路.md)**） |
 | **UV Tile Workflow（UDIM）** | 角色、大型英雄道具勾选 **`Use UV Tile workflow` → `Preserve UV Tile layout per material`** | 允许同一个材质球跨多个 UV 象限（`1001, 1002, 1003...`）无缝跨界笔刷绘制，导出自动带 UDIM 编号序列 |
 
 <a name="s-f817485df"></a>

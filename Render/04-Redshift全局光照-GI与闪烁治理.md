@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > **本章定位**
-> 本章系统拆解 **Redshift 3.5+ / 2024–2025** 的全局光照（Global Illumination, GI）底层传输模型、Primary / Secondary 双引擎架构与**组合 `Brute-Force + Irradiance Point Cloud (IPC)`**，厘清四大 GI 引擎与 C4D Standard Light Mapping 的本质分野，深度剖析 IPC `Retrace Threshold`、IC 防提前终止机理、独立**物理焦散（Caustics）4 大硬前提与预算翻倍法**，并给出可落地的动画防闪烁（$2N+1$ 帧混合）与 4 类经典故障诊断树。
+> 本章系统拆解 **Redshift 2026–2027+** 的全局光照（Global Illumination, GI）底层传输模型、Primary / Secondary 双引擎架构与**组合 `Brute-Force + Irradiance Point Cloud (IPC)`**，厘清四大 GI 引擎与 C4D Standard Light Mapping 的本质分野，深度剖析 IPC `Retrace Threshold`、IC 防提前终止机理、独立**物理焦散（Caustics）4 大硬前提与预算翻倍法**，并给出可落地的动画防闪烁（$2N+1$ 帧混合）与 4 类经典故障诊断树。
 > - **前置与联动**：采样/降噪与 `Random Noise Pattern` 配合见 [Redshift采样、追踪深度、内存与提速优化](03-Redshift采样、追踪深度、内存与提速优化.md)；Portal Light 室内引光与树叶 `Force Brute-Force GI` / 焦散投射标签见 [Redshift灯光、体积雾与对象标签与 Matte合成](05-Redshift灯光、体积雾与ObjectTag-Matte合成.md)；材质能量守恒基础见 [PBR 物理光学、BRDF与贴图基础](01-PBR物理光学、BRDF与贴图基础.md)。
 
 ---

@@ -43,7 +43,7 @@
 - **生成（Generators）**：`Shape`、`Segment`、`Curve`（21+ 强化曲线与复制节点）、`Fractal Noise`、`Worley Noise`、`Tile Pattern`（平铺砖块并输出每块 Random ID 与局部 UV）、`Constant`、`Ramp`。
 - **2D SDF 与滤镜**：`SDF Blend`（并/交/差/Smooth Union）、`SDF Reshape`、**`Slope Blur`**（按坡度模糊做风化/磨损剥落神器）、`Warp` / `Directional Warp`、`Levels`、`Histogram Scan`、`Quantize`。
 - **PBR 派生与预览**：`Height to Normal`（支持 OpenGL Y+ / DirectX Y-）、`Height to Ambient Occlusion`、`Curvature`（磨损边缘遮罩）、**`Preview Material`**（3D 视口实时预览 PBR 光照）。
-- **AI 降噪（COP 内置）**：COP 中可直接调用 **`Intel Denoiser (OIDN)`** 与 **`NVIDIA OptiX Denoiser`** 对渲染序列一键降噪。
+- **AI 降噪与 21/22 新增能力**：COP 中可直接调用 **`Intel Denoiser (OIDN)`** 与 **`NVIDIA OptiX Denoiser`** 对渲染序列一键降噪；Houdini 21+ 起新增稀疏 GPU Pyro FX、反应扩散（Reaction-Diffusion），Houdini 22 进一步扩充了百余个程序化做旧节点（铁锈、湿气、渗漏、树皮等）以及交互式视口烘焙（UV 接缝切分与穿插高亮）。
 
 ---
 
